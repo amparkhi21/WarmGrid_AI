@@ -12,7 +12,14 @@
     "build": "tsc -p tsconfig.build.json",
     "start": "node --env-file-if-exists=.env dist/server.js",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:integration": "vitest run --config vitest.integration.config.mts",
+    "db:start": "tsx --env-file-if-exists=.env scripts/database.ts start",
+    "db:stop": "tsx --env-file-if-exists=.env scripts/database.ts stop",
+    "db:ready": "tsx --env-file-if-exists=.env scripts/database.ts ready",
+    "db:setup": "tsx --env-file-if-exists=.env scripts/database.ts setup",
+    "db:seed": "tsx --env-file-if-exists=.env scripts/database.ts seed",
+    "db:verify": "tsx --env-file-if-exists=.env scripts/database.ts verify"
   },
   "dependencies": {
     "@aws-sdk/client-dynamodb": "3.1192.0",

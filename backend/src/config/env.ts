@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { assertLocalEndpoint } from './local-endpoint';
 
 const isOrigin = (value: string): boolean => {
   try {
@@ -19,18 +20,22 @@ const environmentSchema = z.object({
   JSON_BODY_LIMIT_BYTES: z.coerce.number().int().min(1).max(1048576).default(102400),
   LOG_LEVEL: z.enum(['info', 'error', 'silent']).default('info'),
   AWS_REGION: z.string().regex(/^[a-z]{2}(?:-[a-z0-9]+)+-\d+$/).default('ap-south-1'),
+  DYNAMODB_TABLE_NAME: z.string().regex(/^[A-Za-z0-9_.-]{3,255}$/).default('warmgrid-local'),
   DYNAMODB_ENDPOINT: z.preprocess(
     (value) => value === '' ? undefined : value,
     z.url().refine((value) => {
       try {
-        const url = new URL(value);
-        return ['http:', 'https:'].includes(url.protocol)
-          && !url.username && !url.password && !url.search && !url.hash;
+        assertLocalEndpoint(value);
+        return true;
       } catch {
         return false;
       }
-    }, 'Must be an HTTP(S) endpoint without credentials, query or fragment').optional(),
+    }, 'Must be an HTTP loopback DynamoDB Local endpoint').optional(),
   ),
+}).superRefine((config, context) => {
+  if (config.NODE_ENV === 'production' && config.DYNAMODB_ENDPOINT) {
+    context.addIssue({ code: 'custom', path: ['DYNAMODB_ENDPOINT'], message: 'Local endpoint is forbidden in production' });
+  }
 });
 
 export type Environment = z.infer<typeof environmentSchema>;

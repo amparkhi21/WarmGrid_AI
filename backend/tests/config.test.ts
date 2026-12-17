@@ -8,12 +8,13 @@ describe('environment configuration', () => {
       NODE_ENV: 'development', PORT: 5000,
       CORS_ORIGINS: ['http://localhost:5173', 'http://localhost:5174'],
       JSON_BODY_LIMIT_BYTES: 102400, LOG_LEVEL: 'info', AWS_REGION: 'ap-south-1',
+      DYNAMODB_TABLE_NAME: 'warmgrid-local',
     });
   });
 
   it('parses explicit configuration and trims origins', () => {
     expect(loadEnvironment({
-      NODE_ENV: 'production', PORT: '9000', JSON_BODY_LIMIT_BYTES: '2048', LOG_LEVEL: 'error',
+      NODE_ENV: 'development', PORT: '9000', JSON_BODY_LIMIT_BYTES: '2048', LOG_LEVEL: 'error',
       CORS_ORIGINS: 'https://app.example, http://localhost:5174 ',
       AWS_REGION: 'us-east-1', DYNAMODB_ENDPOINT: 'http://localhost:8000',
     })).toMatchObject({
@@ -58,7 +59,7 @@ describe('DynamoDB client foundation', () => {
     }
   });
 
-  it('supports a local endpoint without static credentials', async () => {
+  it('supports a local endpoint with local-only dummy signing credentials', async () => {
     const client = createDynamoDBDocumentClient(loadEnvironment({ DYNAMODB_ENDPOINT: 'http://localhost:8000' }));
     try {
       const endpoint = await client.config.endpoint?.();
