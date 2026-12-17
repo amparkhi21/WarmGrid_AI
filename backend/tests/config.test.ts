@@ -9,6 +9,8 @@ describe('environment configuration', () => {
       CORS_ORIGINS: ['http://localhost:5173', 'http://localhost:5174'],
       JSON_BODY_LIMIT_BYTES: 102400, LOG_LEVEL: 'info', AWS_REGION: 'ap-south-1',
       DYNAMODB_TABLE_NAME: 'warmgrid-local',
+      AUTH_MODE: 'disabled', LOCAL_DEMO_AUTH_ENABLED: false, DEMO_TOKEN_TTL_SECONDS: 300,
+      AUTH_REQUIRED_SCOPES: [], AUTH_RATE_LIMIT_PER_MINUTE: 60, DEMO_LOGIN_RATE_LIMIT_PER_MINUTE: 10,
     });
   });
 

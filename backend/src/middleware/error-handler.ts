@@ -29,6 +29,7 @@ export function errorHandler(logger: Logger): ErrorRequestHandler {
       return;
     }
     const normalized = normalizeError(error);
+    if (normalized.statusCode === 401) res.set('WWW-Authenticate', 'Bearer');
     if (normalized.statusCode >= 500) {
       logger.error('request_failed', {
         requestId: res.locals.requestId,

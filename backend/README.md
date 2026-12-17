@@ -1,9 +1,9 @@
-# WarmGrid AI backend — Phase 02
+# WarmGrid AI backend — Phase 03
 
 Foundation only: Express, a credential-free health endpoint, a Lambda adapter,
 validated configuration, tenant-scoped DynamoDB repositories, persistent DynamoDB
-Local, synthetic demo data, and a retained SAM table definition.
-No business HTTP APIs, authentication, AI algorithms or deployments are included.
+Local, synthetic demo data, Cognito-compatible authentication and reusable RBAC.
+No business HTTP APIs, AI algorithms or deployments are included.
 
 ## Installation and local development
 
@@ -17,6 +17,8 @@ npm run dev
 
 Optionally copy `.env.example` to `.env` before starting. Defaults work without a
 private environment file, AWS credentials, DynamoDB, or any external service.
+Authentication defaults to `disabled`: health is public, protected auth endpoints
+return 401, and demo login is unavailable. Production requires Cognito configuration.
 The development and production commands load `.env` if present; existing shell
 variables take precedence. In Windows PowerShell, use `npm.cmd` if execution
 policy blocks the `npm.ps1` launcher; no policy change is needed.
@@ -68,8 +70,9 @@ provider chain is unchanged. Private `.env` files remain ignored.
 
 ## API contract
 
-Only `GET /api/v1/health` is implemented (Express also supports HEAD for GET).
-It is a process health check, not a downstream readiness check.
+`GET /api/v1/health` remains public (Express also supports HEAD for GET).
+It is a process health check, not a downstream readiness check. Phase 03 adds the
+authentication endpoints documented below; business resource routes remain absent.
 
 HTTP 200:
 
@@ -103,10 +106,15 @@ Failures use `{ success: false, message, error: { code, requestId } }`:
 | --- | --- | --- |
 | 400 | `INVALID_JSON` | Malformed JSON or a primitive JSON body under strict parsing |
 | 400 | `INVALID_REQUEST` | Aborted request or inconsistent body size |
+| 400 | `INVALID_REQUEST` | Invalid demo selection, unknown body fields or invalid organization identifier |
+| 401 | `UNAUTHORIZED` | Missing, malformed, expired or otherwise invalid authentication |
+| 403 | `FORBIDDEN` | Inactive/unmapped identity, scope, role, tenant or membership denial |
 | 403 | `CORS_ORIGIN_DENIED` | Origin outside the configured allowlist |
 | 404 | `NOT_FOUND` | Unknown path or unsupported route/method |
+| 404 | `RESOURCE_UNAVAILABLE` | Missing, foreign or another user's protected resource |
 | 413 | `PAYLOAD_TOO_LARGE` | JSON body exceeds the configured limit |
 | 415 | `UNSUPPORTED_MEDIA_TYPE` | Unsupported body charset or content encoding |
+| 429 | `RATE_LIMITED` | Authentication/login rate limit exceeded; see Retry-After |
 | 500 | `INTERNAL_SERVER_ERROR` | Unexpected failure; internal details are hidden |
 
 Every app response has `X-Request-ID`. A caller ID is preserved only if it is
@@ -127,10 +135,12 @@ messages and stacks are omitted to avoid exposing sensitive information.
 - `src/server.ts`: local listener and shutdown handling.
 - `src/lambda.ts`: reusable `serverless-http` handler.
 - `src/config/`: Zod configuration and DynamoDB DocumentClient factory.
+- `src/auth/`: Cognito/demo verification, trusted principal loading and role permissions.
 - `src/controllers/`, `src/routes/`: health route.
 - `src/middleware/`, `src/utils/`, `src/types/`: shared HTTP foundation.
 - `src/models/entities.ts`: TypeScript entity types and strict Zod schemas.
 - `src/repositories/`: tenant-scoped CRUD, pagination and conditional transactions.
+  `identity-repository.ts` supplies internal subject bindings, not a business HTTP API.
 - `src/database/`: table definition, local guards, demo dataset, seed and verification.
 - `src/integrations/frontend-dto.ts`: pure projections for the inspected frontend shapes.
 - `src/services/`, `src/validators/`: reserved for future HTTP/business integration.
@@ -143,6 +153,7 @@ messages and stacks are omitted to avoid exposing sensitive information.
 Browser / HTTP client
         |
 API Gateway HTTP API ($default stage, payload v2)
+        | Cognito JWT authorizer (health and preflight public)
         |
 Lambda (Node.js 24, serverless-http -> Express)
         |
@@ -162,7 +173,9 @@ Retain policies for deletion and replacement. Its future name is
 `warmgrid-${Environment}-${AWS::StackName}` (`dev`, `test`, `prod`). IAM permits
 GetItem/PutItem/UpdateItem/ConditionCheckItem on that table and Query on it and
 its two indexes; no Scan, physical deletion or table administration is granted
-to Lambda. The health path does not import or call database code.
+to Lambda. Runtime writes are restricted to `ORG#*` keys; internal `AUTH#*`
+identity mappings are read-only for the Lambda role. The health handler never
+initializes the authentication database client or contacts a database.
 
 SAM uses the local `esbuild` dev dependency to bundle `src/lambda.ts` as
 `lambda.js`, with handler `lambda.handler`. Imported runtime dependencies are
@@ -197,7 +210,7 @@ This is a snapshot of the local remote-tracking ref; no fetch was performed.
 `frontend/src/api.ts` defines an Axios instance with `VITE_API_BASE_URL` (default
 empty string), a 10-second timeout and `Content-Type: application/json`.
 Its planned paths are `/shelters`, `/inventory`, `/deliveries`, `/allocations`,
-`/recommendations`, and `/donations`. None is implemented through Phase 02.
+`/recommendations`, and `/donations`. None is implemented through Phase 03.
 For future versioned routes, the frontend base should be
 `http://localhost:5000/api/v1` locally, or the SAM `ApiBaseUrl` output after an
 independently authorized deployment. An empty base currently targets the frontend
@@ -229,8 +242,8 @@ mock/localStorage mutations. Coordinate shelter IDs versus delivery shelter name
 status enums, chart aggregation, donation records and temperature units.
 
 Phase 02 supplies keys, tables, conditional transactions and table-scoped IAM.
-Later phases must build complete stock/donation/delivery workflows and request
-idempotency, implement real authentication and authorization, and agree
+Phase 03 supplies authentication and authorization foundations. Later phases
+must build complete stock/donation/delivery workflows and request idempotency, and agree
 AI/risk/simulation interfaces. API Gateway generated
 errors (such as a future throttle or failed Lambda invocation) are outside the
 Express error envelope and will need integration handling. No changes to
@@ -313,7 +326,7 @@ The HTTP server does not implicitly connect to a database or run setup/seed.
 ## Database schema and access patterns
 
 One physical single table holds ten logical entity types. There are no scans
-in repository or seed/verification code. All primary and index partitions include
+in repository or seed/verification code. All business entity primary and index partitions include
 the organization. IDs allow only letters, digits, underscores and hyphens, so a
 caller cannot inject key delimiters to change organizations.
 
@@ -363,7 +376,7 @@ const centreStock = await repositories.inventory.list({ relatedId: 'CC-1' });
 
 The factory binds every repository operation to one organization. Reads of a
 foreign tenant's ID return no record; writes with a mismatched organization fail.
-Future authentication must derive that tenant from a trusted identity. These
+Phase 03 authentication derives that tenant from a trusted identity. These
 repository checks do not constitute authentication or per-tenant IAM isolation.
 
 ### Consistency, transactions and archival
@@ -537,3 +550,331 @@ It modifies `.env.example`, this README, `package.json`, `src/config/env.ts`,
 `src/config/dynamodb.ts`, `tests/config.test.ts`, `tsconfig.json`,
 `vitest.config.mts`, and `../infrastructure/template.yaml`. No dependencies were
 added, no existing files were deleted, and no frontend or AI-engine files changed.
+
+## Phase 03 authentication architecture
+
+Production identities belong to Amazon Cognito. This backend never accepts or
+stores production passwords. `aws-jwt-verify` verifies RS256 access-token
+signatures against the configured pool's JWKS, expiration, exact issuer/pool,
+application `client_id`, `token_use=access`, and token timestamps. Every configured
+required scope must be present. ID tokens, unsigned tokens, wrong issuers/clients,
+invalid signatures and local demo tokens are rejected. The verifier and JWKS
+cache are reused, with no key fetch or database connection for public health.
+See the [AWS verifier documentation](https://github.com/awslabs/aws-jwt-verify).
+
+```text
+Verified Cognito access token
+    -> hash(exact issuer, subject) -> trusted identity binding
+    -> tenant-scoped User + Organization (strongly consistent reads)
+    -> active membership + canonical database role -> endpoint authorization
+```
+
+Internal bindings share the existing table without changing its two indexes or
+ten business entity schemas. Their keys are `PK=AUTH#<SHA-256(JSON([issuer,sub]))>`
+and `SK=BINDING`; records contain exact issuer/subject, userId, organizationId,
+status, creation time and version. They have no secondary index. This restricted
+global lookup discovers the tenant from a verified subject rather than trusting
+an organization supplied by the client. Entity data remains under `ORG#...` keys.
+
+`IdentityRepository.bindProvisionedIdentity()` is a trusted provisioning method,
+not an HTTP endpoint. It conditionally creates a unique binding and checks for
+an active existing user and organization in a transaction. Exact repeats are
+idempotent; reassignment, missing/inactive members and overwrites are rejected.
+Provisioning must run separately with an authorized operator identity: the
+future Lambda IAM role may read these bindings but cannot write `AUTH#*` keys.
+There is no signup, email-based auto-linking, automatic admin grant or client
+organization selection. Existing user models still represent one organization
+per user; multiple memberships need a future explicit model.
+
+Every authenticated request re-reads active membership and the stored role.
+Disabled/archived users, inactive organizations, unmapped subjects and inactive
+bindings fail closed. Token role/group/email/organization claims, request body
+fields, custom role headers and query parameters never grant permissions.
+
+### Roles and permission matrix
+
+Stored Phase 02 roles (`NGO Admin`, `Shelter Manager`, `Volunteer`) remain valid.
+`Donor` and the four canonical role strings are also accepted by the User schema.
+The auth layer normalizes them without rewriting existing users or index values.
+
+All roles receive `profile:read:self` and `permissions:read:self`:
+
+| Canonical role | Additional effective permissions |
+| --- | --- |
+| `NGO_ADMIN` | `organization:manage`, `users:manage`, `shelters:manage`, `inventory:manage`, `allocations:manage`, `deliveries:manage`, `donations:read`, `audit:read` |
+| `SHELTER_MANAGER` | `shelters:read:assigned`, `shelters:update:assigned`, `requests:create:assigned`, `deliveries:read:assigned` |
+| `VOLUNTEER` | `deliveries:read:own`, `deliveries:claim`, `deliveries:update:own` |
+| `DONOR` | `donations:create`, `donations:read:own` |
+
+Only the self-profile and permissions HTTP endpoints exist in this phase. Other
+permission names describe policy foundations for future business endpoints;
+they do not expose operations, assign shelters, or implement business workflows.
+
+Reusable middleware in `src/middleware/auth.ts`:
+
+- `requireAuth(service, logger, scopes?)`: validate Bearer authentication, resolve
+  the current principal, and require all supplied endpoint scopes.
+- `requireRoles(...roles)`: permit only explicitly listed canonical roles.
+- `requireOrganizationAccess(resolver?)`: default to the route's
+  `organizationId`; validate the ID and match the trusted principal's tenant.
+- `requireResourceOwnership(loader, options?)`: load through a tenant-scoped
+  repository and compare a trusted `ownerUserId`. Missing/foreign/unowned records
+  share the same 404. There is no implicit admin bypass; the explicit
+  `allowOrganizationAdmins` option still requires the same organization.
+
+Ownership loaders must obtain tenant/owner fields from database records, never
+from request bodies. Future route implementations must combine role, tenant,
+assignment and ownership checks as appropriate; role names alone do not prove
+ownership. Test-only guard routes exercise these helpers without adding business APIs.
+
+### Endpoints and errors
+
+| Method/path | Access | Successful `data` |
+| --- | --- | --- |
+| `GET /api/v1/health` | Public | Existing healthy service response |
+| `GET /api/v1/auth/me` | Verified active member | `id`, `name`, `email`, canonical `role`, `isDemo`, `organization: {id,name}` |
+| `GET /api/v1/auth/permissions` | Verified active member | `role`, `permissions` |
+| `POST /api/v1/auth/demo-login` | Explicit local demo mode only | `accessToken`, `tokenType: Bearer`, `expiresIn`, safe `profile` |
+
+Responses retain `{success,message,data}` or
+`{success:false,message,error:{code,requestId}}`. Authentication failures use 401
+with `WWW-Authenticate: Bearer`. Valid tokens lacking active membership, scope,
+tenant or role access receive 403. Protected resources unavailable in the
+authorized scope receive 404. Invalid demo requests receive 400; extra role/user/
+organization/password fields are rejected. Auth responses have `Cache-Control:
+no-store`. Only `POST` with `{ "identityId": "<predefined alias>" }` selects a
+demo identity; it cannot create users or set their roles.
+
+### Authentication environment variables
+
+| Variable | Default | Rules |
+| --- | --- | --- |
+| `AUTH_MODE` | `disabled` | `disabled`, `cognito`, `demo`; production requires `cognito` |
+| `COGNITO_USER_POOL_ID` | unset | Required in Cognito mode; issuer is derived from this pool |
+| `COGNITO_CLIENT_ID` | unset | Required public application client ID in Cognito mode |
+| `AUTH_REQUIRED_SCOPES` | empty | Space-separated scopes; all required; SAM sets `warmgrid-api/access` |
+| `LOCAL_DEMO_AUTH_ENABLED` | `false` | Exact `true` required together with `AUTH_MODE=demo` |
+| `DEMO_TOKEN_SIGNING_KEY` | unset | Demo only; 32–64 random bytes encoded in canonical base64; never commit |
+| `DEMO_TOKEN_TTL_SECONDS` | `300` | Integer 60–900 seconds |
+| `AUTH_RATE_LIMIT_PER_MINUTE` | `60` | Integer 1–6000; combined protected auth requests per direct client address |
+| `DEMO_LOGIN_RATE_LIMIT_PER_MINUTE` | `10` | Integer 1–100; local login attempts per direct client address |
+
+Demo mode additionally requires `NODE_ENV=development` and a validated loopback
+DynamoDB endpoint. It is rejected in production, in a Lambda environment, and
+by the Lambda entrypoint itself. Demo flags/keys alongside non-demo mode are
+configuration errors. Configuration errors report field names without values.
+Remove demo-only settings before switching to Cognito.
+
+### Local demo identities and additive seeding
+
+Run `npm.cmd run auth:seed` after the unchanged Phase 02 `db:seed`. It adds only
+the missing manager and donor under the existing synthetic NGO. Repeating it
+inserts zero; collisions with non-demo or differently privileged records stop
+without overwriting them. Existing users and roles are preserved. All added
+records have `isDemo: true` and reserved `.example` email addresses.
+
+| Login `identityId` | Existing/new User ID | Canonical role |
+| --- | --- | --- |
+| `ngo-admin` | `USR-ADMIN` (existing) | `NGO_ADMIN` |
+| `shelter-manager` | `USR-MANAGER` (added) | `SHELTER_MANAGER` |
+| `volunteer` | `USR-V1` (existing) | `VOLUNTEER` |
+| `donor` | `USR-DONOR` (added) | `DONOR` |
+
+All use `NGO-DEMO-001`. The populated demo table now has 65 business records,
+including 11 users; the base seed remains 63 for backward compatibility. Stock,
+donations, allocations, shelters and deliveries are unchanged. No Cognito
+bindings or real Cognito users are created by the demo seed.
+
+Local tokens are HS256-signed with a separate randomly generated local key,
+fixed demo issuer/audience, expiration and token type. Only predefined synthetic
+subjects are accepted. Production uses a different verification path and never
+falls back to this key. Tokens are not refreshed; log in again after expiry.
+Regenerating the key invalidates existing demo tokens.
+
+### Exact PowerShell local setup and testing
+
+Terminal 1, starting at the repository root (DynamoDB stays on **8001**):
+
+```powershell
+cd backend
+npm.cmd ci
+$env:DYNAMODB_LOCAL_PORT = '8001'
+$env:DYNAMODB_ENDPOINT = 'http://127.0.0.1:8001'
+$env:DYNAMODB_TABLE_NAME = 'warmgrid-local'
+npm.cmd run db:start
+npm.cmd run db:setup
+npm.cmd run db:seed
+npm.cmd run auth:seed
+npm.cmd run db:verify
+
+# Generate the local key in memory; works in Windows PowerShell 5.1 and PowerShell 7.
+$demoKeyBytes = New-Object byte[] 32
+$demoKeyGenerator = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+$demoKeyGenerator.GetBytes($demoKeyBytes)
+$demoKeyGenerator.Dispose()
+$env:DEMO_TOKEN_SIGNING_KEY = [Convert]::ToBase64String($demoKeyBytes)
+$env:AUTH_MODE = 'demo'
+$env:LOCAL_DEMO_AUTH_ENABLED = 'true'
+$env:NODE_ENV = 'development'
+$env:AUTH_REQUIRED_SCOPES = ''
+npm.cmd run dev
+```
+
+The demo server binds **127.0.0.1:5000**. Use that address, or localhost resolving
+to IPv4; IPv6 localhost clients may need the explicit IPv4 URL. It verifies the
+direct loopback address and local Host and ignores forwarded identity/host/IP
+headers. Health remains public. Do not place this intentionally password-free
+local tool behind a public reverse proxy or tunnel.
+
+Terminal 2 (the signing key stays in terminal 1):
+
+```powershell
+$api = 'http://127.0.0.1:5000/api/v1'
+Invoke-RestMethod "$api/health"
+$login = Invoke-RestMethod -Method Post -Uri "$api/auth/demo-login" `
+  -ContentType 'application/json' -Body '{"identityId":"ngo-admin"}'
+$headers = @{ Authorization = 'Bearer ' + $login.data.accessToken }
+Invoke-RestMethod "$api/auth/me" -Headers $headers
+Invoke-RestMethod "$api/auth/permissions" -Headers $headers
+# Select shelter-manager, volunteer or donor in another login to inspect its permissions.
+# Missing Bearer auth returns 401:
+curl.exe -i "$api/auth/me"
+# Client-supplied roles return 400:
+Invoke-RestMethod -Method Post -Uri "$api/auth/demo-login" `
+  -ContentType 'application/json' -Body '{"identityId":"donor","role":"NGO_ADMIN"}'
+```
+
+Stop the HTTP server with Ctrl+C. To start the compiled server instead, run
+`npm.cmd run build` and `npm.cmd start` with the same terminal-1 environment.
+Do not print or paste `$login` or `$headers` into logs: they contain the token.
+
+### Postman examples
+
+Create a **local-only** environment with `base_url=http://127.0.0.1:5000/api/v1`:
+
+1. POST `{{base_url}}/auth/demo-login`, Body → raw JSON
+   `{ "identityId": "volunteer" }`, header `Content-Type: application/json`.
+2. Save `data.accessToken` into a sensitive local `access_token` variable. A
+   post-response script can use
+   `pm.environment.set('access_token', pm.response.json().data.accessToken)`.
+   Do not sync or export an environment containing tokens.
+3. GET `{{base_url}}/auth/me` and `/auth/permissions`, Authorization → Bearer Token
+   `{{access_token}}`. Verify VOLUNTEER and only its effective permissions.
+4. Remove Authorization to observe 401; submit an extra `role` in the login body
+   to observe 400. Health remains 200 with no token. Expired tokens return 401.
+
+For future Cognito testing, obtain an access token from the configured Cognito
+authorization flow instead of using demo-login. ID tokens are not accepted.
+
+### Future Cognito deployment prerequisites
+
+The validated SAM template now defines a retained Cognito User Pool, public
+client with no secret, admin-controlled user creation, email verification and
+recovery, a 12-character mixed-case/numeric/symbol password policy, optional
+software-token MFA, a resource scope and managed-login domain. The client uses
+authorization code flow (frontend must use PKCE), short access/ID token validity,
+refresh token support and token revocation. No Cognito Admin API permissions or
+production password store are added to Lambda.
+
+Before any separately authorized deployment, choose an available, unique
+`CognitoDomainPrefix`, real HTTPS callback/logout URLs and frontend CORS origins;
+review email delivery and MFA requirements; and review the generated IAM/table
+policies. SAM supplies the pool/client IDs, `AUTH_MODE=cognito`, demo disabled,
+and `AUTH_REQUIRED_SCOPES=warmgrid-api/access`. No signing secret is deployed.
+Health GET/HEAD and proxy preflight are public; other routes use the Cognito JWT
+authorizer and Express verification. API Gateway also has a route throttle.
+See [SAM HTTP API authorizers](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-httpapi-httpapiauth.html).
+
+Provision identities in Cognito through an authorized operator process, then
+conditionally bind each verified issuer/subject to an approved existing active
+application user and organization. Set the user's database role intentionally;
+no login creates membership. The internal provisioning method is tested locally,
+but no production provisioning CLI or administration HTTP API is included.
+Live Cognito pools, mail, OAuth redirects, IAM enforcement and deployment have
+**not** been exercised in this phase.
+
+### Security boundaries and frontend integration
+
+- The frontend branch still has a local, editable three-role selector and no
+  real token flow. Replace that selector as an authorization source. Read `/me`
+  and `/permissions`, map canonical role strings to display labels, add a DONOR
+  view when needed, and send an **access token** in the Bearer header. Do not send
+  roles or organization IDs to grant membership. Existing CORS permits
+  Authorization and exposes X-Request-ID for localhost ports 5173/5174.
+- Prefer keeping access tokens in memory. Future Cognito login must handle PKCE,
+  expiration, refresh/sign-out, 401 versus 403, and safe token storage. No refresh,
+  logout, signup or production password endpoint is implemented here.
+- Auth logs contain event name, request ID, provider or normalized failure code.
+  They never contain passwords, tokens, headers, signing keys, subjects, names or
+  request bodies. Error details and identity-binding fields are not returned.
+- Rate limiting is bounded and per process/direct client address; the local
+  demo endpoint is limited separately. Production multi-instance/user-specific
+  abuse control needs a future distributed design. API Gateway-generated errors
+  occur before Express and may have AWS envelopes/CORS behavior; the frontend
+  must handle them as well as application envelopes.
+- Signature verification is not a live revocation lookup. Cognito tokens can
+  remain cryptographically valid until expiry after sign-out. Database membership
+  disabling or binding revocation takes effect on the next authenticated request.
+- This phase stops at authentication and reusable authorization. Assignment
+  persistence, business-specific ownership policies, business APIs and AI remain
+  future work. No existing records, persistent volumes or test tables are deleted.
+
+### Phase 03 checks
+
+From `backend/`, in a clean terminal:
+
+```powershell
+$env:DYNAMODB_TEST_ENDPOINT = 'http://127.0.0.1:8001'
+npm.cmd test
+npm.cmd run test:integration
+npm.cmd run typecheck
+npm.cmd run build
+$env:SAM_CLI_TELEMETRY = '0'
+$env:__SAM_CLI_APP_DIR = Join-Path (Get-Location) '../infrastructure/.sam-local'
+sam validate --lint --template-file ../infrastructure/template.yaml --region ap-south-1
+```
+
+The new token tests run the real `aws-jwt-verify` library using generated RSA keys
+and cached synthetic JWKS with network fallback disabled. Integration tests use
+real DynamoDB Local, isolated retained tables and test-only guard routes. Neither
+suite contacts a live Cognito pool. Existing 111 tests remain included.
+
+### Phase 03 verification results and file manifest
+
+Executed on 17 December 2026:
+
+| Check | Passed | Failed | Skipped |
+| --- | ---: | ---: | ---: |
+| Existing regression tests | 111 | 0 | 0 |
+| New authentication unit/security tests | 87 | 0 | 0 |
+| New authentication DynamoDB integration tests | 22 | 0 | 0 |
+| **All tests** | **220** | **0** | **0** |
+
+`npm test` ran 167 tests in five files. `npm run test:integration` ran 53 tests in
+two files, including all 31 existing database integration tests. Typecheck,
+production build and SAM validation with lint passed. The built HTTP server
+passed health, demo login, profile and permissions smoke checks; its listener
+was confirmed as 127.0.0.1:5000 and then stopped. DynamoDB remains on 8001.
+Initial auth seeding inserted two users; repetition inserted zero. Verification
+confirmed 65 total demo business records and unchanged inventory ledger totals.
+No live Cognito service, IAM deployment, OAuth redirect, mail or cloud resources
+were tested or created. The npm installation audit reported zero vulnerabilities.
+
+Created 15 files:
+
+- `src/auth/{cognito,demo-identities,demo-token,roles,service,types}.ts`
+- `src/config/auth.ts`, `src/database/auth-demo.ts`
+- `src/middleware/{auth,rate-limit}.ts`
+- `src/repositories/identity-repository.ts`, `src/routes/auth.ts`
+- `tests/auth.test.ts`, `tests/helpers/auth.ts`, `tests/integration/auth.test.ts`
+
+Modified 15 files:
+
+- `.env.example`, `README.md`, `package.json`, `package-lock.json`
+- `scripts/database.ts`, `src/app.ts`, `src/config/env.ts`, `src/lambda.ts`
+- `src/middleware/error-handler.ts`, `src/models/entities.ts`, `src/server.ts`, `src/types/express.d.ts`
+- `tests/config.test.ts`, `tests/setup.ts`, `../infrastructure/template.yaml`
+
+Added dependency: `aws-jwt-verify@5.2.1` (locked). No existing file or data was
+deleted. Frontend and AI-engine files were not changed. No commit, push, merge or
+deployment was performed.

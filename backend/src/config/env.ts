@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { assertLocalEndpoint } from './local-endpoint';
+import { authConfigurationSchema, validateAuthConfiguration } from './auth';
 
 const isOrigin = (value: string): boolean => {
   try {
@@ -11,6 +12,7 @@ const isOrigin = (value: string): boolean => {
 };
 
 const environmentSchema = z.object({
+  ...authConfigurationSchema.shape,
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().int().min(1).max(65535).default(5000),
   CORS_ORIGINS: z.string()
@@ -47,5 +49,8 @@ export function loadEnvironment(source: NodeJS.ProcessEnv = process.env): Enviro
     const fields = [...new Set(result.error.issues.map((issue) => issue.path[0]))];
     throw new Error(`Invalid environment configuration: ${fields.join(', ')}`);
   }
+  const authIssues: string[] = [];
+  validateAuthConfiguration(result.data, (field) => authIssues.push(field), source);
+  if (authIssues.length) throw new Error(`Invalid environment configuration: ${[...new Set(authIssues)].join(', ')}`);
   return result.data;
 }

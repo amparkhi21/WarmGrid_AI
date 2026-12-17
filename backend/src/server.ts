@@ -4,7 +4,7 @@ import { createLogger } from './utils/logger';
 
 const config = loadEnvironment();
 const logger = createLogger(config.LOG_LEVEL);
-const server = createApp(config, logger).listen(config.PORT, () => {
+const server = createApp(config, logger).listen(config.PORT, config.AUTH_MODE === 'demo' ? '127.0.0.1' : '0.0.0.0', () => {
   logger.info('server_started', { port: config.PORT, environment: config.NODE_ENV });
 });
 

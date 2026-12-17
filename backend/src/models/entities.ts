@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { storedRoleSchema } from '../auth/roles';
 
 export const idSchema = z.string().regex(/^[A-Za-z0-9_-]{1,128}$/);
 export const quantitySchema = z.number().int().min(0).max(Number.MAX_SAFE_INTEGER);
@@ -17,7 +18,7 @@ export const organizationSchema = base.extend({
   name: text, status: active,
 }).strict().refine((item) => item.id === item.organizationId, 'Organization ID must match its tenant ID');
 export const userSchema = base.extend({
-  name: text, email: z.email(), role: z.enum(['NGO Admin', 'Shelter Manager', 'Volunteer']), status: active,
+  name: text, email: z.email(), role: storedRoleSchema, status: active,
 }).strict();
 export const shelterSchema = base.extend({
   name: text, area: text, people: quantitySchema, needed: quantitySchema, received: quantitySchema,

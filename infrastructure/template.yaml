@@ -1,6 +1,6 @@
 AWSTemplateFormatVersion: '2010-09-09'
 Transform: AWS::Serverless-2016-10-31
-Description: WarmGrid AI Phase 02 - backend and retained DynamoDB foundation (not deployed)
+Description: WarmGrid AI Phase 03 - Cognito, authorization and retained database foundation (not deployed)
 
 Parameters:
   Environment:
@@ -11,8 +11,94 @@ Parameters:
     Type: String
     Default: http://localhost:5173,http://localhost:5174
     Description: Comma-separated exact frontend origins. Set explicitly before any future deployment.
+  CognitoDomainPrefix:
+    Type: String
+    MinLength: 3
+    MaxLength: 63
+    AllowedPattern: '[a-z0-9](?:[a-z0-9-]*[a-z0-9])?'
+    Description: Choose a unique Cognito managed-login domain prefix before any future deployment.
+  FrontendCallbackUrl:
+    Type: String
+    Default: https://localhost:5173/auth/callback
+    AllowedPattern: 'https://[^\s]+'
+    Description: Replace with the real HTTPS frontend callback before future deployment.
+  FrontendLogoutUrl:
+    Type: String
+    Default: https://localhost:5173/
+    AllowedPattern: 'https://[^\s]+'
 
 Resources:
+  WarmGridUserPool:
+    Type: AWS::Cognito::UserPool
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      UserPoolName: !Sub warmgrid-${Environment}-${AWS::StackName}
+      UsernameAttributes: [email]
+      UsernameConfiguration:
+        CaseSensitive: false
+      AutoVerifiedAttributes: [email]
+      VerificationMessageTemplate:
+        DefaultEmailOption: CONFIRM_WITH_CODE
+      UserAttributeUpdateSettings:
+        AttributesRequireVerificationBeforeUpdate: [email]
+      AdminCreateUserConfig:
+        AllowAdminCreateUserOnly: true
+      AccountRecoverySetting:
+        RecoveryMechanisms:
+          - Name: verified_email
+            Priority: 1
+      MfaConfiguration: OPTIONAL
+      EnabledMfas: [SOFTWARE_TOKEN_MFA]
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 12
+          RequireLowercase: true
+          RequireUppercase: true
+          RequireNumbers: true
+          RequireSymbols: true
+          TemporaryPasswordValidityDays: 7
+
+  WarmGridResourceServer:
+    Type: AWS::Cognito::UserPoolResourceServer
+    Properties:
+      UserPoolId: !Ref WarmGridUserPool
+      Identifier: warmgrid-api
+      Name: WarmGrid API
+      Scopes:
+        - ScopeName: access
+          ScopeDescription: Access authenticated WarmGrid API endpoints
+
+  WarmGridUserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    DependsOn: WarmGridResourceServer
+    Properties:
+      UserPoolId: !Ref WarmGridUserPool
+      ClientName: !Sub warmgrid-public-${Environment}
+      GenerateSecret: false
+      PreventUserExistenceErrors: ENABLED
+      EnableTokenRevocation: true
+      ExplicitAuthFlows: [ALLOW_USER_SRP_AUTH, ALLOW_REFRESH_TOKEN_AUTH]
+      SupportedIdentityProviders: [COGNITO]
+      AllowedOAuthFlowsUserPoolClient: true
+      AllowedOAuthFlows: [code]
+      AllowedOAuthScopes: [openid, email, profile, warmgrid-api/access]
+      CallbackURLs: [!Ref FrontendCallbackUrl]
+      LogoutURLs: [!Ref FrontendLogoutUrl]
+      AccessTokenValidity: 15
+      IdTokenValidity: 15
+      RefreshTokenValidity: 1
+      TokenValidityUnits:
+        AccessToken: minutes
+        IdToken: minutes
+        RefreshToken: days
+
+  WarmGridUserPoolDomain:
+    Type: AWS::Cognito::UserPoolDomain
+    Properties:
+      UserPoolId: !Ref WarmGridUserPool
+      Domain: !Ref CognitoDomainPrefix
+
   WarmGridTable:
     Type: AWS::DynamoDB::Table
     DeletionPolicy: Retain
@@ -88,10 +174,16 @@ Resources:
               - Effect: Allow
                 Action:
                   - dynamodb:GetItem
+                Resource: !GetAtt WarmGridTable.Arn
+              - Effect: Allow
+                Action:
                   - dynamodb:PutItem
                   - dynamodb:UpdateItem
                   - dynamodb:ConditionCheckItem
                 Resource: !GetAtt WarmGridTable.Arn
+                Condition:
+                  ForAllValues:StringLike:
+                    dynamodb:LeadingKeys: ['ORG#*']
               - Effect: Allow
                 Action: dynamodb:Query
                 Resource:
@@ -112,6 +204,18 @@ Resources:
     Type: AWS::Serverless::HttpApi
     Properties:
       StageName: $default
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 50
+        ThrottlingRateLimit: 25
+      Auth:
+        DefaultAuthorizer: CognitoAuthorizer
+        Authorizers:
+          CognitoAuthorizer:
+            IdentitySource: $request.header.Authorization
+            AuthorizationScopes: [warmgrid-api/access]
+            JwtConfiguration:
+              issuer: !Sub https://cognito-idp.${AWS::Region}.${AWS::URLSuffix}/${WarmGridUserPool}
+              audience: [!Ref WarmGridUserPoolClient]
       AccessLogSettings:
         DestinationArn: !GetAtt ApiAccessLogGroup.Arn
         Format: '{"requestId":"$context.requestId","method":"$context.httpMethod","status":"$context.status","responseLength":"$context.responseLength"}'
@@ -139,7 +243,39 @@ Resources:
           CORS_ORIGINS: !Ref AllowedOrigins
           LOG_LEVEL: info
           DYNAMODB_TABLE_NAME: !Ref WarmGridTable
+          AUTH_MODE: cognito
+          LOCAL_DEMO_AUTH_ENABLED: 'false'
+          COGNITO_USER_POOL_ID: !Ref WarmGridUserPool
+          COGNITO_CLIENT_ID: !Ref WarmGridUserPoolClient
+          AUTH_REQUIRED_SCOPES: warmgrid-api/access
       Events:
+        HealthHead:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref BackendApi
+            Path: /api/v1/health
+            Method: HEAD
+            PayloadFormatVersion: '2.0'
+            Auth:
+              Authorizer: NONE
+        Health:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref BackendApi
+            Path: /api/v1/health
+            Method: GET
+            PayloadFormatVersion: '2.0'
+            Auth:
+              Authorizer: NONE
+        Preflight:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref BackendApi
+            Path: /{proxy+}
+            Method: OPTIONS
+            PayloadFormatVersion: '2.0'
+            Auth:
+              Authorizer: NONE
         Root:
           Type: HttpApi
           Properties:
@@ -165,6 +301,14 @@ Resources:
         Sourcemap: false
 
 Outputs:
+  CognitoUserPoolId:
+    Value: !Ref WarmGridUserPool
+  CognitoClientId:
+    Value: !Ref WarmGridUserPoolClient
+  CognitoIssuer:
+    Value: !Sub https://cognito-idp.${AWS::Region}.${AWS::URLSuffix}/${WarmGridUserPool}
+  CognitoDomain:
+    Value: !Sub https://${CognitoDomainPrefix}.auth.${AWS::Region}.amazoncognito.com
   DatabaseTableName:
     Value: !Ref WarmGridTable
   ApiBaseUrl:

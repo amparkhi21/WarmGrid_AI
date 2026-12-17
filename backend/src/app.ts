@@ -8,8 +8,10 @@ import { errorHandler, notFound } from './middleware/error-handler';
 import { apiRouter } from './routes';
 import { AppError } from './utils/app-error';
 import { createLogger, type Logger } from './utils/logger';
+import { createAuthRouter } from './routes/auth';
+import type { AuthService } from './auth/service';
 
-export function createApp(config: Environment = loadEnvironment(), logger: Logger = createLogger(config.LOG_LEVEL)) {
+export function createApp(config: Environment = loadEnvironment(), logger: Logger = createLogger(config.LOG_LEVEL), authService?: AuthService) {
   const app = express();
   app.disable('x-powered-by');
   app.use(requestId);
@@ -30,6 +32,7 @@ export function createApp(config: Environment = loadEnvironment(), logger: Logge
     maxAge: 600,
   }));
   app.use(express.json({ limit: config.JSON_BODY_LIMIT_BYTES }));
+  app.use('/api/v1/auth', createAuthRouter(config, logger, authService));
   app.use('/api/v1', apiRouter);
   app.use(notFound);
   app.use(errorHandler(logger));
