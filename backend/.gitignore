@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+.vitest/
+.npm-cache/
+.env
+.env.*
+!.env.example
+*.log
+.aws/
+aws-exports.*
+credentials
+credentials.*
+*.pem
+*.key
+.DS_Store
