@@ -29,7 +29,7 @@ export async function verifyDemoData(client: DynamoDBDocumentClient, table: stri
     assert(has(centres, stock.collectionCentreId), `inventory ${stock.id} centre reference`);
     const received = donations.filter((d) => d.status === 'RECEIVED' && d.collectionCentreId === stock.collectionCentreId && d.resourceType === stock.resourceType).reduce((sum, d) => sum + d.quantity, 0);
     const sum = (status: string) => allocations.filter((a) => a.inventoryId === stock.id && a.status === status).reduce((n, a) => n + a.quantity, 0);
-    assert(stock.receivedQuantity === received && stock.reservedQuantity === sum('RESERVED')
+    assert(stock.receivedQuantity === received && stock.reservedQuantity === sum('RESERVED') + sum('APPROVED')
       && stock.inTransitQuantity === sum('IN_TRANSIT') && stock.distributedQuantity === sum('DELIVERED'), `inventory ${stock.id} ledger balance`);
   }
   const seenAllocations = new Set<string>(), busyVolunteers = new Set<string>();
@@ -37,12 +37,14 @@ export async function verifyDemoData(client: DynamoDBDocumentClient, table: stri
     const a = allocations.find((item) => item.id === d.allocationId);
     assert(a && a.quantity === d.quantity && a.shelterId === d.shelterId && a.collectionCentreId === d.collectionCentreId && a.resourceType === d.resourceType, `delivery ${d.id} allocation reference`);
     assert(!seenAllocations.has(d.allocationId), `duplicate delivery for allocation ${d.allocationId}`); seenAllocations.add(d.allocationId);
-    assert(a?.status === ({ Pending: 'RESERVED', 'In transit': 'IN_TRANSIT', Delivered: 'DELIVERED' } as const)[d.status], `delivery ${d.id} status`);
-    if (d.status !== 'Pending') assert(d.volunteerId, `delivery ${d.id} needs volunteer`);
+    const allocationStatus = { Pending: ['RESERVED', 'APPROVED'], PENDING: ['APPROVED', 'RESERVED'], CLAIMED: ['APPROVED', 'RESERVED'],
+      PICKED_UP: ['IN_TRANSIT'], IN_TRANSIT: ['IN_TRANSIT'], FAILED: ['IN_TRANSIT'], RETURNED: ['CANCELLED'], 'In transit': ['IN_TRANSIT'], Delivered: ['DELIVERED'], DELIVERED: ['DELIVERED'], CANCELLED: ['CANCELLED'] };
+    assert(a && allocationStatus[d.status].includes(a.status), `delivery ${d.id} status`);
+    if (['In transit', 'IN_TRANSIT', 'Delivered', 'DELIVERED', 'CLAIMED', 'PICKED_UP'].includes(d.status)) assert(d.volunteerId, `delivery ${d.id} needs volunteer`);
     if (d.volunteerId) {
       const volunteer = volunteers.find((v) => v.id === d.volunteerId);
       assert(volunteer, `delivery ${d.id} volunteer reference`);
-      if (d.status !== 'Delivered') {
+      if (!['Delivered', 'DELIVERED', 'CANCELLED', 'RETURNED'].includes(d.status)) {
         assert(volunteer?.status === 'BUSY' && !busyVolunteers.has(d.volunteerId), `delivery ${d.id} claim consistency`);
         busyVolunteers.add(d.volunteerId);
       }
@@ -50,7 +52,8 @@ export async function verifyDemoData(client: DynamoDBDocumentClient, table: stri
   }
   for (const shelter of shelters) {
     const received = allocations.filter((a) => a.shelterId === shelter.id && a.resourceType === 'BLANKET' && a.status === 'DELIVERED').reduce((sum, a) => sum + a.quantity, 0);
-    assert(shelter.received === received, `shelter ${shelter.id} received blankets`);
+    const recordedBlankets = shelter.requirements?.find((r) => r.resourceType === 'BLANKET');
+    assert(shelter.received === (recordedBlankets?.availableQuantity ?? received), `shelter ${shelter.id} received blankets`);
   }
   for (const a of audits) {
     assert(has(users, a.actorUserId), `audit ${a.id} actor reference`);

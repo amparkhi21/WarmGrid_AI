@@ -21,6 +21,13 @@ const environmentSchema = z.object({
     .pipe(z.array(z.string().refine(isOrigin, 'Must be an exact HTTP(S) origin')).min(1)),
   JSON_BODY_LIMIT_BYTES: z.coerce.number().int().min(1).max(1048576).default(102400),
   LOG_LEVEL: z.enum(['info', 'error', 'silent']).default('info'),
+  INVENTORY_LOW_STOCK_DEFAULT: z.coerce.number().int().min(0).max(1_000_000).optional(),
+  INVENTORY_LOW_STOCK_OVERRIDES: z.string().transform((value, ctx) => {
+    try {
+      return z.record(z.string().regex(/^(?:[A-Za-z0-9_-]{1,128}:)?(?:BLANKET|JACKET|SWEATER|GLOVES|SOCKS|OTHER)$/),
+        z.number().int().min(0).max(1_000_000)).parse(JSON.parse(value));
+    } catch { ctx.addIssue({ code: 'custom', message: 'Invalid stock thresholds' }); return z.NEVER; }
+  }).optional(),
   AWS_REGION: z.string().regex(/^[a-z]{2}(?:-[a-z0-9]+)+-\d+$/).default('ap-south-1'),
   DYNAMODB_TABLE_NAME: z.string().regex(/^[A-Za-z0-9_.-]{3,255}$/).default('warmgrid-local'),
   DYNAMODB_ENDPOINT: z.preprocess(

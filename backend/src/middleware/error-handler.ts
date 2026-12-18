@@ -9,6 +9,7 @@ export const notFound: RequestHandler = (_req, _res, next) => {
 
 function normalizeError(error: unknown): AppError {
   if (error instanceof AppError) return error;
+  if (error instanceof URIError) return new AppError(400, 'INVALID_REQUEST', 'Invalid request path');
   if (typeof error === 'object' && error !== null && 'type' in error) {
     switch (error.type) {
       case 'entity.parse.failed': return new AppError(400, 'INVALID_JSON', 'Invalid JSON request body');

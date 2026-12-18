@@ -1,8 +1,9 @@
 import { randomUUID } from 'node:crypto';
-import { GetCommand, PutCommand, QueryCommand, type DynamoDBDocumentClient } from '@aws-sdk/lib-dynamodb';
+import { GetCommand, PutCommand, QueryCommand, TransactWriteCommand, type DynamoDBDocumentClient } from '@aws-sdk/lib-dynamodb';
 import { z } from 'zod';
 import { type Entities, type EntityType, idSchema, parseEntity } from '../models/entities';
 import { entityKey, fromItem, partition, toItem } from './keys';
+import { workFenceOperations, type WorkRecord } from './work-fences';
 
 export class RecordConflictError extends Error {}
 export class OrganizationIsolationError extends Error {}
@@ -52,7 +53,7 @@ export class EntityRepository<K extends EntityType> {
     if (!current || current.version !== expectedVersion || input.version !== expectedVersion
       || input.createdAt !== current.createdAt || input.deletedAt) throw new RecordConflictError('Record missing, archived or stale');
     const item = this.validate({ ...input, version: expectedVersion + 1, updatedAt: new Date().toISOString() });
-    await this.conditionalPut(item, '#version = :expected AND attribute_not_exists(deletedAt)', expectedVersion);
+    await this.conditionalPut(item, '#version = :expected AND attribute_not_exists(deletedAt)', expectedVersion, current);
     return item;
   }
 
@@ -63,19 +64,25 @@ export class EntityRepository<K extends EntityType> {
     if (!current || current.version !== expectedVersion) throw new RecordConflictError('Record missing, archived or stale');
     const now = new Date().toISOString();
     const item = this.validate({ ...current, updatedAt: now, deletedAt: now, version: expectedVersion + 1 });
-    await this.conditionalPut(item, '#version = :expected AND attribute_not_exists(deletedAt)', expectedVersion);
+    await this.conditionalPut(item, '#version = :expected AND attribute_not_exists(deletedAt)', expectedVersion, current);
   }
 
-  private async conditionalPut(item: Entities[K], condition: string, expectedVersion?: number) {
+  private async conditionalPut(item: Entities[K], condition: string, expectedVersion?: number, before?: Entities[K]) {
     try {
-      await this.client.send(new PutCommand({
+      const put = {
         TableName: this.tableName, Item: toItem(this.type, item), ConditionExpression: condition,
         ...(expectedVersion === undefined ? {} : {
           ExpressionAttributeNames: { '#version': 'version' }, ExpressionAttributeValues: { ':expected': expectedVersion },
         }),
-      }));
+      };
+      if (this.type === 'Allocation' || this.type === 'Delivery') {
+        await this.client.send(new TransactWriteCommand({ TransactItems: [
+          { Put: put }, ...workFenceOperations(this.tableName, this.organizationId, item as WorkRecord, before as WorkRecord | undefined),
+        ] }));
+      } else await this.client.send(new PutCommand(put));
     } catch (error) {
       if (error instanceof Error && error.name === 'ConditionalCheckFailedException') throw new RecordConflictError('Record exists or version changed');
+      if (error instanceof Error && ['TransactionCanceledException', 'TransactionConflictException'].includes(error.name)) throw new RecordConflictError('Record or related work changed');
       throw error;
     }
   }

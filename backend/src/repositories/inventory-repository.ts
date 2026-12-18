@@ -2,13 +2,15 @@ import { TransactWriteCommand, type DynamoDBDocumentClient } from '@aws-sdk/lib-
 import { type Allocation, parseEntity, quantitySchema } from '../models/entities';
 import { EntityRepository, RecordConflictError } from './entity-repository';
 import { entityKey, toItem } from './keys';
+import { workFenceOperations } from './work-fences';
 
 export class InventoryRepository extends EntityRepository<'Inventory'> {
   constructor(client: DynamoDBDocumentClient, table: string, organizationId: string) {
     super(client, table, organizationId, 'Inventory');
   }
 
-  // Atomic stock reservation + allocation creation. No business HTTP workflow yet.
+  // Legacy internal stock primitive. Public approval uses AllocationService for
+  // demand checks, delivery creation, movements, audits and persistent retries.
   async reserve(allocationInput: Allocation, expectedVersion: number) {
     const allocation = parseEntity('Allocation', allocationInput);
     quantitySchema.min(1).parse(expectedVersion);
@@ -33,8 +35,10 @@ export class InventoryRepository extends EntityRepository<'Inventory'> {
       } },
       { Put: { TableName: this.tableName, Item: toItem('Allocation', allocation), ConditionExpression: 'attribute_not_exists(PK)' } },
       { ConditionCheck: { TableName: this.tableName, Key: entityKey(this.organizationId, 'Shelter', allocation.shelterId),
-        ConditionExpression: 'attribute_exists(PK) AND attribute_not_exists(deletedAt)',
+        ConditionExpression: 'attribute_exists(PK) AND #s = :active AND attribute_not_exists(deletedAt)',
+        ExpressionAttributeNames: { '#s': 'status' }, ExpressionAttributeValues: { ':active': 'ACTIVE' },
       } },
+      ...workFenceOperations(this.tableName, this.organizationId, allocation, undefined, ['Shelter']),
     ] }));
     return next;
   }

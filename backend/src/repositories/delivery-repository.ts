@@ -2,6 +2,7 @@ import { TransactWriteCommand, type DynamoDBDocumentClient } from '@aws-sdk/lib-
 import { EntityRepository, RecordConflictError } from './entity-repository';
 import { entityKey, toItem } from './keys';
 import { idSchema, quantitySchema } from '../models/entities';
+import { workFenceOperations } from './work-fences';
 
 export class DeliveryRepository extends EntityRepository<'Delivery'> {
   constructor(client: DynamoDBDocumentClient, table: string, organizationId: string) {
@@ -18,6 +19,7 @@ export class DeliveryRepository extends EntityRepository<'Delivery'> {
     }
     const next = this.validate({ ...current, volunteerId, version: expectedVersion + 1, updatedAt: new Date().toISOString() });
     await this.client.send(new TransactWriteCommand({ TransactItems: [
+      ...workFenceOperations(this.tableName, this.organizationId, next, current),
       { Put: { TableName: this.tableName, Item: toItem('Delivery', next),
         ConditionExpression: '#v = :v AND attribute_not_exists(volunteerId) AND attribute_not_exists(deletedAt)',
         ExpressionAttributeNames: { '#v': 'version' }, ExpressionAttributeValues: { ':v': expectedVersion },
