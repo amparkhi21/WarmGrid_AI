@@ -1,0 +1,43 @@
+{
+  "organizationId": "NGO-DEMO-001",
+  "shelters": [{
+    "id": "SH-101", "organizationId": "NGO-DEMO-001",
+    "name": "Demo North River Shelter", "area": "North Delhi",
+    "people": 180, "needed": 180, "received": 0,
+    "temp": 1, "risk": "Critical", "lat": 28.674, "lng": 77.244,
+    "status": "ACTIVE", "version": 1, "requirementVersion": 1,
+    "createdAt": "2026-12-01T00:00:00.000Z", "updatedAt": "2026-12-01T00:00:00.000Z",
+    "isDemo": true, "address": null, "city": null, "state": null,
+    "maxCapacity": null, "currentOccupancy": 180, "vulnerablePopulation": null,
+    "overCapacity": null, "assignedManagerId": null,
+    "requirements": [{
+      "resourceType": "BLANKET", "requiredQuantity": 180, "availableQuantity": 0,
+      "confirmedIncomingQuantity": 80, "physicalShortage": 180, "netUnmetDemand": 100
+    }]
+  }],
+  "collectionCentres": [{
+    "id": "CC-1", "organizationId": "NGO-DEMO-001",
+    "name": "Demo Collection Centre 1", "area": "North Delhi", "lat": 28.6, "lng": 77.2,
+    "status": "ACTIVE", "version": 1, "isDemo": true,
+    "createdAt": "2026-12-01T00:00:00.000Z", "updatedAt": "2026-12-01T00:00:00.000Z",
+    "address": null, "city": null, "state": null,
+    "inventorySummary": {
+      "availableQuantity": 570, "reservedQuantity": 80, "inTransitQuantity": 0,
+      "distributedQuantity": 30, "receivedQuantity": 680
+    }
+  }],
+  "inventory": [{
+    "id": "CC-1_BLANKET", "organizationId": "NGO-DEMO-001",
+    "collectionCentreId": "CC-1", "resourceType": "BLANKET", "status": "ACTIVE",
+    "availableQuantity": 390, "reservedQuantity": 80, "inTransitQuantity": 0,
+    "distributedQuantity": 30, "receivedQuantity": 500, "totalReceivedQuantity": 500,
+    "lastUpdatedAt": "2026-12-01T00:00:00.000Z", "version": 1,
+    "createdAt": "2026-12-01T00:00:00.000Z", "updatedAt": "2026-12-01T00:00:00.000Z",
+    "isDemo": true, "lowStockThreshold": 10, "lowStock": false, "availability": "AVAILABLE"
+  }],
+  "confirmedIncoming": [{
+    "allocationId": "AL-1", "organizationId": "NGO-DEMO-001", "shelterId": "SH-101",
+    "collectionCentreId": "CC-1", "resourceType": "BLANKET", "quantity": 80,
+    "status": "RESERVED", "deliveryId": "DL-1"
+  }]
+}

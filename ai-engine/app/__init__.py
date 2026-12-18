@@ -1,0 +1,1 @@
+"""WarmGrid AI service foundation."""

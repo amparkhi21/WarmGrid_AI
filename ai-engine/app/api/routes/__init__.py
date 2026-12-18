@@ -1,0 +1,1 @@
+"""Implemented diagnostic routes only."""
