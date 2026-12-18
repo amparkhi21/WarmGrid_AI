@@ -25,7 +25,8 @@
     "smoke:management": "npm run build && node scripts/smoke-management.mjs",
     "smoke:donations": "npm run build && node scripts/smoke-donations.mjs",
     "smoke:allocations": "npm run build && node scripts/smoke-allocations.mjs",
-    "smoke:deliveries": "npm run build && node scripts/smoke-deliveries.mjs"
+    "smoke:deliveries": "npm run build && node scripts/smoke-deliveries.mjs",
+    "smoke:ai": "npm run build && node scripts/smoke-ai.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-dynamodb": "3.1192.0",

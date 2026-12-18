@@ -14,6 +14,7 @@ export interface AllocationChange {
   actor: AuthContext; allocation: Allocation; before?: Allocation;
   shelter: Shelter; centre: CollectionCentre; activeParents: boolean; workRevision: number;
   inventory?: Inventory; inventoryVersion?: number;
+  inventoryCheck?: Inventory;
   delivery?: Delivery; deliveryBefore?: Delivery;
   movement?: InventoryMovement; audits: AuditLog[]; idempotency?: IdempotencyRecord;
 }
@@ -40,7 +41,7 @@ export class AllocationRepository implements AllocationStore {
   }
   async commit(c: AllocationChange) {
     if ([c.actor.organizationId, c.allocation.organizationId, c.shelter.organizationId, c.centre.organizationId,
-      c.inventory?.organizationId ?? this.org, c.delivery?.organizationId ?? this.org].some((org) => org !== this.org)) throw new Error('Organization mismatch');
+      c.inventory?.organizationId ?? this.org, c.inventoryCheck?.organizationId ?? this.org, c.delivery?.organizationId ?? this.org].some((org) => org !== this.org)) throw new Error('Organization mismatch');
     const actions: NonNullable<TransactWriteCommandInput['TransactItems']> = [{ Put: {
       TableName: this.table, Item: toItem('Allocation', c.allocation),
       ConditionExpression: c.before ? '#v = :v AND #s = :s AND attribute_not_exists(deletedAt)' : 'attribute_not_exists(PK)',
@@ -71,6 +72,12 @@ export class AllocationRepository implements AllocationStore {
         ExpressionAttributeValues: { ':v': c.inventoryVersion, ':active': 'ACTIVE', ':quantity': c.allocation.quantity },
       } });
     }
+    if (c.inventoryCheck && !c.inventory) actions.push({ ConditionCheck: {
+      TableName: this.table, Key: entityKey(this.org, 'Inventory', c.inventoryCheck.id),
+      ConditionExpression: '#v = :v AND #s = :active AND availableQuantity >= :q AND attribute_not_exists(deletedAt)',
+      ExpressionAttributeNames: { '#v': 'version', '#s': 'status' },
+      ExpressionAttributeValues: { ':v': c.inventoryCheck.version, ':active': 'ACTIVE', ':q': c.allocation.quantity },
+    } });
     if (c.delivery) actions.push({ Put: { TableName: this.table, Item: toItem('Delivery', c.delivery),
       ConditionExpression: c.deliveryBefore ? '#v = :v AND #s IN (:pending, :legacy) AND attribute_not_exists(volunteerId) AND attribute_not_exists(deletedAt)' : 'attribute_not_exists(PK)',
       ...(c.deliveryBefore ? { ExpressionAttributeNames: { '#v': 'version', '#s': 'status' },

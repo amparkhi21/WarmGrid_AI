@@ -14,11 +14,13 @@ import type { AllocationQuery, ApproveAllocationInput, CreateAllocationInput, De
 import { requestFingerprint } from './donation-service';
 import { calculateShortages } from './management-calculations';
 import { allocationReviews, commitmentIntegrity, linkedDeliveries, matchingDelivery, releaseEligible, requirementRevision } from './allocation-calculations';
+import { workFingerprint } from './ai-snapshot';
 
 const unavailable = () => new AppError(404, 'RESOURCE_UNAVAILABLE', 'Resource unavailable');
 function fail(code: string, message: string): never { throw new AppError(409, code, message); }
 const cursorSchema = z.object({ scope: z.string(), cursor: z.string().min(1).max(4096) }).strict();
 export type TrustedRecommendationSource = 'MANUAL' | 'AI';
+export interface AIProposalGuard { expiresAt: number; shelterVersion: number; centreVersion: number; inventoryVersion: number; requirementVersion: number; workFingerprint: string }
 
 export class AllocationService {
   private factory: ((org: string) => AllocationStore) | undefined;
@@ -102,17 +104,27 @@ export class AllocationService {
   }
   // The source argument is internal-only. HTTP always uses MANUAL and strictly
   // rejects recommendationSource, actor, stock values and other trusted metadata.
-  async propose(actor: AuthContext, input: CreateAllocationInput, key: string | undefined, correlationId: string, source: TrustedRecommendationSource = 'MANUAL') {
+  async propose(actor: AuthContext, input: CreateAllocationInput, key: string | undefined, correlationId: string, source: TrustedRecommendationSource = 'MANUAL', guard?: AIProposalGuard) {
     this.role(actor, true); const store = this.store(actor);
-    return this.execute(store, actor, 'allocations:create', key, { ...input, source }, async () => {
+    return this.execute(store, actor, guard ? 'ai:allocations:create' : 'allocations:create', key, { ...input, source, ...(guard ? { guard } : {}) }, async () => {
       const { shelter, centre } = await this.parents(store, actor, input, true), work = await store.work(shelter.id);
       const stockId = inventoryId(centre.id, input.resourceType), stock = await store.repo('Inventory').get(stockId), now = new Date().toISOString();
+      if (guard) {
+        if (Date.now() > guard.expiresAt || shelter.version !== guard.shelterVersion || centre.version !== guard.centreVersion
+          || requirementRevision(shelter) !== guard.requirementVersion || stock?.version !== guard.inventoryVersion
+          || workFingerprint(work.allocations, work.deliveries, shelter.id) !== guard.workFingerprint) fail('AI_STALE_RECOMMENDATION', 'Recommendation is stale; request a new analysis');
+        if (!stock || stock.status !== 'ACTIVE' || stock.availableQuantity < input.quantity) fail('INSUFFICIENT_STOCK', 'Insufficient available inventory');
+        if (!commitmentIntegrity(shelter, work.allocations, work.deliveries, input.resourceType)) fail('ALLOCATION_REVIEW_REQUIRED', 'Existing commitments require review');
+        const demand = calculateShortages(shelter, work.allocations, work.deliveries).find(r => r.resourceType === input.resourceType)!;
+        if (demand.netUnmetDemand < input.quantity) fail('INSUFFICIENT_DEMAND', 'Quantity exceeds current net unmet shelter demand');
+      }
       const allocation = allocationSchema.parse({ ...input, id: randomUUID(), organizationId: actor.organizationId,
         inventoryId: stockId, status: 'PROPOSED', createdBy: actor.userId, recommendationSource: source,
         requirementVersion: requirementRevision(shelter), inventoryVersion: stock?.version ?? 0,
         createdAt: now, updatedAt: now, version: 1, isDemo: actor.profile.isDemo });
       const result = { status: 201, record: this.dto(allocation, shelter, { ...work, allocations: [...work.allocations, allocation] }, centre.name) };
       return { result, change: { actor, allocation, shelter, centre, activeParents: true, workRevision: work.revision,
+        ...(guard && stock ? { inventoryCheck: stock } : {}),
         audits: this.audits(actor, allocation, correlationId, ['ALLOCATION_CREATED']) } };
     });
   }

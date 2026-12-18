@@ -88,6 +88,7 @@ export const allocationSchema = base.extend({
   requirementVersion: quantitySchema.min(1).optional(), inventoryVersion: quantitySchema.optional(), deliveryId: idSchema.optional(),
 }).strict();
 export const deliverySchema = base.extend({
+  expectedArrivalAt: z.iso.datetime().optional(),
   shelterId: idSchema, allocationId: idSchema, collectionCentreId: idSchema,
   resourceType: resourceTypeSchema, quantity: quantitySchema.min(1), volunteerId: idSchema.optional(),
   status: z.enum(['Pending', 'In transit', 'Delivered', 'PENDING', 'CLAIMED', 'PICKED_UP', 'IN_TRANSIT', 'DELIVERED', 'CANCELLED', 'FAILED', 'RETURNED']),

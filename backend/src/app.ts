@@ -18,8 +18,10 @@ import { AllocationService } from './services/allocation-service';
 import { createAllocationRouter } from './routes/allocations';
 import { DeliveryService } from './services/delivery-service';
 import { createDeliveryRouter, createVolunteerRouter } from './routes/deliveries';
+import { AIService } from './services/ai-service';
+import { createAIRouter } from './routes/ai';
 
-export function createApp(config: Environment = loadEnvironment(), logger: Logger = createLogger(config.LOG_LEVEL), authService?: AuthService, managementService?: ManagementService, donationService?: DonationService, allocationService?: AllocationService, deliveryService?: DeliveryService) {
+export function createApp(config: Environment = loadEnvironment(), logger: Logger = createLogger(config.LOG_LEVEL), authService?: AuthService, managementService?: ManagementService, donationService?: DonationService, allocationService?: AllocationService, deliveryService?: DeliveryService, aiService?: AIService) {
   const app = express();
   app.disable('x-powered-by');
   app.use(requestId);
@@ -48,6 +50,7 @@ export function createApp(config: Environment = loadEnvironment(), logger: Logge
     const management = managementService ?? new ManagementService(config);
     const donations = donationService ?? new DonationService(config);
     const deliveries = deliveryService ?? new DeliveryService(config);
+    app.use('/api/v1/ai', createAIRouter(config, authentication, logger, aiService ?? new AIService(config, { allocations: allocationService ?? new AllocationService(config) })));
     app.use('/api/v1/deliveries', createDeliveryRouter(config, authentication, logger, deliveries));
     app.use('/api/v1/volunteers', createVolunteerRouter(config, authentication, logger, deliveries));
     app.use('/api/v1/allocations', createAllocationRouter(config, authentication, logger, allocationService ?? new AllocationService(config)));

@@ -1,0 +1,680 @@
+{
+  "success": true,
+  "message": "AI advisory result",
+  "data": {
+    "result": {
+      "summary": "SH-101: current net unmet need = 100 BLANKET [CURRENT]. SH-101: current requirement = 180 BLANKET [CURRENT].",
+      "keyFindings": [
+        "SH-101: current net unmet need = 100 BLANKET [CURRENT].",
+        "SH-101: current requirement = 180 BLANKET [CURRENT].",
+        "SH-101: available at shelter = 0 BLANKET [CURRENT].",
+        "SH-101: committed incoming = 80 BLANKET [CURRENT].",
+        "SH-101: physical shortage = 180 BLANKET [CURRENT].",
+        "SH-101: projected requirement = 180 BLANKET [PROJECTED].",
+        "SH-101: projected net need = 100 BLANKET [PROJECTED].",
+        "SH-101: additional projected need = 0 BLANKET [PROJECTED]."
+      ],
+      "recommendations": [
+        {
+          "priority": 1,
+          "action": "REVIEW_SHORTAGE",
+          "text": "Review the unmet need before planning additional stock.",
+          "evidenceReferences": [
+            "F0001"
+          ],
+          "requiresHumanApproval": true
+        }
+      ],
+      "warnings": [
+        "Advisory only. Human approval is required; no operational action was executed.",
+        "Projected values are planning estimates, not current verified shortages.",
+        "Based only on the supplied authorized snapshot; not a live database check.",
+        "Synthetic demonstration data; not evidence of actual shelter conditions."
+      ],
+      "assumptions": [
+        "Numerical facts come from supplied deterministic results; the model selects evidence and review templates."
+      ],
+      "evidenceReferences": [
+        "F0001",
+        "F0002",
+        "F0003",
+        "F0004",
+        "F0005",
+        "F0006",
+        "F0007",
+        "F0008"
+      ],
+      "facts": [
+        {
+          "evidenceId": "F0001",
+          "subjectId": "SH-101",
+          "metric": "current_net_demand",
+          "value": 100,
+          "unit": "BLANKET",
+          "resourceType": "BLANKET",
+          "basis": "CURRENT",
+          "sourcePath": "demands[0].resources[0].current_net_demand",
+          "asOf": "2026-12-18T11:36:49.313111Z"
+        },
+        {
+          "evidenceId": "F0002",
+          "subjectId": "SH-101",
+          "metric": "current_required",
+          "value": 180,
+          "unit": "BLANKET",
+          "resourceType": "BLANKET",
+          "basis": "CURRENT",
+          "sourcePath": "demands[0].resources[0].current_required",
+          "asOf": "2026-12-18T11:36:49.313111Z"
+        },
+        {
+          "evidenceId": "F0003",
+          "subjectId": "SH-101",
+          "metric": "available_quantity",
+          "value": 0,
+          "unit": "BLANKET",
+          "resourceType": "BLANKET",
+          "basis": "CURRENT",
+          "sourcePath": "demands[0].resources[0].available_quantity",
+          "asOf": "2026-12-18T11:36:49.313111Z"
+        },
+        {
+          "evidenceId": "F0004",
+          "subjectId": "SH-101",
+          "metric": "confirmed_incoming",
+          "value": 80,
+          "unit": "BLANKET",
+          "resourceType": "BLANKET",
+          "basis": "CURRENT",
+          "sourcePath": "demands[0].resources[0].confirmed_incoming",
+          "asOf": "2026-12-18T11:36:49.313111Z"
+        },
+        {
+          "evidenceId": "F0005",
+          "subjectId": "SH-101",
+          "metric": "physical_shortage",
+          "value": 180,
+          "unit": "BLANKET",
+          "resourceType": "BLANKET",
+          "basis": "CURRENT",
+          "sourcePath": "demands[0].resources[0].physical_shortage",
+          "asOf": "2026-12-18T11:36:49.313111Z"
+        },
+        {
+          "evidenceId": "F0006",
+          "subjectId": "SH-101",
+          "metric": "projected_required",
+          "value": 180,
+          "unit": "BLANKET",
+          "resourceType": "BLANKET",
+          "basis": "PROJECTED",
+          "sourcePath": "demands[0].resources[0].projected_required",
+          "asOf": "2026-12-18T11:36:49.313111Z"
+        },
+        {
+          "evidenceId": "F0007",
+          "subjectId": "SH-101",
+          "metric": "projected_net_demand",
+          "value": 100,
+          "unit": "BLANKET",
+          "resourceType": "BLANKET",
+          "basis": "PROJECTED",
+          "sourcePath": "demands[0].resources[0].projected_net_demand",
+          "asOf": "2026-12-18T11:36:49.313111Z"
+        },
+        {
+          "evidenceId": "F0008",
+          "subjectId": "SH-101",
+          "metric": "additional_projected_demand",
+          "value": 0,
+          "unit": "BLANKET",
+          "resourceType": "BLANKET",
+          "basis": "PROJECTED",
+          "sourcePath": "demands[0].resources[0].additional_projected_demand",
+          "asOf": "2026-12-18T11:36:49.313111Z"
+        },
+        {
+          "evidenceId": "F0009",
+          "subjectId": "SH-102",
+          "metric": "current_net_demand",
+          "value": 85,
+          "unit": "BLANKET",
+          "resourceType": "BLANKET",
+          "basis": "CURRENT",
+          "sourcePath": "demands[1].resources[0].current_net_demand",
+          "asOf": "2026-12-18T11:36:49.313923Z"
+        },
+        {
+          "evidenceId": "F0010",
+          "subjectId": "SH-102",
+          "metric": "current_required",
+          "value": 145,
+          "unit": "BLANKET",
+          "resourceType": "BLANKET",
+          "basis": "CURRENT",
+          "sourcePath": "demands[1].resources[0].current_required",
+          "asOf": "2026-12-18T11:36:49.313923Z"
+        },
+        {
+          "evidenceId": "F0011",
+          "subjectId": "SH-102",
+          "metric": "available_quantity",
+          "value": 0,
+          "unit": "BLANKET",
+          "resourceType": "BLANKET",
+          "basis": "CURRENT",
+          "sourcePath": "demands[1].resources[0].available_quantity",
+          "asOf": "2026-12-18T11:36:49.313923Z"
+        },
+        {
+          "evidenceId": "F0012",
+          "subjectId": "SH-102",
+          "metric": "confirmed_incoming",
+          "value": 60,
+          "unit": "BLANKET",
+          "resourceType": "BLANKET",
+          "basis": "CURRENT",
+          "sourcePath": "demands[1].resources[0].confirmed_incoming",
+          "asOf": "2026-12-18T11:36:49.313923Z"
+        },
+        {
+          "evidenceId": "F0013",
+          "subjectId": "SH-102",
+          "metric": "physical_shortage",
+          "value": 145,
+          "unit": "BLANKET",
+          "resourceType": "BLANKET",
+          "basis": "CURRENT",
+          "sourcePath": "demands[1].resources[0].physical_shortage",
+          "asOf": "2026-12-18T11:36:49.313923Z"
+        },
+        {
+          "evidenceId": "F0014",
+          "subjectId": "SH-102",
+          "metric": "projected_required",
+          "value": 145,
+          "unit": "BLANKET",
+          "resourceType": "BLANKET",
+          "basis": "PROJECTED",
+          "sourcePath": "demands[1].resources[0].projected_required",
+          "asOf": "2026-12-18T11:36:49.313923Z"
+        },
+        {
+          "evidenceId": "F0015",
+          "subjectId": "SH-102",
+          "metric": "projected_net_demand",
+          "value": 85,
+          "unit": "BLANKET",
+          "resourceType": "BLANKET",
+          "basis": "PROJECTED",
+          "sourcePath": "demands[1].resources[0].projected_net_demand",
+          "asOf": "2026-12-18T11:36:49.313923Z"
+        },
+        {
+          "evidenceId": "F0016",
+          "subjectId": "SH-102",
+          "metric": "additional_projected_demand",
+          "value": 0,
+          "unit": "BLANKET",
+          "resourceType": "BLANKET",
+          "basis": "PROJECTED",
+          "sourcePath": "demands[1].resources[0].additional_projected_demand",
+          "asOf": "2026-12-18T11:36:49.313923Z"
+        },
+        {
+          "evidenceId": "F0017",
+          "subjectId": "SH-103",
+          "metric": "current_net_demand",
+          "value": 80,
+          "unit": "BLANKET",
+          "resourceType": "BLANKET",
+          "basis": "CURRENT",
+          "sourcePath": "demands[2].resources[0].current_net_demand",
+          "asOf": "2026-12-18T11:36:49.314303Z"
+        },
+        {
+          "evidenceId": "F0018",
+          "subjectId": "SH-103",
+          "metric": "current_required",
+          "value": 120,
+          "unit": "BLANKET",
+          "resourceType": "BLANKET",
+          "basis": "CURRENT",
+          "sourcePath": "demands[2].resources[0].current_required",
+          "asOf": "2026-12-18T11:36:49.314303Z"
+        },
+        {
+          "evidenceId": "F0019",
+          "subjectId": "SH-103",
+          "metric": "available_quantity",
+          "value": 40,
+          "unit": "BLANKET",
+          "resourceType": "BLANKET",
+          "basis": "CURRENT",
+          "sourcePath": "demands[2].resources[0].available_quantity",
+          "asOf": "2026-12-18T11:36:49.314303Z"
+        },
+        {
+          "evidenceId": "F0020",
+          "subjectId": "SH-103",
+          "metric": "confirmed_incoming",
+          "value": 0,
+          "unit": "BLANKET",
+          "resourceType": "BLANKET",
+          "basis": "CURRENT",
+          "sourcePath": "demands[2].resources[0].confirmed_incoming",
+          "asOf": "2026-12-18T11:36:49.314303Z"
+        },
+        {
+          "evidenceId": "F0021",
+          "subjectId": "SH-103",
+          "metric": "physical_shortage",
+          "value": 80,
+          "unit": "BLANKET",
+          "resourceType": "BLANKET",
+          "basis": "CURRENT",
+          "sourcePath": "demands[2].resources[0].physical_shortage",
+          "asOf": "2026-12-18T11:36:49.314303Z"
+        },
+        {
+          "evidenceId": "F0022",
+          "subjectId": "SH-103",
+          "metric": "projected_required",
+          "value": 120,
+          "unit": "BLANKET",
+          "resourceType": "BLANKET",
+          "basis": "PROJECTED",
+          "sourcePath": "demands[2].resources[0].projected_required",
+          "asOf": "2026-12-18T11:36:49.314303Z"
+        },
+        {
+          "evidenceId": "F0023",
+          "subjectId": "SH-103",
+          "metric": "projected_net_demand",
+          "value": 80,
+          "unit": "BLANKET",
+          "resourceType": "BLANKET",
+          "basis": "PROJECTED",
+          "sourcePath": "demands[2].resources[0].projected_net_demand",
+          "asOf": "2026-12-18T11:36:49.314303Z"
+        },
+        {
+          "evidenceId": "F0024",
+          "subjectId": "SH-103",
+          "metric": "additional_projected_demand",
+          "value": 0,
+          "unit": "BLANKET",
+          "resourceType": "BLANKET",
+          "basis": "PROJECTED",
+          "sourcePath": "demands[2].resources[0].additional_projected_demand",
+          "asOf": "2026-12-18T11:36:49.314303Z"
+        },
+        {
+          "evidenceId": "F0025",
+          "subjectId": "SH-104",
+          "metric": "current_net_demand",
+          "value": 65,
+          "unit": "BLANKET",
+          "resourceType": "BLANKET",
+          "basis": "CURRENT",
+          "sourcePath": "demands[3].resources[0].current_net_demand",
+          "asOf": "2026-12-18T11:36:49.314863Z"
+        },
+        {
+          "evidenceId": "F0026",
+          "subjectId": "SH-104",
+          "metric": "current_required",
+          "value": 95,
+          "unit": "BLANKET",
+          "resourceType": "BLANKET",
+          "basis": "CURRENT",
+          "sourcePath": "demands[3].resources[0].current_required",
+          "asOf": "2026-12-18T11:36:49.314863Z"
+        },
+        {
+          "evidenceId": "F0027",
+          "subjectId": "SH-104",
+          "metric": "available_quantity",
+          "value": 30,
+          "unit": "BLANKET",
+          "resourceType": "BLANKET",
+          "basis": "CURRENT",
+          "sourcePath": "demands[3].resources[0].available_quantity",
+          "asOf": "2026-12-18T11:36:49.314863Z"
+        },
+        {
+          "evidenceId": "F0028",
+          "subjectId": "SH-104",
+          "metric": "confirmed_incoming",
+          "value": 0,
+          "unit": "BLANKET",
+          "resourceType": "BLANKET",
+          "basis": "CURRENT",
+          "sourcePath": "demands[3].resources[0].confirmed_incoming",
+          "asOf": "2026-12-18T11:36:49.314863Z"
+        },
+        {
+          "evidenceId": "F0029",
+          "subjectId": "SH-104",
+          "metric": "physical_shortage",
+          "value": 65,
+          "unit": "BLANKET",
+          "resourceType": "BLANKET",
+          "basis": "CURRENT",
+          "sourcePath": "demands[3].resources[0].physical_shortage",
+          "asOf": "2026-12-18T11:36:49.314863Z"
+        },
+        {
+          "evidenceId": "F0030",
+          "subjectId": "SH-104",
+          "metric": "projected_required",
+          "value": 95,
+          "unit": "BLANKET",
+          "resourceType": "BLANKET",
+          "basis": "PROJECTED",
+          "sourcePath": "demands[3].resources[0].projected_required",
+          "asOf": "2026-12-18T11:36:49.314863Z"
+        },
+        {
+          "evidenceId": "F0031",
+          "subjectId": "SH-104",
+          "metric": "projected_net_demand",
+          "value": 65,
+          "unit": "BLANKET",
+          "resourceType": "BLANKET",
+          "basis": "PROJECTED",
+          "sourcePath": "demands[3].resources[0].projected_net_demand",
+          "asOf": "2026-12-18T11:36:49.314863Z"
+        },
+        {
+          "evidenceId": "F0032",
+          "subjectId": "SH-104",
+          "metric": "additional_projected_demand",
+          "value": 0,
+          "unit": "BLANKET",
+          "resourceType": "BLANKET",
+          "basis": "PROJECTED",
+          "sourcePath": "demands[3].resources[0].additional_projected_demand",
+          "asOf": "2026-12-18T11:36:49.314863Z"
+        },
+        {
+          "evidenceId": "F0033",
+          "subjectId": "SH-105",
+          "metric": "current_net_demand",
+          "value": 0,
+          "unit": "BLANKET",
+          "resourceType": "BLANKET",
+          "basis": "CURRENT",
+          "sourcePath": "demands[4].resources[0].current_net_demand",
+          "asOf": "2026-12-18T11:36:49.315305Z"
+        },
+        {
+          "evidenceId": "F0034",
+          "subjectId": "SH-105",
+          "metric": "current_required",
+          "value": 0,
+          "unit": "BLANKET",
+          "resourceType": "BLANKET",
+          "basis": "CURRENT",
+          "sourcePath": "demands[4].resources[0].current_required",
+          "asOf": "2026-12-18T11:36:49.315305Z"
+        },
+        {
+          "evidenceId": "F0035",
+          "subjectId": "SH-105",
+          "metric": "available_quantity",
+          "value": 0,
+          "unit": "BLANKET",
+          "resourceType": "BLANKET",
+          "basis": "CURRENT",
+          "sourcePath": "demands[4].resources[0].available_quantity",
+          "asOf": "2026-12-18T11:36:49.315305Z"
+        },
+        {
+          "evidenceId": "F0036",
+          "subjectId": "SH-105",
+          "metric": "confirmed_incoming",
+          "value": 0,
+          "unit": "BLANKET",
+          "resourceType": "BLANKET",
+          "basis": "CURRENT",
+          "sourcePath": "demands[4].resources[0].confirmed_incoming",
+          "asOf": "2026-12-18T11:36:49.315305Z"
+        },
+        {
+          "evidenceId": "F0037",
+          "subjectId": "SH-105",
+          "metric": "physical_shortage",
+          "value": 0,
+          "unit": "BLANKET",
+          "resourceType": "BLANKET",
+          "basis": "CURRENT",
+          "sourcePath": "demands[4].resources[0].physical_shortage",
+          "asOf": "2026-12-18T11:36:49.315305Z"
+        },
+        {
+          "evidenceId": "F0038",
+          "subjectId": "SH-105",
+          "metric": "projected_required",
+          "value": 0,
+          "unit": "BLANKET",
+          "resourceType": "BLANKET",
+          "basis": "PROJECTED",
+          "sourcePath": "demands[4].resources[0].projected_required",
+          "asOf": "2026-12-18T11:36:49.315305Z"
+        },
+        {
+          "evidenceId": "F0039",
+          "subjectId": "SH-105",
+          "metric": "projected_net_demand",
+          "value": 0,
+          "unit": "BLANKET",
+          "resourceType": "BLANKET",
+          "basis": "PROJECTED",
+          "sourcePath": "demands[4].resources[0].projected_net_demand",
+          "asOf": "2026-12-18T11:36:49.315305Z"
+        },
+        {
+          "evidenceId": "F0040",
+          "subjectId": "SH-105",
+          "metric": "additional_projected_demand",
+          "value": 0,
+          "unit": "BLANKET",
+          "resourceType": "BLANKET",
+          "basis": "PROJECTED",
+          "sourcePath": "demands[4].resources[0].additional_projected_demand",
+          "asOf": "2026-12-18T11:36:49.315305Z"
+        }
+      ],
+      "requiresHumanApproval": true,
+      "advisoryOnly": true,
+      "grantsExecutionPermission": false,
+      "language": "en",
+      "provider": "DETERMINISTIC",
+      "generationMode": "DETERMINISTIC_FALLBACK",
+      "providerExecution": "NOT_CALLED",
+      "fallbackReason": "BEDROCK_DISABLED",
+      "tokenUsage": null,
+      "contextFingerprint": "25bf31f50db5667d4be0a5f3c7c7272d12329c2688be5f5158f6c18f8fdf4d3e",
+      "omittedFactCount": 0,
+      "requiresStructuredInputs": false,
+      "suggestedCalculationEndpoint": null,
+      "synthetic": true,
+      "generatedAt": "2026-12-18T11:36:49.341918Z",
+      "inventoryGrounding": {
+        "basis": "DATABASE_AVAILABLE_STOCK",
+        "quantities": {
+          "BLANKET": 610,
+          "JACKET": 110,
+          "SWEATER": 80,
+          "GLOVES": 100,
+          "SOCKS": 120,
+          "OTHER": 40
+        }
+      },
+      "answer": "SH-101: current net unmet need = 100 BLANKET [CURRENT]. SH-101: current requirement = 180 BLANKET [CURRENT].",
+      "answerGenerationMode": "AI_ENGINE_DETERMINISTIC_FALLBACK"
+    },
+    "snapshot": {
+      "generatedAt": "2026-12-18T11:36:49.299Z",
+      "readStartedAt": "2026-12-18T11:36:49.261Z",
+      "fingerprint": "cf33002f257269253f6088b9d6c8e9cf6a354ac30f4baf7f27849cf5e0d76e04",
+      "consistency": "REVALIDATED_MULTI_READ",
+      "transactional": false,
+      "completeness": "COMPLETE_WITHIN_SCOPE",
+      "sourceVersions": {
+        "shelters": [
+          [
+            "SH-101",
+            2
+          ],
+          [
+            "SH-102",
+            2
+          ],
+          [
+            "SH-103",
+            2
+          ],
+          [
+            "SH-104",
+            2
+          ],
+          [
+            "SH-105",
+            3
+          ]
+        ],
+        "centres": [
+          [
+            "CC-1",
+            2
+          ],
+          [
+            "CC-2",
+            2
+          ],
+          [
+            "CC-3",
+            2
+          ]
+        ],
+        "inventory": [
+          [
+            "CC-1_BLANKET",
+            2
+          ],
+          [
+            "CC-1_GLOVES",
+            2
+          ],
+          [
+            "CC-1_JACKET",
+            2
+          ],
+          [
+            "CC-1_OTHER",
+            2
+          ],
+          [
+            "CC-1_SOCKS",
+            2
+          ],
+          [
+            "CC-1_SWEATER",
+            2
+          ],
+          [
+            "CC-2_BLANKET",
+            2
+          ],
+          [
+            "CC-2_GLOVES",
+            2
+          ],
+          [
+            "CC-2_JACKET",
+            2
+          ],
+          [
+            "CC-2_OTHER",
+            2
+          ],
+          [
+            "CC-2_SOCKS",
+            2
+          ],
+          [
+            "CC-2_SWEATER",
+            2
+          ],
+          [
+            "CC-3_BLANKET",
+            2
+          ],
+          [
+            "CC-3_GLOVES",
+            2
+          ],
+          [
+            "CC-3_JACKET",
+            2
+          ],
+          [
+            "CC-3_OTHER",
+            2
+          ],
+          [
+            "CC-3_SOCKS",
+            2
+          ],
+          [
+            "CC-3_SWEATER",
+            2
+          ]
+        ],
+        "allocations": [
+          [
+            "AL-1",
+            1
+          ],
+          [
+            "AL-2",
+            1
+          ],
+          [
+            "AL-3",
+            1
+          ],
+          [
+            "AL-4",
+            1
+          ]
+        ],
+        "deliveries": [
+          [
+            "DL-1",
+            2
+          ],
+          [
+            "DL-2",
+            2
+          ],
+          [
+            "DL-3",
+            1
+          ],
+          [
+            "DL-4",
+            1
+          ]
+        ]
+      },
+      "warnings": [
+        "Reads are individually consistent, not an atomic database snapshot.",
+        "Quantities are individual resource units; donation pledges are not stock."
+      ],
+      "dataCompleteness": "COMPLETE"
+    }
+  }
+}
