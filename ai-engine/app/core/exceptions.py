@@ -6,7 +6,13 @@ from starlette.exceptions import HTTPException
 from starlette.responses import JSONResponse
 from starlette.types import Scope
 
+from app.core.allocation_errors import AllocationInputError
+from app.core.bedrock_config import AIInputError, GenerationError
+from app.core.demand_errors import DemandInputError
 from app.core.logging import get_logger
+from app.core.reallocation_errors import ReallocationInputError
+from app.core.simulation_errors import SimulationInputError
+from app.core.weather_errors import WeatherError
 from app.schemas.common import ErrorDetail, Failure
 
 
@@ -53,3 +59,52 @@ def internal_error_response(scope: Scope) -> JSONResponse:
         },
     )
     return error_response(scope, 500, "INTERNAL_SERVER_ERROR", "An unexpected error occurred")
+
+
+async def weather_error_handler(request: Request, error: WeatherError) -> JSONResponse:
+    return error_response(request.scope, error.status, error.code, error.message)
+
+
+async def demand_error_handler(request: Request, error: DemandInputError) -> JSONResponse:
+    return error_response(
+        request.scope, 422, "INVALID_DEMAND_INPUT", "Invalid planning timestamp or horizon"
+    )
+
+
+async def allocation_error_handler(request: Request, error: AllocationInputError) -> JSONResponse:
+    return error_response(
+        request.scope,
+        422,
+        "INVALID_ALLOCATION_INPUT",
+        "Allocation request exceeds configured limits",
+    )
+
+
+async def simulation_error_handler(request: Request, error: SimulationInputError) -> JSONResponse:
+    return error_response(
+        request.scope,
+        422,
+        "INVALID_SIMULATION_INPUT",
+        "Invalid hypothetical scenario or configured computational limit exceeded",
+    )
+
+
+async def reallocation_error_handler(
+    request: Request, error: ReallocationInputError
+) -> JSONResponse:
+    return error_response(
+        request.scope,
+        422,
+        "INVALID_REALLOCATION_INPUT",
+        "Reallocation request exceeds configured computational limits",
+    )
+
+
+async def ai_input_error_handler(request: Request, error: AIInputError) -> JSONResponse:
+    return error_response(request.scope, 422, "INVALID_AI_CONTEXT", "Invalid authorized AI context")
+
+
+async def generation_error_handler(request: Request, error: GenerationError) -> JSONResponse:
+    return error_response(
+        request.scope, 503, "AI_GENERATION_UNAVAILABLE", "AI generation is unavailable"
+    )

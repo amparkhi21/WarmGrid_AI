@@ -78,7 +78,9 @@ def test_environment_parsing_and_private_env_file(
     )
     assert Settings(_env_file=None).cors_origins == ["https://backend.example"]
     env = tmp_path / ".env"
-    env.write_text("PORT=8012\nBEDROCK_ENABLED=true\nUNRELATED_SECRET=never-exposed\n")
+    env.write_text(
+        "PORT=8012\nBEDROCK_ENABLED=true\nBEDROCK_MODEL_ID=test.model\nUNRELATED_SECRET=never-exposed\n"
+    )
     assert Settings(_env_file=env).port == 8012
     assert Settings(_env_file=env).bedrock_enabled
     monkeypatch.setenv("PORT", "8013")

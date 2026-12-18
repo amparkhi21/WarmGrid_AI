@@ -1,7 +1,7 @@
 [project]
 name = "warmgrid-ai-engine"
 version = "1.0.0"
-description = "Stateless WarmGrid AI service foundation; algorithms are not implemented"
+description = "Stateless WarmGrid weather, planning and grounded multilingual AI explanations"
 requires-python = ">=3.13,<3.14"
 
 [tool.pytest.ini_options]

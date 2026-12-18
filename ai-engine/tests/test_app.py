@@ -47,17 +47,21 @@ def test_readiness_does_not_claim_ai_is_implemented(client: TestClient) -> None:
     data = response.json()["data"]
     assert data["dependenciesChecked"] is False
     assert data["capabilities"]["httpFoundation"]["operational"] is True
-    for feature in (
-        "weatherIntelligence",
-        "bedrockInference",
-        "riskAssessment",
-        "demandEstimation",
-        "allocationRecommendations",
-        "simulation",
-    ):
+    assert data["capabilities"]["weatherIntelligence"] == {
+        "configured": False,
+        "implemented": True,
+        "operational": False,
+    }
+    assert data["weatherProviderStatus"] == "disabled"
+    assert data["capabilities"]["riskAssessment"] == {
+        "configured": True,
+        "implemented": True,
+        "operational": False,
+    }
+    for feature in ("bedrockInference",):
         assert data["capabilities"][feature] == {
             "configured": False,
-            "implemented": False,
+            "implemented": True,
             "operational": False,
         }
 
@@ -77,14 +81,15 @@ def test_enabled_flags_are_configuration_only_and_startup_is_offline(
     monkeypatch.setattr(boto3.session.Session, "resource", forbidden)
     monkeypatch.setattr(httpx.Client, "request", forbidden)
     monkeypatch.setattr(httpx.AsyncClient, "request", forbidden)
-    app = create_app(Settings(_env_file=None, bedrock_enabled=True, weather_enabled=True))
+    app = create_app(Settings(_env_file=None, bedrock_enabled=True,
+                              bedrock_model_id="test.model", weather_enabled=True))
     with TestClient(app) as client:
-        # TestClient implements its own request method; no HTTP network client is created by app.
+        # The managed weather client is constructed without making any network requests.
         data = client.get("/api/v1/ready").json()["data"]
     for name in ("weatherIntelligence", "bedrockInference"):
         assert data["capabilities"][name] == {
             "configured": True,
-            "implemented": False,
+            "implemented": True,
             "operational": False,
         }
 
@@ -93,7 +98,44 @@ def test_local_docs_and_openapi_only_advertise_implemented_endpoints(client: Tes
     for path in ("/docs", "/redoc", "/openapi.json"):
         assert client.get(path).status_code == 200
     schema = client.get("/openapi.json").json()
-    assert set(schema["paths"]) == {"/", "/api/v1/health", "/api/v1/ready"}
+    assert set(schema["paths"]) == {
+        "/",
+        "/api/v1/health",
+        "/api/v1/ready",
+        "/api/v1/weather/current",
+        "/api/v1/weather/forecast",
+        "/api/v1/weather/batch",
+        "/api/v1/risk/assess",
+        "/api/v1/risk/batch",
+        "/api/v1/risk/rank",
+        "/api/v1/risk/config",
+        "/api/v1/demand/estimate",
+        "/api/v1/demand/batch",
+        "/api/v1/demand/forecast",
+        "/api/v1/demand/summary",
+        "/api/v1/demand/config",
+        "/api/v1/allocation/config",
+        "/api/v1/allocation/recommend",
+        "/api/v1/allocation/batch",
+        "/api/v1/allocation/validate",
+        "/api/v1/simulation/config",
+        "/api/v1/simulation/run",
+        "/api/v1/simulation/compare",
+        "/api/v1/simulation/validate",
+        "/api/v1/reallocation/config",
+        "/api/v1/reallocation/recommend",
+        "/api/v1/reallocation/batch",
+        "/api/v1/reallocation/validate",
+        "/api/v1/reallocation/simulate",
+        "/api/v1/ai/explain/risk",
+        "/api/v1/ai/explain/demand",
+        "/api/v1/ai/explain/allocation",
+        "/api/v1/ai/explain/simulation",
+        "/api/v1/ai/explain/reallocation",
+        "/api/v1/ai/action-plan",
+        "/api/v1/ai/assistant",
+        "/api/v1/ai/capabilities",
+    }
     assert schema["info"]["version"] == "1.0.0"
     assert "Failure" in schema["components"]["schemas"]
 
@@ -218,8 +260,6 @@ async def test_asynchronous_application_transport() -> None:
     app = create_app(Settings(_env_file=None))
     async with (
         app.router.lifespan_context(app),
-        httpx.AsyncClient(
-            transport=httpx.ASGITransport(app=app), base_url="http://test"
-        ) as client,
+        httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client,
     ):
         assert (await client.get("/api/v1/ready")).status_code == 200

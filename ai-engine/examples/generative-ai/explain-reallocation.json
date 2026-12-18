@@ -1,0 +1,251 @@
+{
+  "context": {
+    "organizationId": "NGO-DEMO-001",
+    "synthetic": true,
+    "reallocation": {
+      "deliveryId": "DL-000",
+      "allocationId": "AL-000",
+      "currentShelterId": "SH-000",
+      "recommendedShelterId": "SH-001",
+      "recommendationStatus": "REASSIGNMENT_RECOMMENDED",
+      "resourceType": "BLANKET",
+      "quantity": 50,
+      "deliveryVersion": 1,
+      "allocationVersion": 1,
+      "destinationRevision": 1,
+      "originalRequirement": {
+        "originalRequiredQuantity": 50,
+        "updatedRequiredQuantity": 0,
+        "availableShelterResources": 0,
+        "incomingIncludingReviewed": 50,
+        "incomingExcludingReviewed": 0,
+        "netDemandExcludingReviewed": 0,
+        "neededPortionOfBundle": 0,
+        "recordedRequirementVersion": 1,
+        "currentRequirementVersion": 2,
+        "requirementChanged": true
+      },
+      "rankedAlternatives": [
+        {
+          "shelterId": "SH-001",
+          "eligibility": "ELIGIBLE",
+          "reasons": [],
+          "verifiedRequirement": 70,
+          "availableShelterResources": 0,
+          "confirmedIncomingExcludingReviewed": 0,
+          "netDemandExcludingReviewed": 70,
+          "remainingDemandAfterBundle": 20,
+          "requirementVersion": 1,
+          "riskScore": 91.5,
+          "riskClassification": "CRITICAL",
+          "distanceKm": null,
+          "distanceUncertain": true,
+          "priorityScore": 75.75,
+          "priorityBreakdown": {
+            "riskScore": 91.5,
+            "remainingDemandScore": 100.0,
+            "proximityScore": 0.0,
+            "riskWeight": 0.5,
+            "demandWeight": 0.3,
+            "proximityWeight": 0.2,
+            "riskContribution": 45.75,
+            "demandContribution": 30.0,
+            "proximityContribution": 0.0,
+            "priorityScore": 75.75
+          },
+          "manualReviewRequired": true,
+          "canAcceptWholeBundle": true
+        },
+        {
+          "shelterId": "SH-002",
+          "eligibility": "ELIGIBLE",
+          "reasons": [],
+          "verifiedRequirement": 100,
+          "availableShelterResources": 0,
+          "confirmedIncomingExcludingReviewed": 0,
+          "netDemandExcludingReviewed": 100,
+          "remainingDemandAfterBundle": 50,
+          "requirementVersion": 1,
+          "riskScore": 91.5,
+          "riskClassification": "CRITICAL",
+          "distanceKm": null,
+          "distanceUncertain": true,
+          "priorityScore": 75.75,
+          "priorityBreakdown": {
+            "riskScore": 91.5,
+            "remainingDemandScore": 100.0,
+            "proximityScore": 0.0,
+            "riskWeight": 0.5,
+            "demandWeight": 0.3,
+            "proximityWeight": 0.2,
+            "riskContribution": 45.75,
+            "demandContribution": 30.0,
+            "proximityContribution": 0.0,
+            "priorityScore": 75.75
+          },
+          "manualReviewRequired": true,
+          "canAcceptWholeBundle": true
+        }
+      ],
+      "excludedCandidates": [
+        {
+          "shelterId": "SH-003",
+          "eligibility": "INELIGIBLE",
+          "reasons": [
+            "INSUFFICIENT_WHOLE_BUNDLE_DEMAND"
+          ],
+          "verifiedRequirement": 30,
+          "availableShelterResources": 0,
+          "confirmedIncomingExcludingReviewed": 0,
+          "netDemandExcludingReviewed": 30,
+          "remainingDemandAfterBundle": null,
+          "requirementVersion": 1,
+          "riskScore": null,
+          "riskClassification": null,
+          "distanceKm": null,
+          "distanceUncertain": true,
+          "priorityScore": null,
+          "priorityBreakdown": null,
+          "manualReviewRequired": true,
+          "canAcceptWholeBundle": false
+        }
+      ],
+      "manualReviewCandidates": [],
+      "distanceOrigin": {
+        "kind": "UNAVAILABLE",
+        "lat": null,
+        "lng": null,
+        "label": "Current delivery location unavailable",
+        "uncertain": true,
+        "coordinateAgeSeconds": null,
+        "warnings": [
+          "No reliable current position; zero proximity for every candidate, weights unchanged."
+        ],
+        "method": "HAVERSINE_GREAT_CIRCLE"
+      },
+      "priorityBreakdown": {
+        "riskScore": 91.5,
+        "remainingDemandScore": 100.0,
+        "proximityScore": 0.0,
+        "riskWeight": 0.5,
+        "demandWeight": 0.3,
+        "proximityWeight": 0.2,
+        "riskContribution": 45.75,
+        "demandContribution": 30.0,
+        "proximityContribution": 0.0,
+        "priorityScore": 75.75
+      },
+      "proposedReassignment": {
+        "version": 1,
+        "destinationRevision": 1,
+        "allocationVersion": 1,
+        "shelterId": "SH-001",
+        "requirementVersion": 1,
+        "reason": "Review DL-000: REASSIGNMENT_RECOMMENDED; whole bundle 50 BLANKET; NGO approval and fresh revalidation required."
+      },
+      "simulation": {
+        "simulationOnly": true,
+        "beforeShelterId": "SH-000",
+        "afterShelterId": "SH-001",
+        "quantity": 50,
+        "resourceType": "BLANKET",
+        "before": [
+          {
+            "shelterId": "SH-000",
+            "resourceType": "BLANKET",
+            "physicalShortage": 0,
+            "confirmedIncoming": 50,
+            "netUnmetDemand": 0,
+            "riskScore": 56.5,
+            "riskClassification": "MODERATE"
+          },
+          {
+            "shelterId": "SH-001",
+            "resourceType": "BLANKET",
+            "physicalShortage": 70,
+            "confirmedIncoming": 0,
+            "netUnmetDemand": 70,
+            "riskScore": 91.5,
+            "riskClassification": "CRITICAL"
+          }
+        ],
+        "after": [
+          {
+            "shelterId": "SH-000",
+            "resourceType": "BLANKET",
+            "physicalShortage": 0,
+            "confirmedIncoming": 0,
+            "netUnmetDemand": 0,
+            "riskScore": 56.5,
+            "riskClassification": "MODERATE"
+          },
+          {
+            "shelterId": "SH-001",
+            "resourceType": "BLANKET",
+            "physicalShortage": 70,
+            "confirmedIncoming": 50,
+            "netUnmetDemand": 20,
+            "riskScore": 66.5,
+            "riskClassification": "HIGH"
+          }
+        ],
+        "sourceCommitmentReleased": 50,
+        "targetCommitmentAdded": 50,
+        "inventoryFingerprintBefore": "7bac6b0f41e4cf270524b239eb618750ac4f72e8111955172e826e455ffc971e",
+        "inventoryFingerprintAfter": "7bac6b0f41e4cf270524b239eb618750ac4f72e8111955172e826e455ffc971e",
+        "inventoryUnchanged": true,
+        "pickupLocation": {
+          "id": "CC-000",
+          "name": "Synthetic pickup centre",
+          "lat": 28.6139,
+          "lng": 77.209
+        },
+        "pickupUnchanged": true,
+        "custodyStatus": "WITH_VOLUNTEER",
+        "custodyUnchanged": true,
+        "deliveryStatusBefore": "IN_TRANSIT",
+        "deliveryStatusAfter": "IN_TRANSIT",
+        "commitmentQuantityConserved": true,
+        "riskBasis": "HYPOTHETICAL_COMMITMENT_ADJUSTED_NOT_PHYSICAL_RECEIPT",
+        "originalUnmetDemandIncrease": 0,
+        "warnings": [
+          "Only incoming commitments move; resources are not received or returned.",
+          "Risk changes reflect hypothetical incoming commitments, not reduced physical exposure."
+        ]
+      },
+      "explanation": "Delivery DL-000, allocation AL-000, 50 BLANKET: REASSIGNMENT_RECOMMENDED. Current destination SH-000: prior required 50, updated required 0, available 0, incoming excluding this bundle 0, net demand excluding this bundle 0; requirement revision 1 -> 2. Recommend whole-bundle target SH-001, verified net demand 70, winter risk 91.5 (CRITICAL), priority 75.75; approximate Haversine distance None km. Distance reference: Current delivery location unavailable; uncertain=True. Priority contributions: risk 45.75, remaining demand 30.0, proximity 0.0. Ranked whole-bundle alternatives: SH-001 (net 70, priority 75.75), SH-002 (net 100, priority 75.75). Excluded: SH-003: INSUFFICIENT_WHOLE_BUNDLE_DEMAND. Algorithm delivery-reallocation-v1.0.0. Recommendation only; no stock, custody or delivery has changed. NGO_ADMIN authorization and fresh backend transactional validation are required.",
+      "reasons": [],
+      "warnings": [
+        "Read-only recommendations never authorize or submit a reassignment.",
+        "Whole bundles only; no splitting, warehouse changes or physical receipt is simulated.",
+        "Prototype 0.50/0.30/0.20 weights are not empirically validated or globally optimal.",
+        "Unavailable distance contributes zero proximity for all candidates without reweighting.",
+        "Haversine is approximate great-circle distance, not driving distance or travel time.",
+        "Batch delivery order is delivery ID ascending; temporary commitments are not reservations.",
+        "Node must reload snapshots and revalidate NGO_ADMIN, versions, demand, custody and guards.",
+        "No reliable current position; zero proximity for every candidate, weights unchanged.",
+        "DEMONSTRATION_ONLY: historical hypothetical preview; the payload is not approval or evidence of current live conditions."
+      ],
+      "tradeOffs": [],
+      "manualReviewRequired": true,
+      "requiresAdminApproval": true,
+      "recommendationOnly": true,
+      "grantsExecutionPermission": false,
+      "planningOnly": true,
+      "algorithmVersion": "delivery-reallocation-v1.0.0",
+      "generatedAt": "2026-12-18T10:30:00Z",
+      "snapshotMetadata": {
+        "organizationId": "NGO-DEMO-001",
+        "snapshotGeneratedAt": "2026-12-18T10:30:00Z",
+        "snapshotAgeSeconds": 0.0,
+        "snapshotVersion": "73900cc7ce2e2b8701cfa530d12b6838b71d275b89c060316e5e2e2eb426e20c",
+        "weatherSnapshotVersion": "9a578d2a80a6f8010c3edb3b46a8cf207fc96ced357a5a7a09e578a042d78c5a",
+        "configurationVersion": "1ffd5b5d03e4c9bb3339e8de4e6d07dc9e9eb812f4a223bb05386989f7bea3d8",
+        "demonstrationOnly": true,
+        "planningOnly": true,
+        "commitmentSnapshotComplete": true
+      }
+    }
+  },
+  "language": "en"
+}

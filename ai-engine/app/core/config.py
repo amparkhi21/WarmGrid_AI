@@ -7,8 +7,15 @@ from pathlib import Path
 from typing import Annotated, Literal
 from urllib.parse import urlsplit
 
-from pydantic import Field, ValidationError, field_validator
+from pydantic import Field, ValidationError, field_validator, model_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
+
+from app.core.allocation_config import AllocationConfig
+from app.core.bedrock_config import Language
+from app.core.demand_config import DemandConfig
+from app.core.reallocation_config import ReallocationConfig
+from app.core.risk_config import RiskConfig
+from app.core.simulation_config import SimulationConfig
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
@@ -51,8 +58,53 @@ class Settings(BaseSettings):
     backend_url: str = "http://127.0.0.1:5000"
     aws_region: str = Field(default="ap-south-1", pattern=r"^[a-z]{2}(?:-[a-z0-9]+)+-\d+$")
     bedrock_enabled: bool = False
+    bedrock_model_id: str = Field(default="", max_length=2048)
+    bedrock_max_tokens: int = Field(default=500, ge=64, le=4096)
+    bedrock_temperature: float = Field(default=0.2, ge=0, le=1, allow_inf_nan=False)
+    bedrock_timeout_seconds: float = Field(default=15, ge=0.05, le=60, allow_inf_nan=False)
+    bedrock_max_retries: int = Field(default=1, ge=0, le=3)
+    bedrock_max_concurrency: int = Field(default=3, ge=1, le=10)
+    bedrock_max_context_bytes: int = Field(default=12000, ge=2048, le=64000)
+    ai_max_request_bytes: int = Field(default=524288, ge=4096, le=4194304)
+    ai_max_history_messages: int = Field(default=6, ge=0, le=6)
+    ai_fallback_enabled: bool = True
+    ai_default_language: Language = "en"
     weather_enabled: bool = False
+    risk_config: RiskConfig = Field(default_factory=RiskConfig)
+    demand_config: DemandConfig = Field(default_factory=DemandConfig)
+    allocation_config: AllocationConfig = Field(default_factory=AllocationConfig)
+    simulation_config: SimulationConfig = Field(default_factory=SimulationConfig)
+    reallocation_config: ReallocationConfig = Field(default_factory=ReallocationConfig)
+    risk_batch_concurrency: int = Field(default=5, ge=1, le=25)
+    weather_timeout_seconds: float = Field(default=8, ge=0.1, le=60, allow_inf_nan=False)
+    weather_max_retries: int = Field(default=2, ge=0, le=4)
+    weather_current_cache_ttl: int = Field(default=600, ge=1, le=7200)
+    weather_forecast_cache_ttl: int = Field(default=1800, ge=1, le=7200)
+    weather_max_stale_seconds: int = Field(default=7200, ge=1, le=86400)
+    weather_max_cache_entries: int = Field(default=500, ge=1, le=5000)
+    weather_batch_concurrency: int = Field(default=5, ge=1, le=25)
     cors_origins: Annotated[list[str], NoDecode] = Field(default_factory=list, max_length=20)
+
+    @model_validator(mode="after")
+    def bedrock_model_required(self) -> "Settings":
+        if self.bedrock_enabled and not self.bedrock_model_id:
+            raise ValueError("Enabled Bedrock requires an explicit model identifier")
+        return self
+
+    @field_validator("bedrock_model_id")
+    @classmethod
+    def model_identifier(cls, value: str) -> str:
+        if value and not re.fullmatch(r"[A-Za-z0-9_.:/-]+", value):
+            raise ValueError("Invalid model or inference profile identifier")
+        return value
+
+    @model_validator(mode="after")
+    def weather_cache_limits(self) -> "Settings":
+        if max(self.weather_current_cache_ttl, self.weather_forecast_cache_ttl) > (
+            self.weather_max_stale_seconds
+        ):
+            raise ValueError("Weather TTLs cannot exceed the maximum cache age")
+        return self
 
     @field_validator("host")
     @classmethod
@@ -107,6 +159,11 @@ def load_settings() -> Settings:
     try:
         return Settings()
     except ValidationError as error:
-        fields = sorted({str(item["loc"][0]) for item in error.errors()})
+        fields = sorted(
+            {
+                str(item["loc"][0]) if item["loc"] else "weather_cache_limits"
+                for item in error.errors()
+            }
+        )
         safe_fields = [field for field in fields if re.fullmatch(r"[a-z_]+", field)]
         raise RuntimeError(f"Invalid application configuration: {', '.join(safe_fields)}") from None

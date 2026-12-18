@@ -22,3 +22,4 @@ class ReadyData(ContractModel):
     scope: Literal["foundation"] = "foundation"
     dependencies_checked: Literal[False] = False
     capabilities: dict[str, Capability]
+    weather_provider_status: str = "disabled"

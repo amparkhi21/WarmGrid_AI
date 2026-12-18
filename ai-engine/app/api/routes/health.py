@@ -4,6 +4,7 @@ from starlette.exceptions import HTTPException
 from app.core.config import Settings
 from app.schemas.common import Failure, Success
 from app.schemas.health import Capability, HealthData, ReadyData
+from app.services.weather_service import WeatherService
 
 router = APIRouter(tags=["Service diagnostics"])
 
@@ -26,18 +27,42 @@ async def ready(request: Request) -> Success[ReadyData]:
         "httpFoundation": Capability(configured=True, implemented=True, operational=True),
         "sharedContracts": Capability(configured=True, implemented=True, operational=True),
     }
+    service: WeatherService = request.app.state.weather_service
+    capabilities["weatherIntelligence"] = Capability(
+        configured=settings.weather_enabled,
+        implemented=True,
+        operational=service.provider_status == "available",
+    )
+    capabilities["riskAssessment"] = Capability(
+        configured=True,
+        implemented=True,
+        operational=service.provider_status == "available",
+    )
+    capabilities["demandEstimation"] = Capability(
+        configured=True,
+        implemented=True,
+        operational=True,
+    )
+    capabilities["allocationRecommendations"] = Capability(
+        configured=True,
+        implemented=True,
+        operational=True,
+    )
     for feature, configured in {
-        "weatherIntelligence": settings.weather_enabled,
         "bedrockInference": settings.bedrock_enabled,
-        "riskAssessment": False,
-        "demandEstimation": False,
-        "allocationRecommendations": False,
-        "simulation": False,
     }.items():
         capabilities[feature] = Capability(
-            configured=configured, implemented=False, operational=False
+            configured=configured, implemented=True, operational=False
         )
+    capabilities["simulation"] = Capability(configured=True, implemented=True, operational=True)
+    capabilities["reallocationRecommendations"] = Capability(
+        configured=True, implemented=True, operational=True
+    )
     return Success(
         message="WarmGrid AI Engine foundation is ready",
-        data=ReadyData(version=settings.app_version, capabilities=capabilities),
+        data=ReadyData(
+            version=settings.app_version,
+            capabilities=capabilities,
+            weather_provider_status=service.provider_status,
+        ),
     )
