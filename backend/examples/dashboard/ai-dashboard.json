@@ -1,0 +1,561 @@
+{
+  "success": true,
+  "message": "Read-only reporting data",
+  "data": {
+    "metadata": {
+      "generatedAt": "2026-12-18T12:49:51.749Z",
+      "readStartedAt": "2026-12-18T12:49:51.632Z",
+      "readCompletedAt": "2026-12-18T12:49:51.652Z",
+      "freshness": "CURRENT_MULTI_READ",
+      "transactional": false,
+      "period": {
+        "start": "2026-11-18T18:30:00.000Z",
+        "endExclusive": "2026-12-18T18:30:00.000Z",
+        "timeZone": "Asia/Kolkata",
+        "groupBy": "day",
+        "currentPeriodPartial": true
+      },
+      "dataCompleteness": "PARTIAL",
+      "warnings": [
+        "Individually consistent reads are not an atomic database snapshot.",
+        "Physical units and donor-to-shelter attribution are not recorded.",
+        "Current state metrics are independent of historical reporting dates. Missing event timestamps are not inferred from record creation."
+      ],
+      "isDemo": true
+    },
+    "result": {
+      "availability": "PARTIAL",
+      "checkedAt": "2026-12-18T12:49:51.653Z",
+      "risks": [
+        {
+          "shelterId": "SH-101",
+          "riskScore": null,
+          "riskLevel": null,
+          "provisional": true,
+          "manualReviewRequired": true,
+          "calculatedAt": "2026-12-18T12:49:51.678260Z",
+          "dataQuality": "PARTIAL",
+          "weather": {
+            "source": "OPEN_METEO",
+            "observedAt": "2026-12-18T12:15:00Z",
+            "expiresAt": "2026-12-18T12:58:26.705363Z",
+            "isStale": true,
+            "isCached": true,
+            "currentTemperature": 15.7,
+            "forecastHours": 24,
+            "coverageComplete": true
+          }
+        },
+        {
+          "shelterId": "SH-102",
+          "riskScore": null,
+          "riskLevel": null,
+          "provisional": true,
+          "manualReviewRequired": true,
+          "calculatedAt": "2026-12-18T12:49:51.678879Z",
+          "dataQuality": "PARTIAL",
+          "weather": {
+            "source": "OPEN_METEO",
+            "observedAt": "2026-12-18T12:15:00Z",
+            "expiresAt": "2026-12-18T12:58:26.672628Z",
+            "isStale": true,
+            "isCached": true,
+            "currentTemperature": 15.7,
+            "forecastHours": 24,
+            "coverageComplete": true
+          }
+        },
+        {
+          "shelterId": "SH-103",
+          "riskScore": null,
+          "riskLevel": null,
+          "provisional": true,
+          "manualReviewRequired": true,
+          "calculatedAt": "2026-12-18T12:49:51.679397Z",
+          "dataQuality": "PARTIAL",
+          "weather": {
+            "source": "OPEN_METEO",
+            "observedAt": "2026-12-18T12:15:00Z",
+            "expiresAt": "2026-12-18T12:58:26.868693Z",
+            "isStale": true,
+            "isCached": true,
+            "currentTemperature": 15.6,
+            "forecastHours": 24,
+            "coverageComplete": true
+          }
+        },
+        {
+          "shelterId": "SH-104",
+          "riskScore": null,
+          "riskLevel": null,
+          "provisional": true,
+          "manualReviewRequired": true,
+          "calculatedAt": "2026-12-18T12:49:51.680171Z",
+          "dataQuality": "PARTIAL",
+          "weather": {
+            "source": "OPEN_METEO",
+            "observedAt": "2026-12-18T12:15:00Z",
+            "expiresAt": "2026-12-18T12:58:26.680517Z",
+            "isStale": true,
+            "isCached": true,
+            "currentTemperature": 15.3,
+            "forecastHours": 24,
+            "coverageComplete": true
+          }
+        },
+        {
+          "shelterId": "SH-105",
+          "riskScore": null,
+          "riskLevel": null,
+          "provisional": true,
+          "manualReviewRequired": true,
+          "calculatedAt": "2026-12-18T12:49:51.680778Z",
+          "dataQuality": "PARTIAL",
+          "weather": {
+            "source": "OPEN_METEO",
+            "observedAt": "2026-12-18T12:15:00Z",
+            "expiresAt": "2026-12-18T12:58:26.885498Z",
+            "isStale": true,
+            "isCached": true,
+            "currentTemperature": 15,
+            "forecastHours": 24,
+            "coverageComplete": true
+          }
+        }
+      ],
+      "priorityRanking": [],
+      "riskDistribution": {
+        "Critical": 0,
+        "High": 0,
+        "Moderate": 0,
+        "Low": 0,
+        "Unknown": 5
+      },
+      "demands": [
+        {
+          "shelterId": "SH-101",
+          "forecastHours": 0,
+          "calculatedAt": "2026-12-18T12:49:51.681124Z",
+          "assumptions": [
+            "Available stock held constant; incoming is credited separately, never added to stock.",
+            "Per-resource totals are independent and are never summed across resource types."
+          ],
+          "manualReviewRequired": true,
+          "resources": [
+            {
+              "resourceType": "BLANKET",
+              "currentRequired": 180,
+              "availableQuantity": 0,
+              "confirmedIncoming": 80,
+              "currentNetDemand": 100,
+              "projectedNetDemand": 100
+            },
+            {
+              "resourceType": "JACKET",
+              "currentRequired": null,
+              "availableQuantity": null,
+              "confirmedIncoming": null,
+              "currentNetDemand": null,
+              "projectedNetDemand": null
+            },
+            {
+              "resourceType": "SWEATER",
+              "currentRequired": null,
+              "availableQuantity": null,
+              "confirmedIncoming": null,
+              "currentNetDemand": null,
+              "projectedNetDemand": null
+            },
+            {
+              "resourceType": "GLOVES",
+              "currentRequired": null,
+              "availableQuantity": null,
+              "confirmedIncoming": null,
+              "currentNetDemand": null,
+              "projectedNetDemand": null
+            },
+            {
+              "resourceType": "SOCKS",
+              "currentRequired": null,
+              "availableQuantity": null,
+              "confirmedIncoming": null,
+              "currentNetDemand": null,
+              "projectedNetDemand": null
+            },
+            {
+              "resourceType": "OTHER",
+              "currentRequired": null,
+              "availableQuantity": null,
+              "confirmedIncoming": null,
+              "currentNetDemand": null,
+              "projectedNetDemand": null
+            }
+          ]
+        },
+        {
+          "shelterId": "SH-102",
+          "forecastHours": 0,
+          "calculatedAt": "2026-12-18T12:49:51.681611Z",
+          "assumptions": [
+            "Available stock held constant; incoming is credited separately, never added to stock.",
+            "Per-resource totals are independent and are never summed across resource types."
+          ],
+          "manualReviewRequired": true,
+          "resources": [
+            {
+              "resourceType": "BLANKET",
+              "currentRequired": 145,
+              "availableQuantity": 0,
+              "confirmedIncoming": 60,
+              "currentNetDemand": 85,
+              "projectedNetDemand": 85
+            },
+            {
+              "resourceType": "JACKET",
+              "currentRequired": null,
+              "availableQuantity": null,
+              "confirmedIncoming": null,
+              "currentNetDemand": null,
+              "projectedNetDemand": null
+            },
+            {
+              "resourceType": "SWEATER",
+              "currentRequired": null,
+              "availableQuantity": null,
+              "confirmedIncoming": null,
+              "currentNetDemand": null,
+              "projectedNetDemand": null
+            },
+            {
+              "resourceType": "GLOVES",
+              "currentRequired": null,
+              "availableQuantity": null,
+              "confirmedIncoming": null,
+              "currentNetDemand": null,
+              "projectedNetDemand": null
+            },
+            {
+              "resourceType": "SOCKS",
+              "currentRequired": null,
+              "availableQuantity": null,
+              "confirmedIncoming": null,
+              "currentNetDemand": null,
+              "projectedNetDemand": null
+            },
+            {
+              "resourceType": "OTHER",
+              "currentRequired": null,
+              "availableQuantity": null,
+              "confirmedIncoming": null,
+              "currentNetDemand": null,
+              "projectedNetDemand": null
+            }
+          ]
+        },
+        {
+          "shelterId": "SH-103",
+          "forecastHours": 0,
+          "calculatedAt": "2026-12-18T12:49:51.681997Z",
+          "assumptions": [
+            "Available stock held constant; incoming is credited separately, never added to stock.",
+            "Per-resource totals are independent and are never summed across resource types."
+          ],
+          "manualReviewRequired": true,
+          "resources": [
+            {
+              "resourceType": "BLANKET",
+              "currentRequired": 120,
+              "availableQuantity": 40,
+              "confirmedIncoming": 0,
+              "currentNetDemand": 80,
+              "projectedNetDemand": 80
+            },
+            {
+              "resourceType": "JACKET",
+              "currentRequired": null,
+              "availableQuantity": null,
+              "confirmedIncoming": null,
+              "currentNetDemand": null,
+              "projectedNetDemand": null
+            },
+            {
+              "resourceType": "SWEATER",
+              "currentRequired": null,
+              "availableQuantity": null,
+              "confirmedIncoming": null,
+              "currentNetDemand": null,
+              "projectedNetDemand": null
+            },
+            {
+              "resourceType": "GLOVES",
+              "currentRequired": null,
+              "availableQuantity": null,
+              "confirmedIncoming": null,
+              "currentNetDemand": null,
+              "projectedNetDemand": null
+            },
+            {
+              "resourceType": "SOCKS",
+              "currentRequired": null,
+              "availableQuantity": null,
+              "confirmedIncoming": null,
+              "currentNetDemand": null,
+              "projectedNetDemand": null
+            },
+            {
+              "resourceType": "OTHER",
+              "currentRequired": null,
+              "availableQuantity": null,
+              "confirmedIncoming": null,
+              "currentNetDemand": null,
+              "projectedNetDemand": null
+            }
+          ]
+        },
+        {
+          "shelterId": "SH-104",
+          "forecastHours": 0,
+          "calculatedAt": "2026-12-18T12:49:51.682313Z",
+          "assumptions": [
+            "Available stock held constant; incoming is credited separately, never added to stock.",
+            "Per-resource totals are independent and are never summed across resource types."
+          ],
+          "manualReviewRequired": true,
+          "resources": [
+            {
+              "resourceType": "BLANKET",
+              "currentRequired": 95,
+              "availableQuantity": 30,
+              "confirmedIncoming": 0,
+              "currentNetDemand": 65,
+              "projectedNetDemand": 65
+            },
+            {
+              "resourceType": "JACKET",
+              "currentRequired": null,
+              "availableQuantity": null,
+              "confirmedIncoming": null,
+              "currentNetDemand": null,
+              "projectedNetDemand": null
+            },
+            {
+              "resourceType": "SWEATER",
+              "currentRequired": null,
+              "availableQuantity": null,
+              "confirmedIncoming": null,
+              "currentNetDemand": null,
+              "projectedNetDemand": null
+            },
+            {
+              "resourceType": "GLOVES",
+              "currentRequired": null,
+              "availableQuantity": null,
+              "confirmedIncoming": null,
+              "currentNetDemand": null,
+              "projectedNetDemand": null
+            },
+            {
+              "resourceType": "SOCKS",
+              "currentRequired": null,
+              "availableQuantity": null,
+              "confirmedIncoming": null,
+              "currentNetDemand": null,
+              "projectedNetDemand": null
+            },
+            {
+              "resourceType": "OTHER",
+              "currentRequired": null,
+              "availableQuantity": null,
+              "confirmedIncoming": null,
+              "currentNetDemand": null,
+              "projectedNetDemand": null
+            }
+          ]
+        },
+        {
+          "shelterId": "SH-105",
+          "forecastHours": 0,
+          "calculatedAt": "2026-12-18T12:49:51.682604Z",
+          "assumptions": [
+            "Available stock held constant; incoming is credited separately, never added to stock.",
+            "Per-resource totals are independent and are never summed across resource types."
+          ],
+          "manualReviewRequired": true,
+          "resources": [
+            {
+              "resourceType": "BLANKET",
+              "currentRequired": 0,
+              "availableQuantity": 0,
+              "confirmedIncoming": 0,
+              "currentNetDemand": 0,
+              "projectedNetDemand": 0
+            },
+            {
+              "resourceType": "JACKET",
+              "currentRequired": null,
+              "availableQuantity": null,
+              "confirmedIncoming": null,
+              "currentNetDemand": null,
+              "projectedNetDemand": null
+            },
+            {
+              "resourceType": "SWEATER",
+              "currentRequired": null,
+              "availableQuantity": null,
+              "confirmedIncoming": null,
+              "currentNetDemand": null,
+              "projectedNetDemand": null
+            },
+            {
+              "resourceType": "GLOVES",
+              "currentRequired": null,
+              "availableQuantity": null,
+              "confirmedIncoming": null,
+              "currentNetDemand": null,
+              "projectedNetDemand": null
+            },
+            {
+              "resourceType": "SOCKS",
+              "currentRequired": null,
+              "availableQuantity": null,
+              "confirmedIncoming": null,
+              "currentNetDemand": null,
+              "projectedNetDemand": null
+            },
+            {
+              "resourceType": "OTHER",
+              "currentRequired": null,
+              "availableQuantity": null,
+              "confirmedIncoming": null,
+              "currentNetDemand": null,
+              "projectedNetDemand": null
+            }
+          ]
+        }
+      ],
+      "warnings": [
+        "Some AI assessments are provisional, stale or require manual review."
+      ],
+      "failures": [],
+      "suggestedNextActions": [
+        {
+          "action": "Review current shelter shortages",
+          "href": "/api/v1/analytics/shelters"
+        },
+        {
+          "action": "Explicitly request advisory allocation recommendations if authorized",
+          "href": "/api/v1/ai/allocation/recommend"
+        }
+      ],
+      "advisoryOnly": true,
+      "grantsExecutionPermission": false
+    },
+    "alerts": [
+      {
+        "id": "12b67fc27e378e9b6e8d0e30c42535fd4b31dc4c5e455b538e9835356c01012a",
+        "category": "STALE_WEATHER",
+        "severity": "MEDIUM",
+        "title": "Weather information is stale",
+        "description": "Refresh weather before making operational decisions.",
+        "entity": {
+          "type": "Shelter",
+          "id": "SH-104"
+        },
+        "resourceType": null,
+        "nextAction": {
+          "label": "Review the current record",
+          "href": "/api/v1/shelters/SH-104"
+        },
+        "occurredAt": null,
+        "sourceUpdatedAt": "2026-12-18T12:15:00Z",
+        "evaluatedAt": "2026-12-18T12:49:51.750Z",
+        "dataSource": "AI_ENGINE",
+        "freshness": "STALE"
+      },
+      {
+        "id": "3ea356e1050b692846542ca1c3790436415508ce8b08c6d87d158bc21ea78e2e",
+        "category": "STALE_WEATHER",
+        "severity": "MEDIUM",
+        "title": "Weather information is stale",
+        "description": "Refresh weather before making operational decisions.",
+        "entity": {
+          "type": "Shelter",
+          "id": "SH-101"
+        },
+        "resourceType": null,
+        "nextAction": {
+          "label": "Review the current record",
+          "href": "/api/v1/shelters/SH-101"
+        },
+        "occurredAt": null,
+        "sourceUpdatedAt": "2026-12-18T12:15:00Z",
+        "evaluatedAt": "2026-12-18T12:49:51.750Z",
+        "dataSource": "AI_ENGINE",
+        "freshness": "STALE"
+      },
+      {
+        "id": "68eb300b6dcba6f2b7cacd0495a21d999aad328261f3dbb4cee9a82872ea31fa",
+        "category": "STALE_WEATHER",
+        "severity": "MEDIUM",
+        "title": "Weather information is stale",
+        "description": "Refresh weather before making operational decisions.",
+        "entity": {
+          "type": "Shelter",
+          "id": "SH-105"
+        },
+        "resourceType": null,
+        "nextAction": {
+          "label": "Review the current record",
+          "href": "/api/v1/shelters/SH-105"
+        },
+        "occurredAt": null,
+        "sourceUpdatedAt": "2026-12-18T12:15:00Z",
+        "evaluatedAt": "2026-12-18T12:49:51.750Z",
+        "dataSource": "AI_ENGINE",
+        "freshness": "STALE"
+      },
+      {
+        "id": "ab75befe81a63ba24e3bc0e5b639fb8ff10dd7ff8294fad444dbdda9861fa97c",
+        "category": "STALE_WEATHER",
+        "severity": "MEDIUM",
+        "title": "Weather information is stale",
+        "description": "Refresh weather before making operational decisions.",
+        "entity": {
+          "type": "Shelter",
+          "id": "SH-102"
+        },
+        "resourceType": null,
+        "nextAction": {
+          "label": "Review the current record",
+          "href": "/api/v1/shelters/SH-102"
+        },
+        "occurredAt": null,
+        "sourceUpdatedAt": "2026-12-18T12:15:00Z",
+        "evaluatedAt": "2026-12-18T12:49:51.750Z",
+        "dataSource": "AI_ENGINE",
+        "freshness": "STALE"
+      },
+      {
+        "id": "e2594ef8b3ae0392edf87df1d57fb29ffe76f9f8167acb8dc671601d48117b13",
+        "category": "STALE_WEATHER",
+        "severity": "MEDIUM",
+        "title": "Weather information is stale",
+        "description": "Refresh weather before making operational decisions.",
+        "entity": {
+          "type": "Shelter",
+          "id": "SH-103"
+        },
+        "resourceType": null,
+        "nextAction": {
+          "label": "Review the current record",
+          "href": "/api/v1/shelters/SH-103"
+        },
+        "occurredAt": null,
+        "sourceUpdatedAt": "2026-12-18T12:15:00Z",
+        "evaluatedAt": "2026-12-18T12:49:51.750Z",
+        "dataSource": "AI_ENGINE",
+        "freshness": "STALE"
+      }
+    ]
+  }
+}

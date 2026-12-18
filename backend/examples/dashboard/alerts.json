@@ -1,0 +1,352 @@
+{
+  "success": true,
+  "message": "Read-only reporting data",
+  "data": {
+    "metadata": {
+      "generatedAt": "2026-12-18T12:49:51.446Z",
+      "readStartedAt": "2026-12-18T12:49:51.420Z",
+      "readCompletedAt": "2026-12-18T12:49:51.444Z",
+      "freshness": "CURRENT_MULTI_READ",
+      "transactional": false,
+      "period": {
+        "start": "2026-11-18T18:30:00.000Z",
+        "endExclusive": "2026-12-18T18:30:00.000Z",
+        "timeZone": "Asia/Kolkata",
+        "groupBy": "day",
+        "currentPeriodPartial": true
+      },
+      "dataCompleteness": "PARTIAL",
+      "warnings": [
+        "Individually consistent reads are not an atomic database snapshot.",
+        "Physical units and donor-to-shelter attribution are not recorded.",
+        "Current state metrics are independent of historical reporting dates. Missing event timestamps are not inferred from record creation."
+      ],
+      "isDemo": true
+    },
+    "items": [
+      {
+        "id": "0a30bf4240fa45e80f3815b0179bf01b34e90d38983809d06dabe3e6ee25a6aa",
+        "category": "OUT_OF_STOCK",
+        "severity": "HIGH",
+        "title": "Resource out of stock",
+        "description": "Available count 0; configured threshold 10. Reserved stock is excluded.",
+        "entity": {
+          "type": "Inventory",
+          "id": "CC-2_SOCKS"
+        },
+        "resourceType": "SOCKS",
+        "nextAction": {
+          "label": "Review the current record",
+          "href": "/api/v1/inventory?collectionCentreId=CC-2&resourceType=SOCKS"
+        },
+        "occurredAt": null,
+        "sourceUpdatedAt": "2026-12-01T00:00:00.000Z",
+        "evaluatedAt": "2026-12-18T12:49:51.444Z",
+        "dataSource": "DATABASE",
+        "freshness": "CURRENT_MULTI_READ"
+      },
+      {
+        "id": "1f51763c1dcce75894360eeb59ba22924ef42c4c7a11304a3dc7982c6d382142",
+        "category": "OUT_OF_STOCK",
+        "severity": "HIGH",
+        "title": "Resource out of stock",
+        "description": "Available count 0; configured threshold 10. Reserved stock is excluded.",
+        "entity": {
+          "type": "Inventory",
+          "id": "CC-3_SOCKS"
+        },
+        "resourceType": "SOCKS",
+        "nextAction": {
+          "label": "Review the current record",
+          "href": "/api/v1/inventory?collectionCentreId=CC-3&resourceType=SOCKS"
+        },
+        "occurredAt": null,
+        "sourceUpdatedAt": "2026-12-01T00:00:00.000Z",
+        "evaluatedAt": "2026-12-18T12:49:51.444Z",
+        "dataSource": "DATABASE",
+        "freshness": "CURRENT_MULTI_READ"
+      },
+      {
+        "id": "27460fc88134091cafbf1265a7f8a0fee27c2f73d413d72bdd6974d53c251c7e",
+        "category": "OUT_OF_STOCK",
+        "severity": "HIGH",
+        "title": "Resource out of stock",
+        "description": "Available count 0; configured threshold 10. Reserved stock is excluded.",
+        "entity": {
+          "type": "Inventory",
+          "id": "CC-1_OTHER"
+        },
+        "resourceType": "OTHER",
+        "nextAction": {
+          "label": "Review the current record",
+          "href": "/api/v1/inventory?collectionCentreId=CC-1&resourceType=OTHER"
+        },
+        "occurredAt": null,
+        "sourceUpdatedAt": "2026-12-01T00:00:00.000Z",
+        "evaluatedAt": "2026-12-18T12:49:51.444Z",
+        "dataSource": "DATABASE",
+        "freshness": "CURRENT_MULTI_READ"
+      },
+      {
+        "id": "2b451cb941568b8d84f1e1e79f60100d848e2566c0ee00195e7ea63f227991d4",
+        "category": "OUT_OF_STOCK",
+        "severity": "HIGH",
+        "title": "Resource out of stock",
+        "description": "Available count 0; configured threshold 10. Reserved stock is excluded.",
+        "entity": {
+          "type": "Inventory",
+          "id": "CC-3_OTHER"
+        },
+        "resourceType": "OTHER",
+        "nextAction": {
+          "label": "Review the current record",
+          "href": "/api/v1/inventory?collectionCentreId=CC-3&resourceType=OTHER"
+        },
+        "occurredAt": null,
+        "sourceUpdatedAt": "2026-12-01T00:00:00.000Z",
+        "evaluatedAt": "2026-12-18T12:49:51.444Z",
+        "dataSource": "DATABASE",
+        "freshness": "CURRENT_MULTI_READ"
+      },
+      {
+        "id": "328550dcec705ca51125eba0725a138fbe9d05e0ce0ecc00e3aa877229b17252",
+        "category": "OUT_OF_STOCK",
+        "severity": "HIGH",
+        "title": "Resource out of stock",
+        "description": "Available count 0; configured threshold 10. Reserved stock is excluded.",
+        "entity": {
+          "type": "Inventory",
+          "id": "CC-2_GLOVES"
+        },
+        "resourceType": "GLOVES",
+        "nextAction": {
+          "label": "Review the current record",
+          "href": "/api/v1/inventory?collectionCentreId=CC-2&resourceType=GLOVES"
+        },
+        "occurredAt": null,
+        "sourceUpdatedAt": "2026-12-01T00:00:00.000Z",
+        "evaluatedAt": "2026-12-18T12:49:51.444Z",
+        "dataSource": "DATABASE",
+        "freshness": "CURRENT_MULTI_READ"
+      },
+      {
+        "id": "4bfee6405e8ba9f5815b0d6561643e53d00b19be697d1d0bfcd74022e9f9b0ec",
+        "category": "UNFULFILLED_REQUIREMENTS",
+        "severity": "HIGH",
+        "title": "Shelter requirements need attention",
+        "description": "Physical shortage 180; confirmed incoming 80; remaining demand 100.",
+        "entity": {
+          "type": "Shelter",
+          "id": "SH-101"
+        },
+        "resourceType": "BLANKET",
+        "nextAction": {
+          "label": "Review the current record",
+          "href": "/api/v1/shelters/SH-101"
+        },
+        "occurredAt": null,
+        "sourceUpdatedAt": "2026-12-01T00:00:00.000Z",
+        "evaluatedAt": "2026-12-18T12:49:51.444Z",
+        "dataSource": "DATABASE",
+        "freshness": "CURRENT_MULTI_READ"
+      },
+      {
+        "id": "6216a71da11f89f58197d9c3b75fb05506648719ee6e5a87d388c5865d99c632",
+        "category": "UNFULFILLED_REQUIREMENTS",
+        "severity": "HIGH",
+        "title": "Shelter requirements need attention",
+        "description": "Physical shortage 145; confirmed incoming 60; remaining demand 85.",
+        "entity": {
+          "type": "Shelter",
+          "id": "SH-102"
+        },
+        "resourceType": "BLANKET",
+        "nextAction": {
+          "label": "Review the current record",
+          "href": "/api/v1/shelters/SH-102"
+        },
+        "occurredAt": null,
+        "sourceUpdatedAt": "2026-12-01T00:00:00.000Z",
+        "evaluatedAt": "2026-12-18T12:49:51.444Z",
+        "dataSource": "DATABASE",
+        "freshness": "CURRENT_MULTI_READ"
+      },
+      {
+        "id": "71c42ec1d078e44a6bffb5e42f552de6d964c41435fab82c5b57626c9e4d51ee",
+        "category": "UNFULFILLED_REQUIREMENTS",
+        "severity": "HIGH",
+        "title": "Shelter requirements need attention",
+        "description": "Physical shortage 65; confirmed incoming 0; remaining demand 65.",
+        "entity": {
+          "type": "Shelter",
+          "id": "SH-104"
+        },
+        "resourceType": "BLANKET",
+        "nextAction": {
+          "label": "Review the current record",
+          "href": "/api/v1/shelters/SH-104"
+        },
+        "occurredAt": null,
+        "sourceUpdatedAt": "2026-12-01T00:00:00.000Z",
+        "evaluatedAt": "2026-12-18T12:49:51.444Z",
+        "dataSource": "DATABASE",
+        "freshness": "CURRENT_MULTI_READ"
+      },
+      {
+        "id": "8bbe75e98398b2e23d73538fd374ac075ed6ae39929ed35d31e7864adfd0dd63",
+        "category": "OUT_OF_STOCK",
+        "severity": "HIGH",
+        "title": "Resource out of stock",
+        "description": "Available count 0; configured threshold 10. Reserved stock is excluded.",
+        "entity": {
+          "type": "Inventory",
+          "id": "CC-3_SWEATER"
+        },
+        "resourceType": "SWEATER",
+        "nextAction": {
+          "label": "Review the current record",
+          "href": "/api/v1/inventory?collectionCentreId=CC-3&resourceType=SWEATER"
+        },
+        "occurredAt": null,
+        "sourceUpdatedAt": "2026-12-01T00:00:00.000Z",
+        "evaluatedAt": "2026-12-18T12:49:51.444Z",
+        "dataSource": "DATABASE",
+        "freshness": "CURRENT_MULTI_READ"
+      },
+      {
+        "id": "98009252461711cc5103aec9877e7f82ab789f952c591c92703ab8ed75a09c99",
+        "category": "OUT_OF_STOCK",
+        "severity": "HIGH",
+        "title": "Resource out of stock",
+        "description": "Available count 0; configured threshold 10. Reserved stock is excluded.",
+        "entity": {
+          "type": "Inventory",
+          "id": "CC-1_GLOVES"
+        },
+        "resourceType": "GLOVES",
+        "nextAction": {
+          "label": "Review the current record",
+          "href": "/api/v1/inventory?collectionCentreId=CC-1&resourceType=GLOVES"
+        },
+        "occurredAt": null,
+        "sourceUpdatedAt": "2026-12-01T00:00:00.000Z",
+        "evaluatedAt": "2026-12-18T12:49:51.444Z",
+        "dataSource": "DATABASE",
+        "freshness": "CURRENT_MULTI_READ"
+      },
+      {
+        "id": "9cee23bd948bad99345cb5b0cbe45b5395ee251df59a960ecf39316ea8b43cf3",
+        "category": "OUT_OF_STOCK",
+        "severity": "HIGH",
+        "title": "Resource out of stock",
+        "description": "Available count 0; configured threshold 10. Reserved stock is excluded.",
+        "entity": {
+          "type": "Inventory",
+          "id": "CC-2_JACKET"
+        },
+        "resourceType": "JACKET",
+        "nextAction": {
+          "label": "Review the current record",
+          "href": "/api/v1/inventory?collectionCentreId=CC-2&resourceType=JACKET"
+        },
+        "occurredAt": null,
+        "sourceUpdatedAt": "2026-12-01T00:00:00.000Z",
+        "evaluatedAt": "2026-12-18T12:49:51.444Z",
+        "dataSource": "DATABASE",
+        "freshness": "CURRENT_MULTI_READ"
+      },
+      {
+        "id": "a6bd5b8103d4351ba0ec7cb18a864be48275024391cb5b0efdf19fd31d23c80c",
+        "category": "UNFULFILLED_REQUIREMENTS",
+        "severity": "HIGH",
+        "title": "Shelter requirements need attention",
+        "description": "Physical shortage 80; confirmed incoming 0; remaining demand 80.",
+        "entity": {
+          "type": "Shelter",
+          "id": "SH-103"
+        },
+        "resourceType": "BLANKET",
+        "nextAction": {
+          "label": "Review the current record",
+          "href": "/api/v1/shelters/SH-103"
+        },
+        "occurredAt": null,
+        "sourceUpdatedAt": "2026-12-01T00:00:00.000Z",
+        "evaluatedAt": "2026-12-18T12:49:51.444Z",
+        "dataSource": "DATABASE",
+        "freshness": "CURRENT_MULTI_READ"
+      },
+      {
+        "id": "f00454db16c1a65775ebcc70ffb3fc24e5b49d48f27a5e8c1948afe3abf053b6",
+        "category": "OUT_OF_STOCK",
+        "severity": "HIGH",
+        "title": "Resource out of stock",
+        "description": "Available count 0; configured threshold 10. Reserved stock is excluded.",
+        "entity": {
+          "type": "Inventory",
+          "id": "CC-1_SWEATER"
+        },
+        "resourceType": "SWEATER",
+        "nextAction": {
+          "label": "Review the current record",
+          "href": "/api/v1/inventory?collectionCentreId=CC-1&resourceType=SWEATER"
+        },
+        "occurredAt": null,
+        "sourceUpdatedAt": "2026-12-01T00:00:00.000Z",
+        "evaluatedAt": "2026-12-18T12:49:51.444Z",
+        "dataSource": "DATABASE",
+        "freshness": "CURRENT_MULTI_READ"
+      },
+      {
+        "id": "f0c2844c622387bc05e22a5e5bff113592c5ca89620322df24a151e025490e55",
+        "category": "PENDING_DONATION_RECEIPT",
+        "severity": "INFO",
+        "title": "Donation awaiting receipt",
+        "description": "This donation is not available inventory until authorized receipt.",
+        "entity": {
+          "type": "Donation",
+          "id": "DN-DASH-SMOKE"
+        },
+        "resourceType": "BLANKET",
+        "nextAction": {
+          "label": "Review the current record",
+          "href": "/api/v1/donations/DN-DASH-SMOKE"
+        },
+        "occurredAt": "2026-12-01T00:00:00.000Z",
+        "sourceUpdatedAt": "2026-12-01T00:00:00.000Z",
+        "evaluatedAt": "2026-12-18T12:49:51.444Z",
+        "dataSource": "DATABASE",
+        "freshness": "CURRENT_MULTI_READ"
+      }
+    ],
+    "totalCount": 14,
+    "nextCursor": null,
+    "summary": {
+      "total": 14,
+      "bySeverity": {
+        "CRITICAL": 0,
+        "HIGH": 13,
+        "MEDIUM": 0,
+        "LOW": 0,
+        "INFO": 1
+      },
+      "byCategory": {
+        "CRITICAL_SHELTER_RISK": 0,
+        "HIGH_SHELTER_RISK": 0,
+        "LOW_INVENTORY": 0,
+        "OUT_OF_STOCK": 9,
+        "UNFULFILLED_REQUIREMENTS": 4,
+        "PENDING_DONATION_RECEIPT": 1,
+        "PENDING_ALLOCATION_APPROVAL": 0,
+        "ALLOCATION_REVIEW_REQUIRED": 0,
+        "FAILED_DELIVERY": 0,
+        "RETURNED_DELIVERY": 0,
+        "DELIVERY_ATTENTION": 0,
+        "WEATHER_WARNING": 0,
+        "STALE_WEATHER": 0,
+        "AI_ENGINE_UNAVAILABLE": 0
+      }
+    },
+    "ai": null
+  }
+}

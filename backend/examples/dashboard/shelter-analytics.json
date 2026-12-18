@@ -1,0 +1,599 @@
+{
+  "success": true,
+  "message": "Read-only reporting data",
+  "data": {
+    "metadata": {
+      "generatedAt": "2026-12-18T12:49:50.683Z",
+      "readStartedAt": "2026-12-18T12:49:50.645Z",
+      "readCompletedAt": "2026-12-18T12:49:50.682Z",
+      "freshness": "CURRENT_MULTI_READ",
+      "transactional": false,
+      "period": {
+        "start": "2026-11-18T18:30:00.000Z",
+        "endExclusive": "2026-12-18T18:30:00.000Z",
+        "timeZone": "Asia/Kolkata",
+        "groupBy": "day",
+        "currentPeriodPartial": true
+      },
+      "dataCompleteness": "PARTIAL",
+      "warnings": [
+        "Individually consistent reads are not an atomic database snapshot.",
+        "Physical units and donor-to-shelter attribution are not recorded.",
+        "Current state metrics are independent of historical reporting dates. Missing event timestamps are not inferred from record creation."
+      ],
+      "isDemo": true
+    },
+    "result": {
+      "shelters": [
+        {
+          "id": "SH-101",
+          "name": "Demo North River Shelter",
+          "area": "North Delhi",
+          "people": 180,
+          "needed": 180,
+          "received": 0,
+          "temp": 1,
+          "risk": "Critical",
+          "lat": 28.674,
+          "lng": 77.244,
+          "status": "ACTIVE",
+          "version": 1,
+          "requirementVersion": 1,
+          "riskSource": "STORED_UNVERIFIED",
+          "temperatureSource": "STORED_UNVERIFIED",
+          "requirements": [
+            {
+              "resourceType": "BLANKET",
+              "requiredQuantity": 180,
+              "availableQuantity": 0,
+              "confirmedIncomingQuantity": 80,
+              "physicalShortage": 180,
+              "netUnmetDemand": 100,
+              "commitmentConsistent": true
+            }
+          ],
+          "missingResources": [
+            "JACKET",
+            "SWEATER",
+            "GLOVES",
+            "SOCKS",
+            "OTHER"
+          ],
+          "incomingDeliveryCount": 1,
+          "completedDeliveryCount": 0,
+          "reviewRequired": false
+        },
+        {
+          "id": "SH-102",
+          "name": "Demo Old Gate Shelter",
+          "area": "Central Delhi",
+          "people": 145,
+          "needed": 145,
+          "received": 0,
+          "temp": 3,
+          "risk": "High",
+          "lat": 28.668,
+          "lng": 77.229,
+          "status": "ACTIVE",
+          "version": 1,
+          "requirementVersion": 1,
+          "riskSource": "STORED_UNVERIFIED",
+          "temperatureSource": "STORED_UNVERIFIED",
+          "requirements": [
+            {
+              "resourceType": "BLANKET",
+              "requiredQuantity": 145,
+              "availableQuantity": 0,
+              "confirmedIncomingQuantity": 60,
+              "physicalShortage": 145,
+              "netUnmetDemand": 85,
+              "commitmentConsistent": true
+            }
+          ],
+          "missingResources": [
+            "JACKET",
+            "SWEATER",
+            "GLOVES",
+            "SOCKS",
+            "OTHER"
+          ],
+          "incomingDeliveryCount": 1,
+          "completedDeliveryCount": 0,
+          "reviewRequired": false
+        },
+        {
+          "id": "SH-103",
+          "name": "Demo Garden Shelter",
+          "area": "East Delhi",
+          "people": 120,
+          "needed": 120,
+          "received": 40,
+          "temp": 6,
+          "risk": "Moderate",
+          "lat": 28.656,
+          "lng": 77.231,
+          "status": "ACTIVE",
+          "version": 1,
+          "requirementVersion": 1,
+          "riskSource": "STORED_UNVERIFIED",
+          "temperatureSource": "STORED_UNVERIFIED",
+          "requirements": [
+            {
+              "resourceType": "BLANKET",
+              "requiredQuantity": 120,
+              "availableQuantity": 40,
+              "confirmedIncomingQuantity": 0,
+              "physicalShortage": 80,
+              "netUnmetDemand": 80,
+              "commitmentConsistent": true
+            }
+          ],
+          "missingResources": [
+            "JACKET",
+            "SWEATER",
+            "GLOVES",
+            "SOCKS",
+            "OTHER"
+          ],
+          "incomingDeliveryCount": 0,
+          "completedDeliveryCount": 1,
+          "reviewRequired": false
+        },
+        {
+          "id": "SH-104",
+          "name": "Demo South Haven",
+          "area": "South Delhi",
+          "people": 95,
+          "needed": 95,
+          "received": 30,
+          "temp": 4,
+          "risk": "High",
+          "lat": 28.529,
+          "lng": 77.287,
+          "status": "ACTIVE",
+          "version": 1,
+          "requirementVersion": 1,
+          "riskSource": "STORED_UNVERIFIED",
+          "temperatureSource": "STORED_UNVERIFIED",
+          "requirements": [
+            {
+              "resourceType": "BLANKET",
+              "requiredQuantity": 95,
+              "availableQuantity": 30,
+              "confirmedIncomingQuantity": 0,
+              "physicalShortage": 65,
+              "netUnmetDemand": 65,
+              "commitmentConsistent": true
+            }
+          ],
+          "missingResources": [
+            "JACKET",
+            "SWEATER",
+            "GLOVES",
+            "SOCKS",
+            "OTHER"
+          ],
+          "incomingDeliveryCount": 0,
+          "completedDeliveryCount": 1,
+          "reviewRequired": false
+        },
+        {
+          "id": "SH-105",
+          "name": "Demo West Warming Centre",
+          "area": "West Delhi",
+          "people": 40,
+          "needed": 0,
+          "received": 0,
+          "temp": 10,
+          "risk": "Low",
+          "lat": 28.591,
+          "lng": 77.046,
+          "status": "ACTIVE",
+          "version": 2,
+          "requirementVersion": 1,
+          "riskSource": "STORED_UNVERIFIED",
+          "temperatureSource": "STORED_UNVERIFIED",
+          "requirements": [
+            {
+              "resourceType": "BLANKET",
+              "requiredQuantity": 0,
+              "availableQuantity": 0,
+              "confirmedIncomingQuantity": 0,
+              "physicalShortage": 0,
+              "netUnmetDemand": 0,
+              "commitmentConsistent": true
+            }
+          ],
+          "missingResources": [
+            "JACKET",
+            "SWEATER",
+            "GLOVES",
+            "SOCKS",
+            "OTHER"
+          ],
+          "incomingDeliveryCount": 0,
+          "completedDeliveryCount": 0,
+          "reviewRequired": false
+        }
+      ],
+      "resources": [
+        {
+          "resourceType": "BLANKET",
+          "unit": "RECORDED_CATEGORY_COUNT",
+          "required": 540,
+          "fulfilled": 70,
+          "confirmedIncoming": 140,
+          "physicalShortage": 470,
+          "outstandingDemand": 330,
+          "missingShelterCount": 0,
+          "fulfilment": {
+            "value": 12.96,
+            "numerator": 70,
+            "denominator": 540,
+            "unit": "PERCENT",
+            "basis": "CAPPED_PHYSICAL_AVAILABILITY_DIVIDED_BY_CURRENT_REQUIRED",
+            "reason": null,
+            "completeness": "COMPLETE_WITHIN_SCOPE",
+            "excludedCount": 0
+          },
+          "shelterCoverage": {
+            "value": 0,
+            "numerator": 0,
+            "denominator": 4,
+            "unit": "PERCENT",
+            "basis": "ACTIVE_SHELTERS_WITH_KNOWN_POSITIVE_RESOURCE_REQUIREMENT",
+            "reason": null,
+            "completeness": "COMPLETE_WITHIN_SCOPE",
+            "excludedCount": 0
+          }
+        },
+        {
+          "resourceType": "JACKET",
+          "unit": "RECORDED_CATEGORY_COUNT",
+          "required": 0,
+          "fulfilled": 0,
+          "confirmedIncoming": 0,
+          "physicalShortage": 0,
+          "outstandingDemand": 0,
+          "missingShelterCount": 5,
+          "fulfilment": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "unit": "PERCENT",
+            "basis": "CAPPED_PHYSICAL_AVAILABILITY_DIVIDED_BY_CURRENT_REQUIRED",
+            "reason": "MISSING_RESOURCE_REQUIREMENTS",
+            "completeness": "UNAVAILABLE",
+            "excludedCount": 0
+          },
+          "shelterCoverage": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "unit": "PERCENT",
+            "basis": "ACTIVE_SHELTERS_WITH_KNOWN_POSITIVE_RESOURCE_REQUIREMENT",
+            "reason": "MISSING_RESOURCE_REQUIREMENTS",
+            "completeness": "UNAVAILABLE",
+            "excludedCount": 0
+          }
+        },
+        {
+          "resourceType": "SWEATER",
+          "unit": "RECORDED_CATEGORY_COUNT",
+          "required": 0,
+          "fulfilled": 0,
+          "confirmedIncoming": 0,
+          "physicalShortage": 0,
+          "outstandingDemand": 0,
+          "missingShelterCount": 5,
+          "fulfilment": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "unit": "PERCENT",
+            "basis": "CAPPED_PHYSICAL_AVAILABILITY_DIVIDED_BY_CURRENT_REQUIRED",
+            "reason": "MISSING_RESOURCE_REQUIREMENTS",
+            "completeness": "UNAVAILABLE",
+            "excludedCount": 0
+          },
+          "shelterCoverage": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "unit": "PERCENT",
+            "basis": "ACTIVE_SHELTERS_WITH_KNOWN_POSITIVE_RESOURCE_REQUIREMENT",
+            "reason": "MISSING_RESOURCE_REQUIREMENTS",
+            "completeness": "UNAVAILABLE",
+            "excludedCount": 0
+          }
+        },
+        {
+          "resourceType": "GLOVES",
+          "unit": "RECORDED_CATEGORY_COUNT",
+          "required": 0,
+          "fulfilled": 0,
+          "confirmedIncoming": 0,
+          "physicalShortage": 0,
+          "outstandingDemand": 0,
+          "missingShelterCount": 5,
+          "fulfilment": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "unit": "PERCENT",
+            "basis": "CAPPED_PHYSICAL_AVAILABILITY_DIVIDED_BY_CURRENT_REQUIRED",
+            "reason": "MISSING_RESOURCE_REQUIREMENTS",
+            "completeness": "UNAVAILABLE",
+            "excludedCount": 0
+          },
+          "shelterCoverage": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "unit": "PERCENT",
+            "basis": "ACTIVE_SHELTERS_WITH_KNOWN_POSITIVE_RESOURCE_REQUIREMENT",
+            "reason": "MISSING_RESOURCE_REQUIREMENTS",
+            "completeness": "UNAVAILABLE",
+            "excludedCount": 0
+          }
+        },
+        {
+          "resourceType": "SOCKS",
+          "unit": "RECORDED_CATEGORY_COUNT",
+          "required": 0,
+          "fulfilled": 0,
+          "confirmedIncoming": 0,
+          "physicalShortage": 0,
+          "outstandingDemand": 0,
+          "missingShelterCount": 5,
+          "fulfilment": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "unit": "PERCENT",
+            "basis": "CAPPED_PHYSICAL_AVAILABILITY_DIVIDED_BY_CURRENT_REQUIRED",
+            "reason": "MISSING_RESOURCE_REQUIREMENTS",
+            "completeness": "UNAVAILABLE",
+            "excludedCount": 0
+          },
+          "shelterCoverage": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "unit": "PERCENT",
+            "basis": "ACTIVE_SHELTERS_WITH_KNOWN_POSITIVE_RESOURCE_REQUIREMENT",
+            "reason": "MISSING_RESOURCE_REQUIREMENTS",
+            "completeness": "UNAVAILABLE",
+            "excludedCount": 0
+          }
+        },
+        {
+          "resourceType": "OTHER",
+          "unit": "RECORDED_CATEGORY_COUNT",
+          "required": 0,
+          "fulfilled": 0,
+          "confirmedIncoming": 0,
+          "physicalShortage": 0,
+          "outstandingDemand": 0,
+          "missingShelterCount": 5,
+          "fulfilment": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "unit": "PERCENT",
+            "basis": "CAPPED_PHYSICAL_AVAILABILITY_DIVIDED_BY_CURRENT_REQUIRED",
+            "reason": "OTHER_UNIT_COMPATIBILITY_UNKNOWN",
+            "completeness": "UNAVAILABLE",
+            "excludedCount": 0
+          },
+          "shelterCoverage": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "unit": "PERCENT",
+            "basis": "ACTIVE_SHELTERS_WITH_KNOWN_POSITIVE_RESOURCE_REQUIREMENT",
+            "reason": "OTHER_UNIT_COMPATIBILITY_UNKNOWN",
+            "completeness": "UNAVAILABLE",
+            "excludedCount": 0
+          }
+        }
+      ]
+    },
+    "charts": [
+      {
+        "id": "shelter-shortages",
+        "title": "Current physical and remaining shelter shortages",
+        "basis": "CURRENT_REQUIREMENTS; INCOMING_SUBTRACTED_ONCE",
+        "unit": "RECORDED_CATEGORY_COUNT",
+        "labels": [
+          "Demo North River Shelter",
+          "Demo Old Gate Shelter",
+          "Demo Garden Shelter",
+          "Demo South Haven",
+          "Demo West Warming Centre"
+        ],
+        "series": [
+          {
+            "name": "BLANKET physical",
+            "resourceType": "BLANKET",
+            "values": [
+              180,
+              145,
+              80,
+              65,
+              0
+            ],
+            "knownValues": null
+          },
+          {
+            "name": "BLANKET net",
+            "resourceType": "BLANKET",
+            "values": [
+              100,
+              85,
+              80,
+              65,
+              0
+            ],
+            "knownValues": null
+          },
+          {
+            "name": "JACKET physical",
+            "resourceType": "JACKET",
+            "values": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "knownValues": null
+          },
+          {
+            "name": "JACKET net",
+            "resourceType": "JACKET",
+            "values": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "knownValues": null
+          },
+          {
+            "name": "SWEATER physical",
+            "resourceType": "SWEATER",
+            "values": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "knownValues": null
+          },
+          {
+            "name": "SWEATER net",
+            "resourceType": "SWEATER",
+            "values": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "knownValues": null
+          },
+          {
+            "name": "GLOVES physical",
+            "resourceType": "GLOVES",
+            "values": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "knownValues": null
+          },
+          {
+            "name": "GLOVES net",
+            "resourceType": "GLOVES",
+            "values": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "knownValues": null
+          },
+          {
+            "name": "SOCKS physical",
+            "resourceType": "SOCKS",
+            "values": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "knownValues": null
+          },
+          {
+            "name": "SOCKS net",
+            "resourceType": "SOCKS",
+            "values": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "knownValues": null
+          },
+          {
+            "name": "OTHER physical",
+            "resourceType": "OTHER",
+            "values": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "knownValues": null
+          },
+          {
+            "name": "OTHER net",
+            "resourceType": "OTHER",
+            "values": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "knownValues": null
+          }
+        ],
+        "period": null,
+        "completeness": "PARTIAL",
+        "warnings": [
+          "Null means missing requirements or commitments requiring review."
+        ]
+      },
+      {
+        "id": "stored-risk-distribution",
+        "title": "Stored shelter risk labels",
+        "basis": "STORED_UNVERIFIED_NOT_LIVE_AI",
+        "unit": "SHELTERS",
+        "labels": [
+          "Critical",
+          "High",
+          "Moderate",
+          "Low"
+        ],
+        "series": [
+          {
+            "name": "Shelters",
+            "resourceType": null,
+            "values": [
+              1,
+              2,
+              1,
+              1
+            ],
+            "knownValues": null
+          }
+        ],
+        "period": null,
+        "completeness": "COMPLETE_WITHIN_SCOPE",
+        "warnings": [
+          "Use /dashboard/ai for assessed winter risk."
+        ]
+      }
+    ]
+  }
+}

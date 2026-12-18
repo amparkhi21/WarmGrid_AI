@@ -20,8 +20,11 @@ import { DeliveryService } from './services/delivery-service';
 import { createDeliveryRouter, createVolunteerRouter } from './routes/deliveries';
 import { AIService } from './services/ai-service';
 import { createAIRouter } from './routes/ai';
+import { DashboardService } from './services/dashboard-service';
+import { createDashboardRouter } from './routes/dashboard';
+import { AIEngineClient } from './integrations/ai/client';
 
-export function createApp(config: Environment = loadEnvironment(), logger: Logger = createLogger(config.LOG_LEVEL), authService?: AuthService, managementService?: ManagementService, donationService?: DonationService, allocationService?: AllocationService, deliveryService?: DeliveryService, aiService?: AIService) {
+export function createApp(config: Environment = loadEnvironment(), logger: Logger = createLogger(config.LOG_LEVEL), authService?: AuthService, managementService?: ManagementService, donationService?: DonationService, allocationService?: AllocationService, deliveryService?: DeliveryService, aiService?: AIService, dashboardService?: DashboardService) {
   const app = express();
   app.disable('x-powered-by');
   app.use(requestId);
@@ -50,7 +53,10 @@ export function createApp(config: Environment = loadEnvironment(), logger: Logge
     const management = managementService ?? new ManagementService(config);
     const donations = donationService ?? new DonationService(config);
     const deliveries = deliveryService ?? new DeliveryService(config);
-    app.use('/api/v1/ai', createAIRouter(config, authentication, logger, aiService ?? new AIService(config, { allocations: allocationService ?? new AllocationService(config) })));
+    const aiClient = new AIEngineClient(config);
+    const intelligence = aiService ?? new AIService(config, { client: aiClient, allocations: allocationService ?? new AllocationService(config) });
+    app.use('/api/v1', createDashboardRouter(config, authentication, logger, dashboardService ?? new DashboardService(config, aiService ? { ai: aiService } : { client: aiClient })));
+    app.use('/api/v1/ai', createAIRouter(config, authentication, logger, intelligence));
     app.use('/api/v1/deliveries', createDeliveryRouter(config, authentication, logger, deliveries));
     app.use('/api/v1/volunteers', createVolunteerRouter(config, authentication, logger, deliveries));
     app.use('/api/v1/allocations', createAllocationRouter(config, authentication, logger, allocationService ?? new AllocationService(config)));

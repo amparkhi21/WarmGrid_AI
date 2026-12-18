@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { assertLocalEndpoint } from './local-endpoint';
 import { authConfigurationSchema, validateAuthConfiguration } from './auth';
 import { aiConfigurationSchema, validateAIConfiguration } from './ai';
+import { dashboardConfigurationSchema } from './dashboard';
 
 const isOrigin = (value: string): boolean => {
   try {
@@ -15,6 +16,7 @@ const isOrigin = (value: string): boolean => {
 const environmentSchema = z.object({
   ...authConfigurationSchema.shape,
   ...aiConfigurationSchema.shape,
+  ...dashboardConfigurationSchema.shape,
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().int().min(1).max(65535).default(5000),
   CORS_ORIGINS: z.string()

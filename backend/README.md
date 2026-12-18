@@ -1,4 +1,4 @@
-# WarmGrid AI backend — Phase 09
+# WarmGrid AI backend — Phase 10
 
 Express, a credential-free health endpoint, a Lambda adapter,
 validated configuration, tenant-scoped DynamoDB repositories, persistent DynamoDB
@@ -6,6 +6,11 @@ Local, synthetic demo data, Cognito-compatible authentication, RBAC, and shelter
 and collection-centre management APIs, donation processing, and transactional
 inventory receipts, allocation proposals/approval, atomic reservations and demand
 review, volunteer management, delivery handoff/return and destination reassignment.
+Phase 10 adds four role-based dashboards, operational analytics, transparent impact
+metrics, read-only alerts and sanitized activity timelines. See
+[PHASE10_REPORT.md](PHASE10_REPORT.md) for its 12 GET endpoints, formulas, role
+matrix, verification results and commands. Frontend-ready envelopes are in
+[examples/dashboard](examples/dashboard/README.md).
 Phase 09 adds authenticated integration with the existing stateless Python AI
 engine, trusted database snapshots and explicit AI proposal conversion. See
 [PHASE09_REPORT.md](PHASE09_REPORT.md) for all 22 routes, contracts, commands,

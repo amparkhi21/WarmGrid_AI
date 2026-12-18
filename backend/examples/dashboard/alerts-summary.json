@@ -1,0 +1,54 @@
+{
+  "success": true,
+  "message": "Read-only reporting data",
+  "data": {
+    "metadata": {
+      "generatedAt": "2026-12-18T12:49:51.482Z",
+      "readStartedAt": "2026-12-18T12:49:51.459Z",
+      "readCompletedAt": "2026-12-18T12:49:51.481Z",
+      "freshness": "CURRENT_MULTI_READ",
+      "transactional": false,
+      "period": {
+        "start": "2026-11-18T18:30:00.000Z",
+        "endExclusive": "2026-12-18T18:30:00.000Z",
+        "timeZone": "Asia/Kolkata",
+        "groupBy": "day",
+        "currentPeriodPartial": true
+      },
+      "dataCompleteness": "PARTIAL",
+      "warnings": [
+        "Individually consistent reads are not an atomic database snapshot.",
+        "Physical units and donor-to-shelter attribution are not recorded.",
+        "Current state metrics are independent of historical reporting dates. Missing event timestamps are not inferred from record creation."
+      ],
+      "isDemo": true
+    },
+    "summary": {
+      "total": 14,
+      "bySeverity": {
+        "CRITICAL": 0,
+        "HIGH": 13,
+        "MEDIUM": 0,
+        "LOW": 0,
+        "INFO": 1
+      },
+      "byCategory": {
+        "CRITICAL_SHELTER_RISK": 0,
+        "HIGH_SHELTER_RISK": 0,
+        "LOW_INVENTORY": 0,
+        "OUT_OF_STOCK": 9,
+        "UNFULFILLED_REQUIREMENTS": 4,
+        "PENDING_DONATION_RECEIPT": 1,
+        "PENDING_ALLOCATION_APPROVAL": 0,
+        "ALLOCATION_REVIEW_REQUIRED": 0,
+        "FAILED_DELIVERY": 0,
+        "RETURNED_DELIVERY": 0,
+        "DELIVERY_ATTENTION": 0,
+        "WEATHER_WARNING": 0,
+        "STALE_WEATHER": 0,
+        "AI_ENGINE_UNAVAILABLE": 0
+      }
+    },
+    "ai": null
+  }
+}

@@ -21,6 +21,7 @@ export class EntityRepository<K extends EntityType> {
     protected readonly tableName: string,
     public readonly organizationId: string,
     public readonly type: K,
+    private readonly readSignal?: AbortSignal,
   ) { idSchema.parse(organizationId); }
 
   protected validate(value: unknown): Entities[K] {
@@ -30,9 +31,10 @@ export class EntityRepository<K extends EntityType> {
   }
 
   async get(id: string): Promise<Entities[K] | undefined> {
-    const result = await this.client.send(new GetCommand({
+    const command = new GetCommand({
       TableName: this.tableName, Key: entityKey(this.organizationId, this.type, id), ConsistentRead: true,
-    }));
+    });
+    const result = this.readSignal ? await this.client.send(command, { abortSignal: this.readSignal }) : await this.client.send(command);
     if (!result.Item) return undefined;
     const item = this.validate(fromItem(result.Item));
     return item.deletedAt ? undefined : item;
@@ -102,12 +104,13 @@ export class EntityRepository<K extends EntityType> {
         || (index && cursor.key[`${index}PK`] !== value)) throw new OrganizationIsolationError('Pagination scope mismatch');
       key = cursor.key;
     }
-    const result = await this.client.send(new QueryCommand({
+    const command = new QueryCommand({
       TableName: this.tableName, ...(index ? { IndexName: index } : { ConsistentRead: true }),
       KeyConditionExpression: '#pk = :pk', ExpressionAttributeNames: { '#pk': index ? `${index}PK` : 'PK' },
       ExpressionAttributeValues: { ':pk': value }, FilterExpression: 'attribute_not_exists(deletedAt)',
       Limit: limit, ...(key ? { ExclusiveStartKey: key } : {}),
-    }));
+    });
+    const result = this.readSignal ? await this.client.send(command, { abortSignal: this.readSignal }) : await this.client.send(command);
     const items = (result.Items ?? []).map((item) => this.validate(fromItem(item)));
     return { items, ...(result.LastEvaluatedKey ? {
       cursor: Buffer.from(JSON.stringify({ scope, key: result.LastEvaluatedKey })).toString('base64url'),
