@@ -1,0 +1,738 @@
+{
+  "context": {
+    "organizationId": "NGO-DEMO-001",
+    "synthetic": true,
+    "allocation": {
+      "recommendations": [
+        {
+          "shelterId": "SH-000",
+          "collectionCentreId": "CC-000",
+          "inventoryId": "CC-000_BLANKET",
+          "resourceType": "BLANKET",
+          "quantity": 100,
+          "riskScore": 91.5,
+          "riskClassification": "CRITICAL",
+          "verifiedNetDemand": 160,
+          "initialPlanDemand": 160,
+          "availableSourceStock": 100,
+          "distanceKm": 0.0,
+          "distanceMethod": "HAVERSINE_GREAT_CIRCLE",
+          "priorityScore": 94.9,
+          "priority": {
+            "riskScore": 91.5,
+            "remainingDemandScore": 100.0,
+            "proximityScore": 100.0,
+            "riskWeight": 0.6,
+            "demandWeight": 0.25,
+            "proximityWeight": 0.15,
+            "riskContribution": 54.9,
+            "demandContribution": 25.0,
+            "proximityContribution": 15.0,
+            "priorityScore": 94.9
+          },
+          "fairShareContribution": 32,
+          "priorityAllocationContribution": 68,
+          "remainingSourceInventory": 0,
+          "remainingShelterDemand": 60,
+          "inventoryVersion": 1,
+          "requirementVersion": 1,
+          "recommendationSource": "AI",
+          "planningOnly": true,
+          "requiresBackendRevalidation": true,
+          "requiresNgoApproval": true,
+          "backendProposalPartCount": 1,
+          "steps": [
+            {
+              "sequence": 1,
+              "phase": "FAIR_SHARE",
+              "quantity": 32,
+              "priority": {
+                "riskScore": 91.5,
+                "remainingDemandScore": 100.0,
+                "proximityScore": 100.0,
+                "riskWeight": 0.6,
+                "demandWeight": 0.25,
+                "proximityWeight": 0.15,
+                "riskContribution": 54.9,
+                "demandContribution": 25.0,
+                "proximityContribution": 15.0,
+                "priorityScore": 94.9
+              },
+              "remainingSourceInventory": 68,
+              "remainingShelterDemand": 128
+            },
+            {
+              "sequence": 2,
+              "phase": "GREEDY_PRIORITY",
+              "quantity": 68,
+              "priority": {
+                "riskScore": 91.5,
+                "remainingDemandScore": 80.0,
+                "proximityScore": 100.0,
+                "riskWeight": 0.6,
+                "demandWeight": 0.25,
+                "proximityWeight": 0.15,
+                "riskContribution": 54.9,
+                "demandContribution": 20.0,
+                "proximityContribution": 15.0,
+                "priorityScore": 89.9
+              },
+              "remainingSourceInventory": 0,
+              "remainingShelterDemand": 60
+            }
+          ],
+          "explanation": "Recommend 100 BLANKET from CC-000 to SH-000; risk 91.50 (CRITICAL), verified current net demand 160, plan demand 160, source available 100. Approximate Haversine distance 0.000 km. First decision priority 94.90: risk 54.90 + remaining demand 25.00 + proximity 15.00. Fair share 32; greedy priority 68; final source available 0, shelter unmet 60. Each decision is traced separately. Inventory version 1; requirement version 1; algorithm resource-allocation-v1.0.0. Planning only. Simulated recommendation; Node revalidation and NGO approval required.",
+          "algorithmVersion": "resource-allocation-v1.0.0"
+        }
+      ],
+      "resourceSummaries": [
+        {
+          "resourceType": "BLANKET",
+          "demandBasis": "PROJECTED_PLANNING",
+          "totalPlanDemand": 160,
+          "totalAvailableSupply": 100,
+          "knownSupplySubtotal": 100,
+          "eligibleSupply": 100,
+          "missingInventoryBuckets": [],
+          "totalVerifiedNetDemand": 160,
+          "knownNetDemandSubtotal": 160,
+          "eligibleNetDemand": 160,
+          "totalRecommendedAllocation": 100,
+          "remainingInventory": 0,
+          "remainingUnmetDemand": 60,
+          "demandCoveragePercentage": 62.5,
+          "inventoryUtilizationPercentage": 100.0,
+          "sheltersWithUnmetDemand": [
+            "SH-000"
+          ],
+          "criticalSheltersSupported": [
+            "SH-000"
+          ],
+          "fairnessTargetQuantity": 32,
+          "fairShareAllocated": 32,
+          "minimumTargetsAchieved": 1,
+          "minimumTargetsNotAchieved": [],
+          "manualReviewShelters": []
+        }
+      ],
+      "unfulfilledDemand": [
+        {
+          "shelterId": "SH-000",
+          "resourceType": "BLANKET",
+          "initialNetDemand": 160,
+          "recommendedAllocation": 100,
+          "remainingNetDemand": 60,
+          "eligible": true,
+          "exclusionReasons": [],
+          "fairnessTarget": 32,
+          "fairShareAllocated": 32,
+          "minimumTargetAchieved": true
+        }
+      ],
+      "unusedInventory": [
+        {
+          "inventoryId": "CC-000_BLANKET",
+          "collectionCentreId": "CC-000",
+          "resourceType": "BLANKET",
+          "inventoryVersion": 1,
+          "initialAvailable": 100,
+          "recommendedAllocation": 100,
+          "remainingAvailable": 0,
+          "eligible": true,
+          "exclusionReasons": []
+        }
+      ],
+      "manualReview": [],
+      "warnings": [
+        "Prototype priority weights and fairness targets are not empirically validated.",
+        "Greedy allocation is a deterministic heuristic, not a guaranteed global optimum.",
+        "Haversine is approximate great-circle distance, not driving distance or duration.",
+        "Only supplied available stock is simulated; no stock is reserved or persisted.",
+        "Node must authenticate inputs, reload snapshots and obtain NGO approval.",
+        "SIMULATION_ONLY: hypothetical planning cannot create or approve proposals.",
+        "PLANNING_ONLY: projected demand or demo snapshots cannot be approved."
+      ],
+      "algorithmVersion": "resource-allocation-v1.0.0",
+      "generatedAt": "2026-12-18T10:30:00Z",
+      "snapshotMetadata": {
+        "organizationId": "NGO-DEMO-001",
+        "snapshotGeneratedAt": "2026-12-18T10:30:00Z",
+        "snapshotAgeSeconds": 0.0,
+        "demandMode": "PROJECTED",
+        "containsDemoData": true,
+        "source": "CALLER_SUPPLIED_SNAPSHOT"
+      },
+      "planningOnly": true,
+      "advisoryOnly": true,
+      "allocationSteps": 2,
+      "heapPops": 2,
+      "staleHeapEntriesSkipped": 0,
+      "demandContext": [
+        {
+          "shelterId": "SH-000",
+          "organizationId": "NGO-DEMO-001",
+          "shelterStatus": "ACTIVE",
+          "currentOccupancy": 160,
+          "projectedOccupancy": 160,
+          "isOverCapacity": false,
+          "projectionSource": "BASELINE_SCENARIO",
+          "projection": null,
+          "forecastHours": 24,
+          "asOf": "2026-12-18T10:30:00Z",
+          "horizonEnd": "2026-12-19T10:30:00Z",
+          "calculatedAt": "2026-12-18T10:30:00Z",
+          "dataSource": "BACKEND_SNAPSHOT",
+          "resources": [
+            {
+              "resourceType": "BLANKET",
+              "currentRequired": 160,
+              "availableQuantity": 0,
+              "confirmedIncoming": 0,
+              "physicalShortage": 160,
+              "currentNetDemand": 160,
+              "surplusQuantity": 0,
+              "projectedRequired": 160,
+              "projectedAvailable": 0,
+              "projectedPhysicalShortage": 160,
+              "eligibleIncomingQuantity": 0,
+              "projectedNetDemand": 160,
+              "additionalProjectedDemand": 0,
+              "policySuggestedRequired": null,
+              "requirementProjectionSource": "VERIFIED_REQUIREMENTS_BASELINE",
+              "authorizationReference": null,
+              "authorizationSource": null,
+              "requirementEffectiveAt": null,
+              "incomingTiming": {
+                "eligibleQuantity": 0,
+                "unknownArrivalQuantity": 0,
+                "lateArrivalQuantity": 0,
+                "overdueQuantity": 0,
+                "excludedQuantity": 0,
+                "conservative": false
+              },
+              "classification": "CURRENT_AND_PROJECTED_SHORTAGE",
+              "currentSeverity": "CRITICAL",
+              "projectedSeverity": "CRITICAL",
+              "perPersonPolicy": null,
+              "weatherBufferStatus": "DISABLED",
+              "weatherBufferQuantity": 0,
+              "weatherBufferProvisional": false,
+              "weatherAdjustedRequired": 160,
+              "weatherAdjustedNetDemand": 160,
+              "weatherTriggers": [],
+              "issues": [],
+              "explanation": "Current blanket: required 160, available 0, physical shortage 160, net demand 160. 24-hour verified_requirements_baseline planning: required 160, eligible incoming 0, net demand 160, additional 0."
+            },
+            {
+              "resourceType": "JACKET",
+              "currentRequired": 0,
+              "availableQuantity": 0,
+              "confirmedIncoming": 0,
+              "physicalShortage": 0,
+              "currentNetDemand": 0,
+              "surplusQuantity": 0,
+              "projectedRequired": 0,
+              "projectedAvailable": 0,
+              "projectedPhysicalShortage": 0,
+              "eligibleIncomingQuantity": 0,
+              "projectedNetDemand": 0,
+              "additionalProjectedDemand": 0,
+              "policySuggestedRequired": null,
+              "requirementProjectionSource": "VERIFIED_REQUIREMENTS_BASELINE",
+              "authorizationReference": null,
+              "authorizationSource": null,
+              "requirementEffectiveAt": null,
+              "incomingTiming": {
+                "eligibleQuantity": 0,
+                "unknownArrivalQuantity": 0,
+                "lateArrivalQuantity": 0,
+                "overdueQuantity": 0,
+                "excludedQuantity": 0,
+                "conservative": false
+              },
+              "classification": "NO_SHORTAGE",
+              "currentSeverity": "NONE",
+              "projectedSeverity": "NONE",
+              "perPersonPolicy": null,
+              "weatherBufferStatus": "DISABLED",
+              "weatherBufferQuantity": 0,
+              "weatherBufferProvisional": false,
+              "weatherAdjustedRequired": 0,
+              "weatherAdjustedNetDemand": 0,
+              "weatherTriggers": [],
+              "issues": [],
+              "explanation": "Current jacket: required 0, available 0, physical shortage 0, net demand 0. 24-hour verified_requirements_baseline planning: required 0, eligible incoming 0, net demand 0, additional 0."
+            },
+            {
+              "resourceType": "SWEATER",
+              "currentRequired": 0,
+              "availableQuantity": 0,
+              "confirmedIncoming": 0,
+              "physicalShortage": 0,
+              "currentNetDemand": 0,
+              "surplusQuantity": 0,
+              "projectedRequired": 0,
+              "projectedAvailable": 0,
+              "projectedPhysicalShortage": 0,
+              "eligibleIncomingQuantity": 0,
+              "projectedNetDemand": 0,
+              "additionalProjectedDemand": 0,
+              "policySuggestedRequired": null,
+              "requirementProjectionSource": "VERIFIED_REQUIREMENTS_BASELINE",
+              "authorizationReference": null,
+              "authorizationSource": null,
+              "requirementEffectiveAt": null,
+              "incomingTiming": {
+                "eligibleQuantity": 0,
+                "unknownArrivalQuantity": 0,
+                "lateArrivalQuantity": 0,
+                "overdueQuantity": 0,
+                "excludedQuantity": 0,
+                "conservative": false
+              },
+              "classification": "NO_SHORTAGE",
+              "currentSeverity": "NONE",
+              "projectedSeverity": "NONE",
+              "perPersonPolicy": null,
+              "weatherBufferStatus": "DISABLED",
+              "weatherBufferQuantity": 0,
+              "weatherBufferProvisional": false,
+              "weatherAdjustedRequired": 0,
+              "weatherAdjustedNetDemand": 0,
+              "weatherTriggers": [],
+              "issues": [],
+              "explanation": "Current sweater: required 0, available 0, physical shortage 0, net demand 0. 24-hour verified_requirements_baseline planning: required 0, eligible incoming 0, net demand 0, additional 0."
+            },
+            {
+              "resourceType": "GLOVES",
+              "currentRequired": 0,
+              "availableQuantity": 0,
+              "confirmedIncoming": 0,
+              "physicalShortage": 0,
+              "currentNetDemand": 0,
+              "surplusQuantity": 0,
+              "projectedRequired": 0,
+              "projectedAvailable": 0,
+              "projectedPhysicalShortage": 0,
+              "eligibleIncomingQuantity": 0,
+              "projectedNetDemand": 0,
+              "additionalProjectedDemand": 0,
+              "policySuggestedRequired": null,
+              "requirementProjectionSource": "VERIFIED_REQUIREMENTS_BASELINE",
+              "authorizationReference": null,
+              "authorizationSource": null,
+              "requirementEffectiveAt": null,
+              "incomingTiming": {
+                "eligibleQuantity": 0,
+                "unknownArrivalQuantity": 0,
+                "lateArrivalQuantity": 0,
+                "overdueQuantity": 0,
+                "excludedQuantity": 0,
+                "conservative": false
+              },
+              "classification": "NO_SHORTAGE",
+              "currentSeverity": "NONE",
+              "projectedSeverity": "NONE",
+              "perPersonPolicy": null,
+              "weatherBufferStatus": "DISABLED",
+              "weatherBufferQuantity": 0,
+              "weatherBufferProvisional": false,
+              "weatherAdjustedRequired": 0,
+              "weatherAdjustedNetDemand": 0,
+              "weatherTriggers": [],
+              "issues": [],
+              "explanation": "Current gloves: required 0, available 0, physical shortage 0, net demand 0. 24-hour verified_requirements_baseline planning: required 0, eligible incoming 0, net demand 0, additional 0."
+            },
+            {
+              "resourceType": "SOCKS",
+              "currentRequired": 0,
+              "availableQuantity": 0,
+              "confirmedIncoming": 0,
+              "physicalShortage": 0,
+              "currentNetDemand": 0,
+              "surplusQuantity": 0,
+              "projectedRequired": 0,
+              "projectedAvailable": 0,
+              "projectedPhysicalShortage": 0,
+              "eligibleIncomingQuantity": 0,
+              "projectedNetDemand": 0,
+              "additionalProjectedDemand": 0,
+              "policySuggestedRequired": null,
+              "requirementProjectionSource": "VERIFIED_REQUIREMENTS_BASELINE",
+              "authorizationReference": null,
+              "authorizationSource": null,
+              "requirementEffectiveAt": null,
+              "incomingTiming": {
+                "eligibleQuantity": 0,
+                "unknownArrivalQuantity": 0,
+                "lateArrivalQuantity": 0,
+                "overdueQuantity": 0,
+                "excludedQuantity": 0,
+                "conservative": false
+              },
+              "classification": "NO_SHORTAGE",
+              "currentSeverity": "NONE",
+              "projectedSeverity": "NONE",
+              "perPersonPolicy": null,
+              "weatherBufferStatus": "DISABLED",
+              "weatherBufferQuantity": 0,
+              "weatherBufferProvisional": false,
+              "weatherAdjustedRequired": 0,
+              "weatherAdjustedNetDemand": 0,
+              "weatherTriggers": [],
+              "issues": [],
+              "explanation": "Current socks: required 0, available 0, physical shortage 0, net demand 0. 24-hour verified_requirements_baseline planning: required 0, eligible incoming 0, net demand 0, additional 0."
+            },
+            {
+              "resourceType": "OTHER",
+              "currentRequired": 0,
+              "availableQuantity": 0,
+              "confirmedIncoming": 0,
+              "physicalShortage": 0,
+              "currentNetDemand": 0,
+              "surplusQuantity": 0,
+              "projectedRequired": 0,
+              "projectedAvailable": 0,
+              "projectedPhysicalShortage": 0,
+              "eligibleIncomingQuantity": 0,
+              "projectedNetDemand": 0,
+              "additionalProjectedDemand": 0,
+              "policySuggestedRequired": null,
+              "requirementProjectionSource": "VERIFIED_REQUIREMENTS_BASELINE",
+              "authorizationReference": null,
+              "authorizationSource": null,
+              "requirementEffectiveAt": null,
+              "incomingTiming": {
+                "eligibleQuantity": 0,
+                "unknownArrivalQuantity": 0,
+                "lateArrivalQuantity": 0,
+                "overdueQuantity": 0,
+                "excludedQuantity": 0,
+                "conservative": false
+              },
+              "classification": "NO_SHORTAGE",
+              "currentSeverity": "NONE",
+              "projectedSeverity": "NONE",
+              "perPersonPolicy": null,
+              "weatherBufferStatus": "DISABLED",
+              "weatherBufferQuantity": 0,
+              "weatherBufferProvisional": false,
+              "weatherAdjustedRequired": 0,
+              "weatherAdjustedNetDemand": 0,
+              "weatherTriggers": [],
+              "issues": [],
+              "explanation": "Current other: required 0, available 0, physical shortage 0, net demand 0. 24-hour verified_requirements_baseline planning: required 0, eligible incoming 0, net demand 0, additional 0."
+            }
+          ],
+          "classification": "CURRENT_AND_PROJECTED_SHORTAGE",
+          "riskContext": {
+            "shelterId": "SH-000",
+            "organizationId": "NGO-DEMO-001",
+            "shelterName": "Demo SH-000",
+            "shelterStatus": "ACTIVE",
+            "shelterVersion": 1,
+            "requirementVersion": 1,
+            "riskScore": 91.5,
+            "classification": "CRITICAL",
+            "riskLevel": "Critical",
+            "components": {
+              "temperature": {
+                "score": 90.0,
+                "weight": 0.35,
+                "weightedContribution": 31.5,
+                "explanation": "MINIMUM_FORECAST_APPARENT: -2.5 Celsius"
+              },
+              "shortage": {
+                "score": 100.0,
+                "weight": 0.35,
+                "weightedContribution": 35.0,
+                "explanation": "BLANKET net unmet 160/160"
+              },
+              "vulnerability": {
+                "score": 75.0,
+                "weight": 0.2,
+                "weightedContribution": 15.0,
+                "explanation": "Aggregate vulnerable count 120; occupancy 160"
+              },
+              "occupancy": {
+                "score": 100.0,
+                "weight": 0.1,
+                "weightedContribution": 10.0,
+                "explanation": "Occupancy 160; capacity 160; percentage 100.0"
+              }
+            },
+            "resourceShortages": [
+              {
+                "resourceType": "BLANKET",
+                "requirementSource": "EXPLICIT",
+                "requiredQuantity": 160,
+                "availableQuantity": 0,
+                "confirmedIncomingQuantity": 0,
+                "incomingSource": "ALLOCATION_PROVENANCE",
+                "physicalShortage": 160,
+                "netUnmetDemand": 160,
+                "shortageRatio": 1.0,
+                "shortageScore": 100.0,
+                "configuredWeight": 1.0,
+                "normalizedWeight": 1.0,
+                "includedInWeightedMean": true,
+                "issues": []
+              },
+              {
+                "resourceType": "JACKET",
+                "requirementSource": "EXPLICIT",
+                "requiredQuantity": 0,
+                "availableQuantity": 0,
+                "confirmedIncomingQuantity": 0,
+                "incomingSource": "ALLOCATION_PROVENANCE",
+                "physicalShortage": 0,
+                "netUnmetDemand": 0,
+                "shortageRatio": 0.0,
+                "shortageScore": 0.0,
+                "configuredWeight": 1.0,
+                "normalizedWeight": 0.0,
+                "includedInWeightedMean": false,
+                "issues": []
+              },
+              {
+                "resourceType": "SWEATER",
+                "requirementSource": "EXPLICIT",
+                "requiredQuantity": 0,
+                "availableQuantity": 0,
+                "confirmedIncomingQuantity": 0,
+                "incomingSource": "ALLOCATION_PROVENANCE",
+                "physicalShortage": 0,
+                "netUnmetDemand": 0,
+                "shortageRatio": 0.0,
+                "shortageScore": 0.0,
+                "configuredWeight": 1.0,
+                "normalizedWeight": 0.0,
+                "includedInWeightedMean": false,
+                "issues": []
+              },
+              {
+                "resourceType": "GLOVES",
+                "requirementSource": "EXPLICIT",
+                "requiredQuantity": 0,
+                "availableQuantity": 0,
+                "confirmedIncomingQuantity": 0,
+                "incomingSource": "ALLOCATION_PROVENANCE",
+                "physicalShortage": 0,
+                "netUnmetDemand": 0,
+                "shortageRatio": 0.0,
+                "shortageScore": 0.0,
+                "configuredWeight": 1.0,
+                "normalizedWeight": 0.0,
+                "includedInWeightedMean": false,
+                "issues": []
+              },
+              {
+                "resourceType": "SOCKS",
+                "requirementSource": "EXPLICIT",
+                "requiredQuantity": 0,
+                "availableQuantity": 0,
+                "confirmedIncomingQuantity": 0,
+                "incomingSource": "ALLOCATION_PROVENANCE",
+                "physicalShortage": 0,
+                "netUnmetDemand": 0,
+                "shortageRatio": 0.0,
+                "shortageScore": 0.0,
+                "configuredWeight": 1.0,
+                "normalizedWeight": 0.0,
+                "includedInWeightedMean": false,
+                "issues": []
+              },
+              {
+                "resourceType": "OTHER",
+                "requirementSource": "EXPLICIT",
+                "requiredQuantity": 0,
+                "availableQuantity": 0,
+                "confirmedIncomingQuantity": 0,
+                "incomingSource": "ALLOCATION_PROVENANCE",
+                "physicalShortage": 0,
+                "netUnmetDemand": 0,
+                "shortageRatio": 0.0,
+                "shortageScore": 0.0,
+                "configuredWeight": 1.0,
+                "normalizedWeight": 0.0,
+                "includedInWeightedMean": false,
+                "issues": []
+              }
+            ],
+            "occupancy": {
+              "currentOccupancy": 160,
+              "capacity": 160,
+              "occupancyPercentage": 100.0,
+              "isOverCapacity": false,
+              "excessPopulation": 0
+            },
+            "weather": {
+              "latitude": 28.6139,
+              "longitude": 77.209,
+              "currentTemperature": 10.0,
+              "apparentTemperature": 8.0,
+              "humidity": 70.0,
+              "currentWindSpeed": 5.0,
+              "currentPrecipitation": 0.0,
+              "weatherCode": 3,
+              "observedAt": "2026-12-18T10:30:00Z",
+              "analyzedAt": "2026-12-18T10:30:00Z",
+              "fetchedAt": "2026-12-18T10:30:00Z",
+              "expiresAt": "2026-12-18T11:00:00Z",
+              "cacheAgeSeconds": 0.0,
+              "observationAgeSeconds": 0.0,
+              "currentMissingValues": [],
+              "source": "SYNTHETIC_FIXTURE",
+              "sourceMetadata": {
+                "name": "Open-Meteo",
+                "attributionUrl": "https://open-meteo.com/",
+                "documentationUrl": "https://open-meteo.com/en/docs",
+                "providerLatitude": 28.625,
+                "providerLongitude": 77.25,
+                "timezone": "UTC",
+                "currentIntervalSeconds": 900
+              },
+              "units": {
+                "temperature": "°C",
+                "windSpeed": "km/h",
+                "precipitation": "mm",
+                "snowfall": "cm",
+                "humidity": "%",
+                "precipitationProbability": "%",
+                "timestamps": "UTC"
+              },
+              "isSynthetic": true,
+              "isCached": false,
+              "isStale": false,
+              "fallbackReason": null,
+              "forecastHours": 24,
+              "windowStart": "2026-12-18T11:00:00Z",
+              "windowEnd": "2026-12-19T11:00:00Z",
+              "minimumTemperature": 2.0,
+              "maximumTemperature": 2.0,
+              "averageTemperature": 2.0,
+              "minimumApparentTemperature": -2.5,
+              "maximumWindSpeed": 5.0,
+              "averageHumidity": 70.0,
+              "totalPrecipitation": 12.0,
+              "maximumPrecipitationProbability": 25.0,
+              "totalSnowfall": 2.4000000000000004,
+              "coldestTimestamp": "2026-12-18T11:00:00Z",
+              "temperatureDrop": 8.0,
+              "coverage": {
+                "expectedHours": 24,
+                "presentHours": 24,
+                "missingTimestamps": [],
+                "metrics": {
+                  "apparentTemperature": {
+                    "expectedCount": 24,
+                    "availableCount": 24,
+                    "missingCount": 0,
+                    "complete": true
+                  },
+                  "humidity": {
+                    "expectedCount": 24,
+                    "availableCount": 24,
+                    "missingCount": 0,
+                    "complete": true
+                  },
+                  "precipitation": {
+                    "expectedCount": 24,
+                    "availableCount": 24,
+                    "missingCount": 0,
+                    "complete": true
+                  },
+                  "precipitationProbability": {
+                    "expectedCount": 24,
+                    "availableCount": 24,
+                    "missingCount": 0,
+                    "complete": true
+                  },
+                  "snowfall": {
+                    "expectedCount": 24,
+                    "availableCount": 24,
+                    "missingCount": 0,
+                    "complete": true
+                  },
+                  "temperature": {
+                    "expectedCount": 24,
+                    "availableCount": 24,
+                    "missingCount": 0,
+                    "complete": true
+                  },
+                  "windSpeed": {
+                    "expectedCount": 24,
+                    "availableCount": 24,
+                    "missingCount": 0,
+                    "complete": true
+                  }
+                },
+                "complete": true
+              }
+            },
+            "temperatureUsed": -2.5,
+            "temperatureMeasurementType": "MINIMUM_FORECAST_APPARENT",
+            "forecastHours": 24,
+            "dataQuality": {
+              "state": "PARTIAL",
+              "issues": [
+                {
+                  "code": "SYNTHETIC_WEATHER",
+                  "message": "Synthetic demonstration; excluded from operational rankings"
+                }
+              ]
+            },
+            "primaryRiskFactors": [
+              {
+                "component": "shortage",
+                "weightedContribution": 35.0,
+                "explanation": "BLANKET net unmet 160/160"
+              },
+              {
+                "component": "temperature",
+                "weightedContribution": 31.5,
+                "explanation": "MINIMUM_FORECAST_APPARENT: -2.5 Celsius"
+              },
+              {
+                "component": "vulnerability",
+                "weightedContribution": 15.0,
+                "explanation": "Aggregate vulnerable count 120; occupancy 160"
+              },
+              {
+                "component": "occupancy",
+                "weightedContribution": 10.0,
+                "explanation": "Occupancy 160; capacity 160; percentage 100.0"
+              }
+            ],
+            "recommendedAction": "Immediate NGO review",
+            "explanation": "Demo SH-000: CRITICAL priority (91.50/100); shortage contributes 35.00 points; temperature contributes 31.50 points; vulnerability contributes 15.00 points; occupancy contributes 10.00 points. Immediate NGO review. Synthetic demonstration only; not a live assessment or operational ranking.",
+            "manualReviewRequired": true,
+            "provisional": true,
+            "isEmpty": false,
+            "eligibleForRanking": false,
+            "advisoryOnly": true,
+            "algorithmVersion": "winter-risk-v1.0.0",
+            "calculatedAt": "2026-12-18T10:30:00Z"
+          },
+          "importantShortageFactors": [
+            "BLANKET: current 160, projected 160, additional 0"
+          ],
+          "dataQuality": {
+            "state": "BASELINE_SCENARIO",
+            "issues": [],
+            "assumptions": [
+              "Available stock held constant; incoming is credited separately, never added to stock.",
+              "Per-resource totals are independent and are never summed across resource types.",
+              "No future occupancy evidence: current occupancy is a labelled baseline, not a trend forecast.",
+              "Verified requirements are retained unless an authorized future update replaces them."
+            ]
+          },
+          "manualReviewRequired": true,
+          "advisoryOnly": true,
+          "algorithmVersion": "resource-demand-v1.0.0"
+        }
+      ]
+    }
+  },
+  "language": "en"
+}

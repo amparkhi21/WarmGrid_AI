@@ -1,0 +1,587 @@
+{
+  "organizationId": "NGO-DEMO-001",
+  "snapshotGeneratedAt": "2026-12-18T07:28:35.388881+00:00",
+  "shelters": [
+    {
+      "id": "SH-000",
+      "organizationId": "NGO-DEMO-001",
+      "name": "Demo SH-000",
+      "area": "Delhi",
+      "lat": 28.6139,
+      "lng": 77.209,
+      "people": 100,
+      "currentOccupancy": 100,
+      "maxCapacity": 100,
+      "vulnerablePopulation": 75,
+      "needed": 100,
+      "received": 0,
+      "temp": 10.0,
+      "risk": "Low",
+      "status": "ACTIVE",
+      "isDemo": true,
+      "version": 1,
+      "requirementVersion": 1,
+      "requirements": [
+        {
+          "resourceType": "BLANKET",
+          "requiredQuantity": 100,
+          "availableQuantity": 0
+        },
+        {
+          "resourceType": "JACKET",
+          "requiredQuantity": 40,
+          "availableQuantity": 0
+        },
+        {
+          "resourceType": "SWEATER",
+          "requiredQuantity": 0,
+          "availableQuantity": 0
+        },
+        {
+          "resourceType": "GLOVES",
+          "requiredQuantity": 0,
+          "availableQuantity": 0
+        },
+        {
+          "resourceType": "SOCKS",
+          "requiredQuantity": 0,
+          "availableQuantity": 0
+        },
+        {
+          "resourceType": "OTHER",
+          "requiredQuantity": 0,
+          "availableQuantity": 0
+        }
+      ]
+    },
+    {
+      "id": "SH-001",
+      "organizationId": "NGO-DEMO-001",
+      "name": "Demo SH-001",
+      "area": "Delhi",
+      "lat": 28.6139,
+      "lng": 77.209,
+      "people": 80,
+      "currentOccupancy": 80,
+      "maxCapacity": 80,
+      "vulnerablePopulation": 60,
+      "needed": 80,
+      "received": 0,
+      "temp": 10.0,
+      "risk": "Low",
+      "status": "ACTIVE",
+      "isDemo": true,
+      "version": 1,
+      "requirementVersion": 1,
+      "requirements": [
+        {
+          "resourceType": "BLANKET",
+          "requiredQuantity": 80,
+          "availableQuantity": 0
+        },
+        {
+          "resourceType": "JACKET",
+          "requiredQuantity": 30,
+          "availableQuantity": 0
+        },
+        {
+          "resourceType": "SWEATER",
+          "requiredQuantity": 0,
+          "availableQuantity": 0
+        },
+        {
+          "resourceType": "GLOVES",
+          "requiredQuantity": 0,
+          "availableQuantity": 0
+        },
+        {
+          "resourceType": "SOCKS",
+          "requiredQuantity": 0,
+          "availableQuantity": 0
+        },
+        {
+          "resourceType": "OTHER",
+          "requiredQuantity": 0,
+          "availableQuantity": 0
+        }
+      ]
+    },
+    {
+      "id": "SH-002",
+      "organizationId": "NGO-DEMO-001",
+      "name": "Demo SH-002",
+      "area": "Delhi",
+      "lat": 28.6139,
+      "lng": 77.209,
+      "people": 60,
+      "currentOccupancy": 60,
+      "maxCapacity": 60,
+      "vulnerablePopulation": 45,
+      "needed": 60,
+      "received": 0,
+      "temp": 10.0,
+      "risk": "Low",
+      "status": "ACTIVE",
+      "isDemo": true,
+      "version": 1,
+      "requirementVersion": 1,
+      "requirements": [
+        {
+          "resourceType": "BLANKET",
+          "requiredQuantity": 60,
+          "availableQuantity": 0
+        },
+        {
+          "resourceType": "JACKET",
+          "requiredQuantity": 20,
+          "availableQuantity": 0
+        },
+        {
+          "resourceType": "SWEATER",
+          "requiredQuantity": 0,
+          "availableQuantity": 0
+        },
+        {
+          "resourceType": "GLOVES",
+          "requiredQuantity": 0,
+          "availableQuantity": 0
+        },
+        {
+          "resourceType": "SOCKS",
+          "requiredQuantity": 0,
+          "availableQuantity": 0
+        },
+        {
+          "resourceType": "OTHER",
+          "requiredQuantity": 0,
+          "availableQuantity": 0
+        }
+      ]
+    }
+  ],
+  "collectionCentres": [
+    {
+      "id": "CC-000",
+      "organizationId": "NGO-DEMO-001",
+      "name": "Fixture centre 0",
+      "area": "Delhi",
+      "lat": 28.6139,
+      "lng": 77.209,
+      "version": 1,
+      "status": "ACTIVE",
+      "isDemo": true
+    },
+    {
+      "id": "CC-001",
+      "organizationId": "NGO-DEMO-001",
+      "name": "Fixture centre 1",
+      "area": "Delhi",
+      "lat": 28.6139,
+      "lng": 77.209,
+      "version": 1,
+      "status": "ACTIVE",
+      "isDemo": true
+    }
+  ],
+  "inventory": [
+    {
+      "id": "CC-000_BLANKET",
+      "organizationId": "NGO-DEMO-001",
+      "collectionCentreId": "CC-000",
+      "resourceType": "BLANKET",
+      "availableQuantity": 90,
+      "reservedQuantity": 0,
+      "inTransitQuantity": 0,
+      "distributedQuantity": 0,
+      "receivedQuantity": 90,
+      "version": 1,
+      "status": "ACTIVE",
+      "isDemo": true
+    },
+    {
+      "id": "CC-000_JACKET",
+      "organizationId": "NGO-DEMO-001",
+      "collectionCentreId": "CC-000",
+      "resourceType": "JACKET",
+      "availableQuantity": 30,
+      "reservedQuantity": 0,
+      "inTransitQuantity": 0,
+      "distributedQuantity": 0,
+      "receivedQuantity": 30,
+      "version": 1,
+      "status": "ACTIVE",
+      "isDemo": true
+    },
+    {
+      "id": "CC-001_BLANKET",
+      "organizationId": "NGO-DEMO-001",
+      "collectionCentreId": "CC-001",
+      "resourceType": "BLANKET",
+      "availableQuantity": 60,
+      "reservedQuantity": 0,
+      "inTransitQuantity": 0,
+      "distributedQuantity": 0,
+      "receivedQuantity": 60,
+      "version": 1,
+      "status": "ACTIVE",
+      "isDemo": true
+    },
+    {
+      "id": "CC-001_JACKET",
+      "organizationId": "NGO-DEMO-001",
+      "collectionCentreId": "CC-001",
+      "resourceType": "JACKET",
+      "availableQuantity": 15,
+      "reservedQuantity": 0,
+      "inTransitQuantity": 0,
+      "distributedQuantity": 0,
+      "receivedQuantity": 15,
+      "version": 1,
+      "status": "ACTIVE",
+      "isDemo": true
+    }
+  ],
+  "resourceTypes": [
+    "BLANKET",
+    "JACKET"
+  ],
+  "confirmedIncoming": [
+    {
+      "allocationId": "AL-DEMO-1",
+      "organizationId": "NGO-DEMO-001",
+      "shelterId": "SH-002",
+      "collectionCentreId": "CC-001",
+      "resourceType": "BLANKET",
+      "quantity": 20,
+      "status": "APPROVED",
+      "expectedArrivalAt": "2026-12-18T19:28:35.388881+00:00"
+    }
+  ],
+  "riskSnapshots": [],
+  "demandMode": "PROJECTED",
+  "forecastHours": 24,
+  "weatherMode": "SNAPSHOT_ONLY",
+  "weatherSnapshots": [
+    {
+      "shelterId": "SH-000",
+      "weather": {
+        "latitude": 28.6139,
+        "longitude": 77.209,
+        "currentTemperature": 10.0,
+        "apparentTemperature": 8.0,
+        "humidity": 70.0,
+        "currentWindSpeed": 5.0,
+        "currentPrecipitation": 0.0,
+        "weatherCode": 3,
+        "observedAt": "2026-12-18T07:28:35Z",
+        "analyzedAt": "2026-12-18T07:28:35.388881Z",
+        "fetchedAt": "2026-12-18T07:28:35.388881Z",
+        "expiresAt": "2026-12-18T07:58:35.388881Z",
+        "cacheAgeSeconds": 0.0,
+        "observationAgeSeconds": 0.388881,
+        "currentMissingValues": [],
+        "source": "SYNTHETIC_FIXTURE",
+        "sourceMetadata": {
+          "name": "Open-Meteo",
+          "attributionUrl": "https://open-meteo.com/",
+          "documentationUrl": "https://open-meteo.com/en/docs",
+          "providerLatitude": 28.625,
+          "providerLongitude": 77.25,
+          "timezone": "UTC",
+          "currentIntervalSeconds": 900
+        },
+        "units": {
+          "temperature": "\u00b0C",
+          "windSpeed": "km/h",
+          "precipitation": "mm",
+          "snowfall": "cm",
+          "humidity": "%",
+          "precipitationProbability": "%",
+          "timestamps": "UTC"
+        },
+        "isSynthetic": true,
+        "isCached": false,
+        "isStale": false,
+        "fallbackReason": null,
+        "forecastHours": 24,
+        "windowStart": "2026-12-18T08:00:00Z",
+        "windowEnd": "2026-12-19T08:00:00Z",
+        "minimumTemperature": 2.0,
+        "maximumTemperature": 2.0,
+        "averageTemperature": 2.0,
+        "minimumApparentTemperature": -2.5,
+        "maximumWindSpeed": 5.0,
+        "averageHumidity": 70.0,
+        "totalPrecipitation": 12.0,
+        "maximumPrecipitationProbability": 25.0,
+        "totalSnowfall": 2.4000000000000004,
+        "coldestTimestamp": "2026-12-18T08:00:00Z",
+        "temperatureDrop": 8.0,
+        "coverage": {
+          "expectedHours": 24,
+          "presentHours": 24,
+          "missingTimestamps": [],
+          "metrics": {
+            "temperature": {
+              "expectedCount": 24,
+              "availableCount": 24,
+              "missingCount": 0,
+              "complete": true
+            },
+            "apparentTemperature": {
+              "expectedCount": 24,
+              "availableCount": 24,
+              "missingCount": 0,
+              "complete": true
+            },
+            "windSpeed": {
+              "expectedCount": 24,
+              "availableCount": 24,
+              "missingCount": 0,
+              "complete": true
+            },
+            "humidity": {
+              "expectedCount": 24,
+              "availableCount": 24,
+              "missingCount": 0,
+              "complete": true
+            },
+            "precipitation": {
+              "expectedCount": 24,
+              "availableCount": 24,
+              "missingCount": 0,
+              "complete": true
+            },
+            "precipitationProbability": {
+              "expectedCount": 24,
+              "availableCount": 24,
+              "missingCount": 0,
+              "complete": true
+            },
+            "snowfall": {
+              "expectedCount": 24,
+              "availableCount": 24,
+              "missingCount": 0,
+              "complete": true
+            }
+          },
+          "complete": true
+        }
+      }
+    },
+    {
+      "shelterId": "SH-001",
+      "weather": {
+        "latitude": 28.6139,
+        "longitude": 77.209,
+        "currentTemperature": 10.0,
+        "apparentTemperature": 8.0,
+        "humidity": 70.0,
+        "currentWindSpeed": 5.0,
+        "currentPrecipitation": 0.0,
+        "weatherCode": 3,
+        "observedAt": "2026-12-18T07:28:35Z",
+        "analyzedAt": "2026-12-18T07:28:35.388881Z",
+        "fetchedAt": "2026-12-18T07:28:35.388881Z",
+        "expiresAt": "2026-12-18T07:58:35.388881Z",
+        "cacheAgeSeconds": 0.0,
+        "observationAgeSeconds": 0.388881,
+        "currentMissingValues": [],
+        "source": "SYNTHETIC_FIXTURE",
+        "sourceMetadata": {
+          "name": "Open-Meteo",
+          "attributionUrl": "https://open-meteo.com/",
+          "documentationUrl": "https://open-meteo.com/en/docs",
+          "providerLatitude": 28.625,
+          "providerLongitude": 77.25,
+          "timezone": "UTC",
+          "currentIntervalSeconds": 900
+        },
+        "units": {
+          "temperature": "\u00b0C",
+          "windSpeed": "km/h",
+          "precipitation": "mm",
+          "snowfall": "cm",
+          "humidity": "%",
+          "precipitationProbability": "%",
+          "timestamps": "UTC"
+        },
+        "isSynthetic": true,
+        "isCached": false,
+        "isStale": false,
+        "fallbackReason": null,
+        "forecastHours": 24,
+        "windowStart": "2026-12-18T08:00:00Z",
+        "windowEnd": "2026-12-19T08:00:00Z",
+        "minimumTemperature": 2.0,
+        "maximumTemperature": 2.0,
+        "averageTemperature": 2.0,
+        "minimumApparentTemperature": -2.5,
+        "maximumWindSpeed": 5.0,
+        "averageHumidity": 70.0,
+        "totalPrecipitation": 12.0,
+        "maximumPrecipitationProbability": 25.0,
+        "totalSnowfall": 2.4000000000000004,
+        "coldestTimestamp": "2026-12-18T08:00:00Z",
+        "temperatureDrop": 8.0,
+        "coverage": {
+          "expectedHours": 24,
+          "presentHours": 24,
+          "missingTimestamps": [],
+          "metrics": {
+            "temperature": {
+              "expectedCount": 24,
+              "availableCount": 24,
+              "missingCount": 0,
+              "complete": true
+            },
+            "apparentTemperature": {
+              "expectedCount": 24,
+              "availableCount": 24,
+              "missingCount": 0,
+              "complete": true
+            },
+            "windSpeed": {
+              "expectedCount": 24,
+              "availableCount": 24,
+              "missingCount": 0,
+              "complete": true
+            },
+            "humidity": {
+              "expectedCount": 24,
+              "availableCount": 24,
+              "missingCount": 0,
+              "complete": true
+            },
+            "precipitation": {
+              "expectedCount": 24,
+              "availableCount": 24,
+              "missingCount": 0,
+              "complete": true
+            },
+            "precipitationProbability": {
+              "expectedCount": 24,
+              "availableCount": 24,
+              "missingCount": 0,
+              "complete": true
+            },
+            "snowfall": {
+              "expectedCount": 24,
+              "availableCount": 24,
+              "missingCount": 0,
+              "complete": true
+            }
+          },
+          "complete": true
+        }
+      }
+    },
+    {
+      "shelterId": "SH-002",
+      "weather": {
+        "latitude": 28.6139,
+        "longitude": 77.209,
+        "currentTemperature": 10.0,
+        "apparentTemperature": 8.0,
+        "humidity": 70.0,
+        "currentWindSpeed": 5.0,
+        "currentPrecipitation": 0.0,
+        "weatherCode": 3,
+        "observedAt": "2026-12-18T07:28:35Z",
+        "analyzedAt": "2026-12-18T07:28:35.388881Z",
+        "fetchedAt": "2026-12-18T07:28:35.388881Z",
+        "expiresAt": "2026-12-18T07:58:35.388881Z",
+        "cacheAgeSeconds": 0.0,
+        "observationAgeSeconds": 0.388881,
+        "currentMissingValues": [],
+        "source": "SYNTHETIC_FIXTURE",
+        "sourceMetadata": {
+          "name": "Open-Meteo",
+          "attributionUrl": "https://open-meteo.com/",
+          "documentationUrl": "https://open-meteo.com/en/docs",
+          "providerLatitude": 28.625,
+          "providerLongitude": 77.25,
+          "timezone": "UTC",
+          "currentIntervalSeconds": 900
+        },
+        "units": {
+          "temperature": "\u00b0C",
+          "windSpeed": "km/h",
+          "precipitation": "mm",
+          "snowfall": "cm",
+          "humidity": "%",
+          "precipitationProbability": "%",
+          "timestamps": "UTC"
+        },
+        "isSynthetic": true,
+        "isCached": false,
+        "isStale": false,
+        "fallbackReason": null,
+        "forecastHours": 24,
+        "windowStart": "2026-12-18T08:00:00Z",
+        "windowEnd": "2026-12-19T08:00:00Z",
+        "minimumTemperature": 2.0,
+        "maximumTemperature": 2.0,
+        "averageTemperature": 2.0,
+        "minimumApparentTemperature": -2.5,
+        "maximumWindSpeed": 5.0,
+        "averageHumidity": 70.0,
+        "totalPrecipitation": 12.0,
+        "maximumPrecipitationProbability": 25.0,
+        "totalSnowfall": 2.4000000000000004,
+        "coldestTimestamp": "2026-12-18T08:00:00Z",
+        "temperatureDrop": 8.0,
+        "coverage": {
+          "expectedHours": 24,
+          "presentHours": 24,
+          "missingTimestamps": [],
+          "metrics": {
+            "temperature": {
+              "expectedCount": 24,
+              "availableCount": 24,
+              "missingCount": 0,
+              "complete": true
+            },
+            "apparentTemperature": {
+              "expectedCount": 24,
+              "availableCount": 24,
+              "missingCount": 0,
+              "complete": true
+            },
+            "windSpeed": {
+              "expectedCount": 24,
+              "availableCount": 24,
+              "missingCount": 0,
+              "complete": true
+            },
+            "humidity": {
+              "expectedCount": 24,
+              "availableCount": 24,
+              "missingCount": 0,
+              "complete": true
+            },
+            "precipitation": {
+              "expectedCount": 24,
+              "availableCount": 24,
+              "missingCount": 0,
+              "complete": true
+            },
+            "precipitationProbability": {
+              "expectedCount": 24,
+              "availableCount": 24,
+              "missingCount": 0,
+              "complete": true
+            },
+            "snowfall": {
+              "expectedCount": 24,
+              "availableCount": 24,
+              "missingCount": 0,
+              "complete": true
+            }
+          },
+          "complete": true
+        }
+      }
+    }
+  ]
+}
