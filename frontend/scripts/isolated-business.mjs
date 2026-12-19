@@ -1,9 +1,11 @@
 // Existing compiled backend, read-only imports. Every write targets a new local test table.
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {createRequire} from 'node:module';
 import {randomBytes,randomUUID} from 'node:crypto';
 import {once} from 'node:events';
 import assert from 'node:assert/strict';
-const backend=process.env.WARMGRID_BACKEND_REFERENCE??'C:/Users/pkpar/WarmGrid_Backend_Integration/backend';
+const backend=process.env.WARMGRID_BACKEND_REFERENCE??path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../backend');
 const require=createRequire(backend+'/package.json');
 const {loadEnvironment}=require('./dist/config/env.js');
 const {createDynamoDBDocumentClient}=require('./dist/config/dynamodb.js');

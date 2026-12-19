@@ -14,7 +14,7 @@ import { type Allocation, type EntityType, parseEntity } from '../../src/models/
 import { entityKey } from '../../src/repositories/keys';
 
 const config = localConfiguration({ ...process.env, NODE_ENV: 'test',
-  DYNAMODB_ENDPOINT: process.env.DYNAMODB_TEST_ENDPOINT ?? 'http://127.0.0.1:8000' });
+  DYNAMODB_ENDPOINT: process.env.DYNAMODB_TEST_ENDPOINT ?? 'http://127.0.0.1:8001' });
 const client = createDynamoDBDocumentClient(config);
 const table = `warmgrid-test-${randomUUID()}`;
 const repos = createRepositories(client, table, DEMO_ORGANIZATION_ID);

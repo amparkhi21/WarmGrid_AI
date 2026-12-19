@@ -15,7 +15,7 @@ services:
     command: ["-jar", "DynamoDBLocal.jar", "-sharedDb", "-dbPath", "./data"]
     working_dir: /home/dynamodblocal
     ports:
-      - "127.0.0.1:${DYNAMODB_LOCAL_PORT:-8000}:8000"
+      - "127.0.0.1:${DYNAMODB_LOCAL_PORT:-8001}:8000"
     volumes:
       - dynamodb-data:/home/dynamodblocal/data
     healthcheck:

@@ -1,8 +1,10 @@
 // Verification only. Backend imports are read-only; writes use a fresh local table.
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {createRequire} from 'node:module';
 import {randomBytes,randomUUID} from 'node:crypto';
 import {once} from 'node:events';
-const require=createRequire('C:/Users/pkpar/WarmGrid_Backend_Integration/backend/package.json');
+const require=createRequire(path.join(process.env.WARMGRID_BACKEND_REFERENCE??path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../backend'),'package.json'));
 const {loadEnvironment}=require('./dist/config/env.js'),{createDynamoDBDocumentClient}=require('./dist/config/dynamodb.js');
 const {setupTable}=require('./dist/database/table.js'),{seedDemoData}=require('./dist/database/seed.js'),{seedAuthDemoUsers}=require('./dist/database/auth-demo.js');
 const {seedDemoManagerAssignment}=require('./dist/database/management-demo.js'),{enrichDemoRisk}=require('./dist/database/demo-risk.js');

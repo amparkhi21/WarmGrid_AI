@@ -2,9 +2,11 @@
 import assert from 'node:assert/strict';
 import { randomBytes, randomUUID } from 'node:crypto';
 import { once } from 'node:events';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
 import { createRequire } from 'node:module';
 import { mkdirSync, writeFileSync } from 'node:fs';
-const require = createRequire('C:/Users/pkpar/WarmGrid_Backend_Integration/backend/package.json');
+const require = createRequire(path.join(process.env.WARMGRID_BACKEND_REFERENCE??path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../backend'),'package.json'));
 const { loadEnvironment } = require('./dist/config/env.js');
 const { localConfiguration, waitForDatabase } = require('./dist/database/local.js');
 const { createDynamoDBDocumentClient } = require('./dist/config/dynamodb.js');
