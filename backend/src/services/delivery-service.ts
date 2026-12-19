@@ -11,7 +11,7 @@ import { DeliveryWorkflowRepository, DeliveryTransactionConflict, type DeliveryC
 import { OrganizationIsolationError } from '../repositories/entity-repository';
 import { AppError } from '../utils/app-error';
 import { requestFingerprint } from './donation-service';
-import { calculateShortages, safeQuantitySum, shelterRequirements } from './management-calculations';
+import { calculateShortages, safeQuantitySum, recordedRequirements } from './management-calculations';
 import { commitmentIntegrity, linkedDeliveries, matchingDelivery, requirementRevision } from './allocation-calculations';
 import { deliveryReview, deliveryStatus, hasCustody, terminalDelivery } from './delivery-calculations';
 import type { DeliveryAction, DeliveryConfirmation, DeliveryQuery, DeliveryReassignment, VolunteerQuery } from '../validators/deliveries';
@@ -210,7 +210,8 @@ export class DeliveryService {
             event = 'DELIVERY_PICKED_UP';
           } else if (operation === 'complete') {
             const inventoryVersion = await stockMove('inTransitQuantity', 'distributedQuantity', 'DELIVERED');
-            const requirements = shelterRequirements(shelter).map((r) => r.resourceType === d.resourceType ? { ...r, availableQuantity: safeQuantitySum([r.availableQuantity, d.quantity]) } : r);
+            if (!recordedRequirements(shelter).some(r => r.resourceType === d.resourceType)) conflict('MISSING_RESOURCE_REQUIREMENT', 'Record the resource requirement and current available quantity before confirming delivery');
+            const requirements = recordedRequirements(shelter).map((r) => r.resourceType === d.resourceType ? { ...r, availableQuantity: safeQuantitySum([r.availableQuantity, d.quantity]) } : r);
             const blanket = requirements[0]!;
             shelter = shelterSchema.parse({ ...shelter, requirements, received: blanket.availableQuantity, needed: blanket.requiredQuantity,
               requirementVersion: nextVersion(requirementRevision(shelter)), version: nextVersion(shelter.version), updatedAt: now });

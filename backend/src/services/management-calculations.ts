@@ -15,6 +15,12 @@ export function shelterRequirements(shelter: Shelter) {
       availableQuantity: recorded?.availableQuantity ?? (resourceType === 'BLANKET' ? shelter.received : 0) };
   });
 }
+// Only these quantities are known. The six-row arithmetic view above is retained
+// for legacy consumers; it must never be persisted or used as an AI input.
+export function recordedRequirements(shelter: Shelter) {
+  return shelterRequirements(shelter).filter(r => r.resourceType === 'BLANKET'
+    || shelter.requirements?.some(known => known.resourceType === r.resourceType));
+}
 export function calculateShortages(shelter: Shelter, allocations: Allocation[], deliveries: Delivery[]) {
   return shelterRequirements(shelter).map((requirement) => {
     const incoming = new Map<string, number>();
@@ -24,7 +30,9 @@ export function calculateShortages(shelter: Shelter, allocations: Allocation[], 
       const linked = deliveries.filter((d) => !d.deletedAt && d.organizationId === shelter.organizationId && d.allocationId === allocation.id);
       // Allocation is the quantity source. Delivery rows corroborate progress,
       // never add a second incoming quantity for the same allocation.
-      if (linked.some((d) => ['Delivered', 'DELIVERED', 'CANCELLED', 'RETURNED'].includes(d.status) || d.shelterId !== allocation.shelterId
+      if ((allocation.deliveryId && !linked.some(d => d.id === allocation.deliveryId))
+        || linked.some((d) => ['Delivered', 'DELIVERED', 'CANCELLED', 'RETURNED'].includes(d.status)
+        || ['DELIVERED', 'RETURNED'].includes(d.custodyStatus ?? '') || (allocation.deliveryId && allocation.deliveryId !== d.id) || d.shelterId !== allocation.shelterId
         || d.collectionCentreId !== allocation.collectionCentreId || d.resourceType !== allocation.resourceType || d.quantity !== allocation.quantity)) continue;
       incoming.set(allocation.id, allocation.quantity);
     }

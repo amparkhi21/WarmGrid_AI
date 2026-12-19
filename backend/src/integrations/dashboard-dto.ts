@@ -80,6 +80,7 @@ export const dashboardResponseSchema = z.discriminatedUnion('role', [
     attribution: z.literal('DONOR_TO_SHELTER_NOT_RECORDED') }).strict(),
 ]);
 export const aiRiskCardSchema = z.object({ shelterId: idSchema, riskScore: z.number().nullable(), riskLevel: riskSchema.nullable(), provisional: z.boolean(), manualReviewRequired: z.boolean(), calculatedAt: z.string(), dataQuality: z.string(),
+  dataQualityIssues: z.array(z.object({ code: z.string(), message: z.string() }).strict()).optional(),
   weather: z.object({ source: z.string(), observedAt: z.string(), expiresAt: z.string(), isStale: z.boolean(), isCached: z.boolean(), currentTemperature: z.number().nullable(), forecastHours: z.number().nullable(), coverageComplete: z.boolean().nullable() }).strict().nullable(),
 }).strict();
 export const aiDemandCardSchema = z.object({ shelterId: idSchema, forecastHours: z.number(), calculatedAt: z.string(), assumptions: z.array(z.string()), manualReviewRequired: z.boolean(),

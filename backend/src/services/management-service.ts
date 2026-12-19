@@ -78,6 +78,12 @@ export class ManagementService {
       vulnerablePopulation: shelter.vulnerablePopulation ?? null,
       overCapacity: shelter.maxCapacity === undefined ? null : currentOccupancy > shelter.maxCapacity,
       requirements: calculateShortages(shelter, work.allocations, work.deliveries), assignedManagerId: shelter.assignedManagerId ?? null,
+      // Explicit records let clients distinguish unknown categories from the
+      // legacy six-row calculation view without breaking its numeric shape.
+      recordedRequirements: shelterRequirements(shelter).filter(r => r.resourceType === 'BLANKET'
+        || shelter.requirements?.some(known => known.resourceType === r.resourceType)),
+      missingResourceTypes: shelterRequirements(shelter).filter(r => r.resourceType !== 'BLANKET'
+        && !shelter.requirements?.some(known => known.resourceType === r.resourceType)).map(r => r.resourceType),
       requirementVersion: shelter.requirementVersion ?? shelter.version,
       status: shelter.status, version: shelter.version, createdAt: shelter.createdAt, updatedAt: shelter.updatedAt, isDemo: shelter.isDemo };
   }
@@ -131,7 +137,7 @@ export class ManagementService {
     if (!organization || organization.status !== 'ACTIVE') throw forbidden();
     const now = new Date().toISOString(), id = input.id ?? `SH-${randomUUID()}`;
     const resourceShell = { needed: 0, received: 0, requirements: input.requirements } as Shelter;
-    const requirements = shelterRequirements(resourceShell), blanket = requirements[0]!;
+    const requirements = input.requirements, blanket = shelterRequirements(resourceShell)[0]!;
     const { id: _id, ...details } = input;
     const normalized = { ...details, area: input.area ?? input.city, assignedManagerId: input.assignedManagerId ?? null, requirements };
     const entity = shelterSchema.parse({ ...normalized, id, organizationId: actor.organizationId, version: 1, requirementVersion: 1, isDemo: organization.isDemo,
@@ -181,7 +187,19 @@ export class ManagementService {
     const store = this.store(actor.organizationId), current = await this.shelter(actor, id, store);
     this.checkVersion(current, input.version);
     if (actor.role === 'SHELTER_MANAGER' && current.status === 'INACTIVE') throw new AppError(409, 'INACTIVE_SHELTER', 'Shelter is inactive');
-    const requirements = shelterRequirements(current).map((r) => ({ ...r, ...input.requirements.find((change) => change.resourceType === r.resourceType) }));
+    const known = shelterRequirements(current).filter(r => r.resourceType === 'BLANKET'
+      || current.requirements?.some(known => known.resourceType === r.resourceType));
+    for (const change of input.requirements) {
+      const index = known.findIndex(r => r.resourceType === change.resourceType);
+      if (index >= 0) known[index] = { resourceType: change.resourceType,
+        requiredQuantity: change.requiredQuantity ?? known[index]!.requiredQuantity,
+        availableQuantity: change.availableQuantity ?? known[index]!.availableQuantity };
+      else {
+        if (change.requiredQuantity === undefined || change.availableQuantity === undefined) throw badInput();
+        known.push({ resourceType: change.resourceType, requiredQuantity: change.requiredQuantity, availableQuantity: change.availableQuantity });
+      }
+    }
+    const requirements = known;
     const blankets = requirements[0]!;
     const entity = shelterSchema.parse({ ...current, requirements, needed: blankets.requiredQuantity, received: blankets.availableQuantity,
       requirementVersion: (current.requirementVersion ?? current.version) + 1,

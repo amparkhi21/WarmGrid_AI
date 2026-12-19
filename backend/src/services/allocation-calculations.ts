@@ -8,6 +8,7 @@ export function linkedDeliveries(a: Allocation, deliveries: Delivery[]) {
 }
 export function matchingDelivery(a: Allocation, d: Delivery) {
   return a.organizationId === d.organizationId && a.id === d.allocationId && a.shelterId === d.shelterId
+    && (!a.deliveryId || a.deliveryId === d.id)
     && a.collectionCentreId === d.collectionCentreId && a.resourceType === d.resourceType && a.quantity === d.quantity;
 }
 export function releaseEligible(a: Allocation, deliveries: Delivery[]) {
@@ -19,7 +20,8 @@ export function commitmentIntegrity(shelter: Shelter, allocations: Allocation[],
   const committed = allocations.filter((a) => a.organizationId === shelter.organizationId && a.shelterId === shelter.id && a.resourceType === resource && isCommitted(a));
   const broken = committed.some((a) => {
     const linked = linkedDeliveries(a, deliveries);
-    return linked.length > 1 || linked.some((d) => !matchingDelivery(a, d) || ['CANCELLED', 'DELIVERED', 'Delivered', 'RETURNED'].includes(d.status));
+    return Boolean(a.deliveryId && !linked.some(d => d.id === a.deliveryId)) || linked.length > 1 || linked.some((d) => !matchingDelivery(a, d)
+      || ['DELIVERED', 'RETURNED'].includes(d.custodyStatus ?? '') || ['CANCELLED', 'DELIVERED', 'Delivered', 'RETURNED'].includes(d.status));
   });
   const orphan = deliveries.some((d) => !d.deletedAt && d.organizationId === shelter.organizationId && d.shelterId === shelter.id
     && d.resourceType === resource && ['PENDING', 'Pending', 'CLAIMED', 'PICKED_UP', 'IN_TRANSIT', 'In transit', 'FAILED'].includes(d.status)

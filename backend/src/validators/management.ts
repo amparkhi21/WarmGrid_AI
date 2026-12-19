@@ -8,14 +8,15 @@ const status = z.enum(['ACTIVE', 'INACTIVE']);
 export const versionSchema = quantitySchema.min(1);
 const location = { name, address, city: place, state: place, lat: z.number().min(-90).max(90), lng: z.number().min(-180).max(180), area: name.optional() };
 const requirement = z.object({ resourceType: resourceTypeSchema,
-  requiredQuantity: quantitySchema.default(0), availableQuantity: quantitySchema.default(0) }).strict();
+  requiredQuantity: quantitySchema, availableQuantity: quantitySchema }).strict();
 const uniqueResources = (items: { resourceType: string }[]) => new Set(items.map((r) => r.resourceType)).size === items.length;
-const shelterDetails = { ...location, maxCapacity: quantitySchema.min(1), currentOccupancy: quantitySchema.default(0),
-  vulnerablePopulation: quantitySchema.default(0), temp: z.number().min(-100).max(70).default(0), risk: riskSchema.default('Low'),
+const shelterDetails = { ...location, maxCapacity: quantitySchema.min(1), currentOccupancy: quantitySchema,
+  vulnerablePopulation: quantitySchema.optional(), temp: z.number().min(-100).max(70).default(0), risk: riskSchema.default('Low'),
   status: status.default('ACTIVE'), assignedManagerId: idSchema.nullable().optional() };
 export const createShelterSchema = z.object({ ...shelterDetails, id: idSchema.optional(),
-  requirements: z.array(requirement).max(6).refine(uniqueResources, 'Duplicate resource types').default([]),
-}).strict().refine((r) => r.vulnerablePopulation <= r.currentOccupancy, 'Vulnerable population exceeds occupancy');
+  requirements: z.array(requirement).min(1).max(6).refine(uniqueResources, 'Duplicate resource types')
+    .refine((items) => items.some(r => r.resourceType === 'BLANKET'), 'Explicit blanket quantities are required'),
+}).strict().refine((r) => r.vulnerablePopulation === undefined || r.vulnerablePopulation <= r.currentOccupancy, 'Vulnerable population exceeds occupancy');
 export const patchShelterSchema = z.object({ ...location, maxCapacity: quantitySchema.min(1), currentOccupancy: quantitySchema,
   vulnerablePopulation: quantitySchema, temp: z.number().min(-100).max(70), risk: riskSchema,
   status, assignedManagerId: idSchema.nullable(),

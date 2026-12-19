@@ -7,7 +7,7 @@ import type { ReadRepository } from '../repositories/management-repository';
 import type { BatchAllocationRequest, DemandIncoming, ReallocationSnapshot, Shelter as AIShelter } from '../integrations/ai/contracts';
 import { AppError } from '../utils/app-error';
 import { isCommitted, linkedDeliveries, matchingDelivery, commitmentIntegrity } from './allocation-calculations';
-import { calculateShortages } from './management-calculations';
+import { calculateShortages, recordedRequirements } from './management-calculations';
 import { requestFingerprint } from './donation-service';
 import { z } from 'zod';
 
@@ -52,7 +52,10 @@ export class AISnapshotBuilder {
         organizationWide ? all('CollectionCentre', 50) : Promise.resolve([] as CollectionCentre[]),
         organizationWide ? all('Inventory', 300) : Promise.resolve([] as Inventory[]),
       ]);
-      const allocations = allAllocations.filter(a => ids.has(a.shelterId)), deliveries = allDeliveries.filter(d => ids.has(d.shelterId));
+      const allocations = allAllocations.filter(a => ids.has(a.shelterId));
+      // Retain conflicting links so selecting one shelter cannot hide corruption.
+      const deliveries = allDeliveries.filter(d => ids.has(d.shelterId)
+        || allocations.some(a => a.id === d.allocationId || a.deliveryId === d.id));
       if (centres.length > 50 || inventory.length > 300 || allocations.length > 10000 || deliveries.length > 10000) throw new AppError(422, 'AI_SNAPSHOT_TOO_LARGE', 'Organization exceeds AI snapshot limits');
       const records = { shelters, centres, inventory, allocations, deliveries };
       if (Object.values(records).flat().some(r => r.organizationId !== actor.organizationId || r.deletedAt)) throw unavailable();
@@ -69,7 +72,9 @@ export class AISnapshotBuilder {
       const incoming: DemandIncoming[] = [];
       for (const a of records.allocations.filter(isCommitted)) {
         const linked = linkedDeliveries(a, records.deliveries);
-        if (linked.length > 1 || linked.some(d => !matchingDelivery(a, d) || ['DELIVERED', 'Delivered', 'CANCELLED', 'RETURNED'].includes(d.status))) {
+        if (incoming.some(i => i.allocationId === a.id) || (a.deliveryId && !linked.some(d => d.id === a.deliveryId))
+          || linked.length > 1 || linked.some(d => !matchingDelivery(a, d)
+            || ['DELIVERED', 'RETURNED'].includes(d.custodyStatus ?? '') || ['DELIVERED', 'Delivered', 'CANCELLED', 'RETURNED'].includes(d.status))) {
           throw new AppError(409, 'AI_COMMITMENT_INCONSISTENT', 'Existing commitments require review');
         }
         const d = linked[0];
@@ -85,9 +90,11 @@ export class AISnapshotBuilder {
         const shortages = calculateShortages(s, records.allocations, records.deliveries);
         if (shortages.some(r => !commitmentIntegrity(s, records.allocations, records.deliveries, r.resourceType))) throw new AppError(409, 'AI_COMMITMENT_INCONSISTENT', 'Existing commitments require review');
         if (s.maxCapacity === undefined || s.vulnerablePopulation === undefined) warnings.push(`Shelter ${s.id} has incomplete capacity or vulnerability information.`);
-        if (!s.requirements) warnings.push(`Shelter ${s.id} has only legacy blanket requirements; other resource requirements are unknown.`);
+        const known = recordedRequirements(s);
+        const missing = ['JACKET', 'SWEATER', 'GLOVES', 'SOCKS', 'OTHER'].filter(type => !known.some(r => r.resourceType === type));
+        if (missing.length) warnings.push(`Shelter ${s.id} has missing resource requirements: ${missing.join(', ')}.`);
         // Only explicit requirements are sent; zero for a missing category would fabricate data.
-        const requirements = s.requirements?.map(r => ({ ...r, ...shortages.find(q => q.resourceType === r.resourceType)! }))
+        const requirements = s.requirements && known.map(r => ({ ...r, ...shortages.find(q => q.resourceType === r.resourceType)! }))
           .map(({ resourceType, requiredQuantity, availableQuantity, confirmedIncomingQuantity, physicalShortage, netUnmetDemand }) =>
             ({ resourceType, requiredQuantity, availableQuantity, confirmedIncomingQuantity, physicalShortage, netUnmetDemand }));
         return { id: s.id, organizationId: s.organizationId, name: s.name, area: s.area, people: s.people, needed: s.needed,
@@ -98,7 +105,7 @@ export class AISnapshotBuilder {
           ...(s.currentOccupancy === undefined ? {} : { currentOccupancy: s.currentOccupancy }), ...(requirements ? { requirements } : {}) };
       });
       const fingerprint = requestFingerprint([actor.organizationId, actor.userId, actor.role, first]);
-      const complete = records.shelters.every(s => s.maxCapacity !== undefined && s.vulnerablePopulation !== undefined && s.requirements?.length === 6)
+      const complete = records.shelters.every(s => s.maxCapacity !== undefined && s.vulnerablePopulation !== undefined && recordedRequirements(s).length === 6)
         && incoming.every(i => i.expectedArrivalAt !== undefined);
       return { records, shelters, incoming, metadata: { generatedAt: new Date().toISOString(), readStartedAt, fingerprint,
         consistency: 'REVALIDATED_MULTI_READ', transactional: false, completeness: 'COMPLETE_WITHIN_SCOPE', dataCompleteness: complete ? 'COMPLETE' : 'PARTIAL', sourceVersions: first, warnings } };

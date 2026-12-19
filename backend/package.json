@@ -20,6 +20,8 @@
     "db:setup": "tsx --env-file-if-exists=.env scripts/database.ts setup",
     "db:seed": "tsx --env-file-if-exists=.env scripts/database.ts seed",
     "db:verify": "tsx --env-file-if-exists=.env scripts/database.ts verify",
+    "demo:enrich-risk": "tsx --env-file-if-exists=.env scripts/enrich-risk.ts",
+    "verify:risk-workflow": "tsx scripts/verify-risk-workflow.ts",
     "auth:seed": "tsx --env-file-if-exists=.env scripts/database.ts auth-seed",
     "management:seed": "tsx --env-file-if-exists=.env scripts/database.ts management-seed",
     "smoke:management": "npm run build && node scripts/smoke-management.mjs",

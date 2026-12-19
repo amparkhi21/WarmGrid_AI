@@ -41,6 +41,7 @@ export async function dashboardIntelligence(config: Environment, data: Dashboard
   results.forEach((result, i) => { if (result.status === 'rejected') base.failures.push({ operation: tasks[i]!.operation, code: deadline.aborted ? 'AI_TIMEOUT' : result.reason instanceof AppError ? result.reason.code : 'AI_UNAVAILABLE' }); });
   base.risks = [...risks.values()].sort((a, b) => a.shelterId.localeCompare(b.shelterId)).map(r => ({ shelterId: r.shelterId, riskScore: r.riskScore, riskLevel: r.riskLevel, provisional: r.provisional,
     manualReviewRequired: r.manualReviewRequired, calculatedAt: r.calculatedAt, dataQuality: r.dataQuality.state,
+    dataQualityIssues: r.dataQuality.issues,
     weather: r.weather ? { source: r.weather.source ?? 'UNKNOWN', observedAt: r.weather.observedAt, expiresAt: r.weather.expiresAt, isStale: r.weather.isStale ?? true, isCached: r.weather.isCached ?? false,
       currentTemperature: r.weather.currentTemperature, forecastHours: r.weather.forecastHours ?? null, coverageComplete: r.weather.coverage?.complete ?? null } : null }));
   base.riskDistribution = Object.fromEntries(['Critical', 'High', 'Moderate', 'Low'].map(level => [level, base.risks.filter(r => r.riskLevel === level && r.riskScore !== null).length]));
