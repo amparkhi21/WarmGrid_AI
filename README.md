@@ -1,61 +1,180 @@
-# WarmGrid_AI
-An AWS powered intelligent winter relief network featuring transaction-safe inventory management, risk-aware resources allocation, dynamic reallocation, What-if simulations, and explainable AI for Winter Hacks 2026.
+# WarmGrid AI
 
-## Consolidated local workspace
+**Predict the Cold. Deliver the Warmth.**
 
-Phase 11.7 adds local Emergency SOS and urgent relief coordination across the
-frontend, backend and optional SAM/SNS outbox infrastructure. See the
-[implementation and verification report](docs/reports/frontend/PHASE11_7_REPORT.md).
-Global interactive snowfall is preserved. Existing startup commands and demo
-records remain; external notifications are disabled by default.
+Winter Hacks 2026 · Bharat Builds Tour · Blanket Run
 
-The modules live together in this repository. Browse the [phase reports](docs/reports/) for historical test results and implementation notes.
+![React](https://img.shields.io/badge/React-146C94?style=flat-square) ![TypeScript](https://img.shields.io/badge/TypeScript-285AA0?style=flat-square) ![Node.js](https://img.shields.io/badge/Node.js-32754B?style=flat-square) ![FastAPI](https://img.shields.io/badge/FastAPI-087F75?style=flat-square) ![DynamoDB Local](https://img.shields.io/badge/DynamoDB%20Local-244582?style=flat-square) ![AWS SAM](https://img.shields.io/badge/AWS%20SAM-A54B08?style=flat-square)
 
-```text
-WarmGrid_AI/
-  frontend/
-  backend/
-  ai-engine/
-  infrastructure/
-  docs/reports/
-  README.md
-  LICENSE
-  .gitignore
-```
+When two shelters need blankets and a single collection centre has limited stock, which delivery should leave first? WarmGrid helps an NGO compare winter risk, check what is already on the way, and follow each approved shipment through to receipt.
 
-Use Node.js 24 and the existing Python 3.13 environment in `ai-engine/.venv`.
-Frontend and backend dependencies use their checked-in npm lockfiles.
-Local configuration files are ignored by Git; examples contain no signing keys.
-For this local setup, `backend/.env` and `frontend/.env.local` configure
-authenticated API mode. Existing private configuration is preserved.
+The full application runs locally with four role-based workspaces, a public help form, DynamoDB Local and a Python planning service. The example records are fictional. This prototype does not dispatch emergency services.
 
-Run each service in a separate PowerShell terminal from the repository root.
+## Demo walkthrough
+
+Start with the [local setup](#run-the-full-application-locally). Open the NGO dashboard, choose a shelter on the map and review its outstanding demand. Run a cold-weather simulation and compare the suggested plan with current stock. Then follow the delivery example below in a separate test dataset.
+
+<!-- Add the recorded demo URL here once it is available. -->
+
+## Follow a blanket from donation to delivery
+
+In one isolated browser test, a donor offered 100 blankets. The NGO recorded the receipt, approved 40 for a shelter and assigned the shipment through the volunteer workflow. The shelter manager confirmed delivery.
+
+| Confirmed event | Available | Reserved | In transit | Distributed |
+| --- | ---: | ---: | ---: | ---: |
+| Centre receives 100 | 100 | 0 | 0 | 0 |
+| NGO approves 40 | 60 | 40 | 0 | 0 |
+| Volunteer picks up 40 | 60 | 0 | 40 | 0 |
+| Shelter confirms receipt | 60 | 0 | 0 | 40 |
+
+The four columns account for the same 100 blankets throughout. Conditional writes guard against competing updates. Idempotency keys let a client retry a receipt without adding the stock twice.
+
+## Who uses WarmGrid?
+
+| Workspace | What the user can do |
+| --- | --- |
+| NGO administrator | Compare shelters on the risk map, review alerts, manage centres and approve allocations. |
+| Shelter manager | Update assigned shelter needs, report an emergency and confirm incoming supplies. |
+| Volunteer | Claim eligible assignments, collect donations, deliver supplies and record handoffs. |
+| Donor | Register donations, schedule a doorstep pickup and track progress. |
+| Citizen | Report someone in need without an account and follow up with a reference and private code. |
+
+### Three ways to request or offer help
+
+- **WarmAlert** lets a citizen share a landmark, the number of people affected and the supplies needed. No photo or identity document is required. A report outside a confirmed NGO service area stays pending.
+- **Emergency SOS** lets a shelter manager flag urgent needs. The NGO sees an in-app alert, reviews the location and decides how to respond.
+- **WarmPickup** connects doorstep collection to centre inspection. In an isolated test, a volunteer collected ten sweaters. Staff accepted eight and rejected two. Inventory increased by eight.
+
+## How recommendations work
+
+1. The backend builds an authorized snapshot of shelter requirements, stock and incoming supplies.
+2. FastAPI combines weather from Open-Meteo with shelter data. The weighted risk score considers cold exposure, shortages, vulnerable population and occupancy pressure.
+3. The planner compares demand against available stock. Administrators can explore eight what-if scenarios without changing inventory.
+4. The UI explains the recommendation and displays missing inputs, stale observations and review requirements. Unknown risk remains unknown. An eligible proposal still needs an authorized decision.
+
+The English, Hindi and Hinglish assistant uses a deterministic fallback in the local demo. Live Amazon Bedrock inference is disabled.
+
+## Architecture and AWS usage
+
+![WarmGrid local architecture and proposed cloud services](docs/assets/warmgrid-architecture.png)
+
+The browser talks to Express. The backend reads and updates DynamoDB Local and sends authorized planning inputs to FastAPI, which retrieves weather data from Open-Meteo.
+
+| Component | Implementation and verification |
+| --- | --- |
+| DynamoDB Local | Docker Compose runs the database on loopback. The backend uses transactions for receipts, inventory, reservations and handoffs. |
+| AWS SAM CLI | Used to validate the [infrastructure template](infrastructure/template.yaml) and package the Lambda application locally. |
+| AWS Lambda and API Gateway | The repository includes a handler and infrastructure definitions. Cloud deployment has not been verified. |
+| Amazon Cognito | Token verification was tested offline. The local demo uses separate, development-only identities. |
+| Amazon SNS | The emergency outbox supports optional notifications. External delivery is disabled. |
+
+## Run the full application locally
+
+Use Node.js 24, Python 3.13, Git and Docker with Compose. The commands below use Windows PowerShell. AWS SAM CLI is required for the template check. The local workflow uses no live AWS credentials. Live weather requires internet access.
+
+### 1. Prepare a fresh checkout
 
 ```powershell
-# Existing DynamoDB Local volume, loopback port 8001
-docker compose -f .\infrastructure\docker-compose.yml up -d dynamodb
+git clone https://github.com/amparkhi21/WarmGrid_AI.git
+Set-Location WarmGrid_AI
+npm.cmd --prefix frontend ci
+npm.cmd --prefix backend ci
+py -3.13 -m venv ai-engine/.venv
+& ./ai-engine/.venv/Scripts/python.exe -m pip install -r ./ai-engine/requirements.lock
 ```
 
+### 2. Configure a new local demo
+
+Only run the following block in a fresh checkout without existing private configuration. Keep the tracking secret stable so earlier tracking codes continue to work. Do not commit either configuration file.
+
 ```powershell
-# AI Engine, loopback port 8002; paid inference remains disabled
-Set-Location .\ai-engine
+if ((Test-Path backend/.env) -or (Test-Path frontend/.env.local)) {
+    throw 'Existing configuration found. Review it before continuing.'
+} else {
+function New-WarmGridSecret {
+    node -e "console.log(require('node:crypto').randomBytes(32).toString('base64'))"
+}
+@"
+NODE_ENV=development
+PORT=5000
+CORS_ORIGINS=http://localhost:5174
+AWS_REGION=ap-south-1
+DYNAMODB_TABLE_NAME=warmgrid-local
+DYNAMODB_LOCAL_PORT=8001
+DYNAMODB_ENDPOINT=http://127.0.0.1:8001
+AUTH_MODE=demo
+LOCAL_DEMO_AUTH_ENABLED=true
+DEMO_TOKEN_SIGNING_KEY=$(New-WarmGridSecret)
+AI_ENGINE_ENABLED=true
+AI_ENGINE_URL=http://127.0.0.1:8002
+AI_RECOMMENDATION_SIGNING_KEY=$(New-WarmGridSecret)
+WARMALERT_ENABLED=true
+WARMALERT_TRACKING_SECRET=$(New-WarmGridSecret)
+EMERGENCY_NOTIFICATIONS_ENABLED=false
+"@ | Set-Content -Encoding ascii backend/.env
+Copy-Item frontend/.env.example frontend/.env.local
+}
+```
+
+### 3. Start the database
+
+```powershell
+docker compose -f ./infrastructure/docker-compose.yml up -d --wait dynamodb
+```
+
+On a **new, empty local database only**, initialize the fictional records. Run these commands from the repository root. If you already have a populated volume, skip initialization and use only the verification command.
+
+```powershell
+npm.cmd --prefix backend run db:setup
+npm.cmd --prefix backend run db:seed
+npm.cmd --prefix backend run auth:seed
+npm.cmd --prefix backend run management:seed
+npm.cmd --prefix backend run demo:enrich-risk -- --dry-run
+```
+
+Review the proposed risk inputs. To apply them to the new fictional dataset, run `npm.cmd --prefix backend run demo:enrich-risk -- --apply`. Verify the dataset with `npm.cmd --prefix backend run db:verify`.
+
+### 4. Start three terminals
+
+Begin each terminal at the repository root. Keep all three running.
+
+**Terminal 1 · AI engine**
+
+```powershell
+Set-Location ai-engine
 $env:WEATHER_ENABLED = 'true'
 $env:BEDROCK_ENABLED = 'false'
-.\.venv\Scripts\python.exe -B -m uvicorn app.main:app --host 127.0.0.1 --port 8002
+& ./.venv/Scripts/python.exe -B -m uvicorn app.main:app --host 127.0.0.1 --port 8002
 ```
+
+**Terminal 2 · Backend**
 
 ```powershell
-# Backend, loopback port 5000
-Set-Location .\backend
-npm.cmd run dev
+npm.cmd --prefix backend run dev
 ```
+
+**Terminal 3 · Frontend**
 
 ```powershell
-# Frontend, http://localhost:5174
-Set-Location .\frontend
-npm.cmd run dev
+npm.cmd --prefix frontend run dev
 ```
 
-The Compose project name remains `warmgrid-local` and reuses
-`warmgrid-local_dynamodb-data`. Startup does not require setup, seed,
-reset or enrichment commands. Do not recreate the database to start the app.
+Open [WarmGrid AI](http://localhost:5174/#/landing) and choose **Open Dashboard**. For citizen reports, sign in as the NGO administrator and confirm a service area under **Emergency Centre → Citizen Reports** before testing a matching location. Use fictional details throughout.
+
+If the dashboard shows missing data, check [backend health](http://127.0.0.1:5000/api/v1/health) and [AI health](http://127.0.0.1:8002/api/v1/health). An available service can still return stale weather. Review the observation time and missing fields before relying on a score.
+
+## Verification and limits
+
+The team’s local QA run reported **4,077 automated tests passed** and browser checks across **37 role and page combinations**. Workflow tests used isolated data. The demo correctly blocked conversion of planning-only AI recommendations. The delivery example above used an approved operational allocation.
+
+To validate the AWS infrastructure definition locally, run this from the repository root.
+
+```powershell
+sam validate --lint --template-file ./infrastructure/template.yaml --region ap-south-1
+```
+
+Keep local demo sign-in and the AI service on loopback. Public hosting requires verified user identities, persistent storage, protected service communication and operational controls for reports containing locations.
+
+## Technical guides
+
+[Frontend](frontend/README.md) · [Backend and database](backend/README.md) · [AI engine](ai-engine/README.md) · [Emergency workflow](docs/reports/frontend/PHASE11_7_REPORT.md) · [All phase reports](docs/reports/README.md) · [License](LICENSE)
