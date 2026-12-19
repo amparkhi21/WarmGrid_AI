@@ -21,6 +21,7 @@
     "db:seed": "tsx --env-file-if-exists=.env scripts/database.ts seed",
     "db:verify": "tsx --env-file-if-exists=.env scripts/database.ts verify",
     "demo:enrich-risk": "tsx --env-file-if-exists=.env scripts/enrich-risk.ts",
+    "warmalert:retention": "tsx --env-file-if-exists=.env scripts/warmalert-retention.ts",
     "verify:risk-workflow": "tsx scripts/verify-risk-workflow.ts",
     "auth:seed": "tsx --env-file-if-exists=.env scripts/database.ts auth-seed",
     "management:seed": "tsx --env-file-if-exists=.env scripts/database.ts management-seed",
@@ -33,6 +34,7 @@
   },
   "dependencies": {
     "@aws-sdk/client-dynamodb": "3.1192.0",
+    "@aws-sdk/client-sns": "3.1192.0",
     "@aws-sdk/lib-dynamodb": "3.1192.0",
     "aws-jwt-verify": "5.2.1",
     "cors": "2.8.6",

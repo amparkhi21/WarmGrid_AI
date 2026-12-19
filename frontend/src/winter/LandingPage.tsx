@@ -1,15 +1,14 @@
 import {useEffect, useRef, useState, type CSSProperties, type MouseEvent} from 'react';
 import {Link} from 'react-router-dom';
 import {
-  ArrowRight, Atom, BarChart3, BrainCircuit, Braces, Check, ChevronRight,
-  Cloud, CloudSun, CodeXml, Database, GitBranch, Github, Heart, House,
-  Languages, Layers, Menu, Package, Server, ShieldCheck, ShieldAlert,
-  Sparkles, Truck, Workflow, X,
+  ArrowRight, BarChart3, BrainCircuit, ChevronRight, CloudSun, GitBranch,
+  Github, Heart, House, Languages, Layers, Menu, Package, ShieldCheck,
+  ShieldAlert, Truck, X,
 } from 'lucide-react';
-import Snowfall from '../components/Snowfall';
+
 import {Logo, useAuth} from '../auth/AuthApp';
 
-const navigation = [['home', 'Home'], ['features', 'Features'], ['how-it-works', 'How It Works'], ['technology', 'Technology']] as const;
+const navigation = [['home', 'Home'], ['features', 'Features'], ['how-it-works', 'How It Works']] as const;
 const platformFeatures = [
   {title: 'Weather Insights', description: 'Track local forecasts for each shelter.', icon: CloudSun, color: 'blue'},
   {title: 'Shelter Risk', description: 'See which shelters need help first.', icon: ShieldAlert, color: 'orange'},
@@ -29,18 +28,6 @@ const intelligence = [
   {title: 'Eight what-if simulations', description: 'Explore different relief scenarios before making operational decisions.', icon: BarChart3, accent: '#5EEAD4'},
   {title: 'Emergency reallocation', description: 'Assess how resources could be redirected when urgent needs change.', icon: GitBranch, accent: '#FDBA74'},
   {title: 'English, Hindi and Hinglish assistant', description: 'Ask relief-planning questions in the language your team is comfortable with.', icon: Languages, accent: '#F9A8D4'},
-];
-const technologies = [
-  {name: 'React', description: 'Responsive workspaces for every relief role.', icon: Atom, status: 'Implemented locally', kind: 'local'},
-  {name: 'TypeScript', description: 'Typed interfaces and shared API contracts.', icon: Braces, status: 'Implemented locally', kind: 'local'},
-  {name: 'Node.js', description: 'APIs connecting people, supplies and deliveries.', icon: Server, status: 'Implemented locally', kind: 'local'},
-  {name: 'Python', description: 'Explainable relief-planning intelligence.', icon: CodeXml, status: 'Implemented locally', kind: 'local'},
-  {name: 'FastAPI', description: 'The service behind weather, risk and planning.', icon: Workflow, status: 'Implemented locally', kind: 'local'},
-  {name: 'DynamoDB Local', description: 'Local storage for relief operations.', icon: Database, status: 'Implemented locally', kind: 'local'},
-  {name: 'AWS Lambda architecture', description: 'Serverless architecture prepared for cloud deployment.', icon: Cloud, status: 'Cloud foundation · undeployed', kind: 'foundation'},
-  {name: 'AWS SAM', description: 'Infrastructure templates and local development tooling.', icon: Layers, status: 'Cloud foundation · undeployed', kind: 'foundation'},
-  {name: 'Amazon Cognito', description: 'Identity integration foundation; current access uses local demo roles.', icon: ShieldCheck, status: 'Integration foundation', kind: 'foundation'},
-  {name: 'Optional Amazon Bedrock', description: 'Optional generative AI integration, disabled in the local setup.', icon: Sparkles, status: 'Optional · not enabled', kind: 'optional'},
 ];
 
 /** Original illustration connecting weather, supplies and deliveries to a shelter. */
@@ -121,21 +108,21 @@ export default function LandingPage() {
     <header className="lp-header" onKeyDown={event => {if (event.key === 'Escape' && menuOpen) {setMenuOpen(false); menuButton.current?.focus();}}}>
       <div className="lp-header-inner">
         <a href="#/landing" aria-label="WarmGrid AI home" onClick={event => goToSection(event, 'home')}><Logo/></a>
-        <button ref={menuButton} className="lp-menu-toggle" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} aria-controls="landing-navigation" onClick={() => setMenuOpen(open => !open)}>{menuOpen ? <X size={23}/> : <Menu size={23}/>}</button>
+        <div className="lp-header-tools"><button ref={menuButton} className="lp-menu-toggle" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} aria-controls="landing-navigation" onClick={() => setMenuOpen(open => !open)}>{menuOpen ? <X size={23}/> : <Menu size={23}/>}</button></div>
         <nav id="landing-navigation" className={'lp-nav' + (menuOpen ? ' is-open' : '')} aria-label="Main navigation">
           {navigation.map(([id, title]) => <a key={id} href="#/landing" aria-current={activeSection === id ? 'location' : undefined} onClick={event => goToSection(event, id)}>{title}</a>)}
-          <Link className="lp-button lp-button-small" to={destination}>Open Dashboard <ArrowRight size={16}/></Link>
+          <Link className="lp-button lp-button-small lp-warmalert" to="/report-help">Someone Needs Help</Link><Link className="lp-button lp-button-small" to={destination}>Open Dashboard <ArrowRight size={16}/></Link>
         </nav>
       </div>
     </header>
     <main>
       <section id="home" tabIndex={-1} className="wi-landing-hero" aria-labelledby="landing-title">
-        <Snowfall/>
         <div className="lp-container lp-hero-content"><div className="lp-hero-copy">
           <span className="lp-hero-eyebrow"><span/> WINTER INTELLIGENCE. HUMAN IMPACT.</span>
           <h1 id="landing-title"><span>Predict the Cold.</span><em>Deliver the Warmth.</em></h1>
           <p>Help shelters plan for cold nights, match donations to shortages and coordinate blanket deliveries.</p>
           <div className="lp-hero-actions"><Link className="lp-button" to={destination}>Explore Platform <ArrowRight size={18}/></Link><a className="lp-button lp-button-outline" href="#/landing" onClick={event => goToSection(event, 'how-it-works')}>How It Works <ChevronRight size={18}/></a></div>
+          <div className="lp-hero-actions"><Link className="lp-button lp-warmalert" to="/report-help">Someone Needs Help <Heart size={18}/></Link><Link className="lp-button lp-pickup" to="/donate-clothes">Donate Winter Clothes <Package size={18}/></Link></div><Link className="lp-warmalert-track" to="/track-request">Track Request</Link>
           <div className="lp-hero-note"><ShieldCheck size={15}/> Thoughtful planning. Connected communities.</div>
         </div></div>
       </section>
@@ -152,12 +139,6 @@ export default function LandingPage() {
         <div className="lp-ai-layout" data-reveal><IntelligenceIllustration selected={selectedAI}/><div className="lp-ai-options" role="group" aria-label="Explore AI capabilities">{intelligence.map(({title, icon: Icon}, index) => <button type="button" key={title} className={'lp-ai-card' + (selectedAI === index ? ' selected' : '')} aria-pressed={selectedAI === index} onClick={() => setSelectedAI(index)}><Icon size={22}/><span>{title}</span><ChevronRight size={16}/></button>)}</div></div>
         <div className="lp-section-action" data-reveal><Link className="lp-button" to={aiDestination}>Explore AI Features <ArrowRight size={18}/></Link><span>Recommendations inform decisions. Your team makes them.</span></div>
       </div></section>
-      <section id="technology" tabIndex={-1} className="lp-section lp-container" aria-labelledby="technology-title">
-        <div className="lp-section-heading" data-reveal><span className="lp-eyebrow">BUILT WITH PURPOSE</span><h2 id="technology-title">Technology behind WarmGrid AI</h2><p>A working local platform, with a foundation for future cloud deployment.</p></div>
-        <div className="lp-tech-legend" data-reveal><span><Check size={14}/> Implemented locally</span><span><Cloud size={14}/> Cloud foundations are undeployed</span><span><Sparkles size={14}/> Bedrock is optional</span></div>
-        <div className="lp-tech-grid">{technologies.map(({name, description, icon: Icon, status, kind}) => <article className="lp-tech-card" key={name} data-reveal><Icon size={25}/><h3>{name}</h3><p>{description}</p><span className={'lp-tech-status ' + kind}>{status}</span></article>)}</div>
-      </section>
-      <section className="lp-final-section lp-container" aria-labelledby="final-title"><div className="lp-final-card" data-reveal><span className="lp-final-icon"><Heart size={29}/></span><h2 id="final-title">A warmer winter starts<br/>with better coordination.</h2><p>Bring your community’s care together in one connected workspace.</p><Link className="lp-button" to={destination}>Explore WarmGrid AI <ArrowRight size={18}/></Link></div></section>
     </main>
     <footer className="lp-footer">
       <div className="lp-container lp-footer-top"><div className="lp-footer-brand"><Logo/><p>Predict the Cold. Deliver the Warmth.</p></div><nav aria-label="Footer navigation">{navigation.map(([id, title]) => <a href="#/landing" key={id} onClick={event => goToSection(event, id)}>{title}</a>)}<Link to={destination}>Open Dashboard</Link></nav></div>

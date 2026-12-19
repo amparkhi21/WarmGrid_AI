@@ -17,6 +17,16 @@ const environmentSchema = z.object({
   ...authConfigurationSchema.shape,
   ...aiConfigurationSchema.shape,
   ...dashboardConfigurationSchema.shape,
+  WARMALERT_ENABLED: z.enum(['true','false']).default('false').transform(value=>value==='true'),
+  WARMALERT_TRACKING_SECRET: z.string().max(256).default(''),
+  WARMALERT_RETENTION_DAYS: z.coerce.number().int().min(1).max(90).default(30),
+  WARMALERT_DUPLICATE_WINDOW_MINUTES: z.coerce.number().int().min(1).max(1440).default(30),
+  WARMALERT_SUBMIT_RATE_PER_HOUR: z.coerce.number().int().min(1).max(1000).default(8),
+  WARMALERT_TRACK_RATE_PER_MINUTE: z.coerce.number().int().min(1).max(300).default(20),
+  EMERGENCY_NOTIFICATIONS_ENABLED: z.enum(['true','false']).default('false').transform(value=>value==='true'),
+  EMERGENCY_SNS_TOPIC_ARN: z.string().default('').refine(value=>value===''||/^arn:aws(?:-us-gov|-cn)?:sns:[a-z0-9-]+:\d{12}:[A-Za-z0-9_-]+\.fifo$/.test(value),'Use a FIFO SNS topic ARN'),
+  EMERGENCY_RATE_LIMIT_PER_MINUTE: z.coerce.number().int().min(1).max(120).default(12),
+  EMERGENCY_READ_RATE_LIMIT_PER_MINUTE: z.coerce.number().int().min(12).max(6000).default(240),
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().int().min(1).max(65535).default(5000),
   CORS_ORIGINS: z.string()
@@ -46,6 +56,8 @@ const environmentSchema = z.object({
     }, 'Must be an HTTP loopback DynamoDB Local endpoint').optional(),
   ),
 }).superRefine((config, context) => {
+  if(config.WARMALERT_ENABLED&&config.WARMALERT_TRACKING_SECRET.length<32)context.addIssue({code:'custom',path:['WARMALERT_TRACKING_SECRET'],message:'Enabled WarmAlert requires a persistent private tracking secret of at least 32 characters'});
+  if(config.EMERGENCY_NOTIFICATIONS_ENABLED&&!config.EMERGENCY_SNS_TOPIC_ARN)context.addIssue({code:'custom',path:['EMERGENCY_SNS_TOPIC_ARN'],message:'An SNS FIFO topic is required when notifications are enabled'});
   if (config.NODE_ENV === 'production' && config.DYNAMODB_ENDPOINT) {
     context.addIssue({ code: 'custom', path: ['DYNAMODB_ENDPOINT'], message: 'Local endpoint is forbidden in production' });
   }

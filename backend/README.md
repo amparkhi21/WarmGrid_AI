@@ -2099,3 +2099,22 @@ It exercises real compiled demo authentication, pickup, reroute, authorized
 receipt and failure/return, then closes its ephemeral loopback listener.
 Live Cognito, cloud IAM execution, deployment, UI integration and GPS/AI services
 remain unperformed. Physical confirmations rely on authorized human attestation.
+# Phase 11.7 Emergency SOS
+
+Authenticated emergency APIs are available under `/api/v1/emergencies`. Assigned
+Shelter Managers can create confirmed SOS requests; NGO Admins manage the
+`OPEN → ACKNOWLEDGED → IN_PROGRESS → RESOLVED` lifecycle. Authorized cancellation,
+history, demand reconciliation and same-shelter allocation-reference linking are
+included. Writes require `Idempotency-Key` and current record versions.
+
+SOS, history, audit, idempotency and outbox writes are transactional in the existing
+single table. Active duplicate requests of the same type/shelter are rejected.
+SOS quantities do not automatically alter shelter requirements or allocate stock.
+
+`EMERGENCY_NOTIFICATIONS_ENABLED=false` and `EMERGENCY_SNS_TOPIC_ARN=` are the safe
+defaults. Local in-app alerts need no AWS credentials. The optional SNS FIFO
+worker has leases, retries and deduplication; SNS acceptance is distinct from
+recipient delivery. No real emails/SMS are sent by local verification.
+
+See [Phase 11.7 report](../frontend/PHASE11_7_REPORT.md) for the isolated browser and
+DynamoDB tests and remaining AWS activation requirements.

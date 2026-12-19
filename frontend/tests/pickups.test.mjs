@@ -1,0 +1,15 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import React from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {MemoryRouter} from 'react-router-dom';
+import {AuthProvider} from '../src/auth/AuthApp.tsx';
+import {createAuthStore,features,permitted} from '../src/auth/session.ts';
+import {createPickupService} from '../src/services/pickups.ts';
+import PickupInfo from '../src/pickup/PickupInfo.tsx';
+import {PickupTimeline} from '../src/pickup/Pickups.tsx';
+const store=createAuthStore({mode:'api',apiBaseUrl:'http://localhost:5000/api/v1',requestTimeoutMs:10000},false);
+test('public pickup information requires donor sign-in before scheduling and explains inspection',()=>{const markup=renderToStaticMarkup(React.createElement(MemoryRouter,null,React.createElement(AuthProvider,{store},React.createElement(PickupInfo))));assert.ok(markup.includes('Sign in as a donor to schedule'));assert.ok(markup.includes('href="/login"'));assert.ok(markup.includes('Only accepted items enter inventory'));assert.ok(markup.includes('without verified item-level tracking'))});
+test('pickup client sends confirmation, versions, inspection counts and operation keys in authenticated request bodies',async()=>{let call;const service=createPickupService({patch:async(...args)=>{call=args;return{data:{}}}}),body={version:7,confirmed:true,note:'Inspection done',inspection:[{resourceType:'SWEATER',collectedQuantity:10,acceptedQuantity:8,rejectedQuantity:2,rejectionReason:'Damaged'}]};await service.act('PU-TEST','inspect',body,{idempotencyKey:'one-operation-key'});assert.equal(call[0],'/pickups/PU-TEST/inspect');assert.deepEqual(call[1],body);assert.equal(call[2].idempotencyKey,'one-operation-key')});
+test('pickup navigation separates staff, donor and volunteer permissions',()=>{for(const[path,permission]of [['/pickups','pickups:manage'],['/my-pickups','pickups:own'],['/donation-pickups','pickups:volunteer']]){const f=features.find(x=>x[0]===path);assert.ok(f);assert.ok(permitted([permission],f));assert.equal(permitted(['shelters:read:assigned'],f),false)}});
+test('pickup timeline never labels volunteer handoff as staff receipt or uninspected items as complete',()=>{const html=renderToStaticMarkup(React.createElement(PickupTimeline,{pickup:{history:[{status:'REQUESTED',at:'2026-12-19T00:00:00Z'},{status:'HANDOFF_PENDING',at:'2026-12-19T01:00:00Z'}]}}));assert.equal((html.match(/class="complete"/g)??[]).length,1);assert.ok(html.includes('Received at Centre'));assert.ok(html.includes('Inspected'));assert.ok(html.includes('Completed'))});

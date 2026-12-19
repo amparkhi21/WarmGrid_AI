@@ -1,0 +1,22 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import React from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {MemoryRouter} from 'react-router-dom';
+import {AuthProvider} from '../src/auth/AuthApp.tsx';
+import {createAuthStore,features,permitted} from '../src/auth/session.ts';
+import {createWarmAlertService} from '../src/services/warmalert.ts';
+import {ReportHelp,TrackRequest,ProgressTimeline} from '../src/warmalert/PublicPages.tsx';
+import {assistanceOptions} from '../src/warmalert/types.ts';
+const store=createAuthStore({mode:'api',apiBaseUrl:'http://localhost:5000/api/v1',requestTimeoutMs:10000},false);
+const html=component=>renderToStaticMarkup(React.createElement(MemoryRouter,null,React.createElement(AuthProvider,{store},React.createElement(component))));
+test('public report form has all eight assistance options and no personal-data or upload requirements',()=>{
+ const markup=html(ReportHelp);for(const[,label]of assistanceOptions)assert.ok(markup.includes(label));
+ for(const name of ['city','area','landmark','peopleAffected','urgency','description'])assert.ok(markup.includes('name="'+name+'"'));
+ assert.ok(!/name="(?:email|phone|fullName|document|photo)"/.test(markup));assert.ok(!markup.includes('type="file"'));
+ assert.ok(markup.includes('Use My Location'));assert.ok(markup.includes('never request your location automatically'));assert.ok(markup.includes('local emergency services'));
+});
+test('tracking has private password entry and never submits through a URL form action',()=>{const markup=html(TrackRequest);assert.match(markup,/<input type="password"[^>]*name="trackingCode"/);assert.ok(markup.includes('method="post"'));assert.ok(!markup.includes('method="get"'));assert.ok(markup.includes('never placed in a URL'))});
+test('tracking service sends credentials in a POST body and not query parameters',async()=>{let call;const service=createWarmAlertService({post:async(...args)=>{call=args;return{data:{}}}});await service.track({reference:'WA-20261219-123456789ABC',trackingCode:'private-code'});assert.equal(call[0],'/public/warmalert/track');assert.deepEqual(call[1],{reference:'WA-20261219-123456789ABC',trackingCode:'private-code'});assert.ok(!call[0].includes('private-code'))});
+test('public timeline keeps uncompleted stages pending',()=>{const markup=renderToStaticMarkup(React.createElement(ProgressTimeline,{progress:{message:'Pending an eligible NGO.',timeline:[{label:'Submitted',at:'2026-12-19T00:00:00Z'},{label:'NGO Accepted',at:null}]}}));assert.ok(markup.includes('Pending an eligible NGO.'));assert.equal((markup.match(/class="complete"/g)??[]).length,1);assert.ok(markup.includes('Pending</small>'))});
+test('community assistance navigation is permission scoped',()=>{const feature=features.find(f=>f[0]==='/community-assistance');assert.ok(feature);assert.equal(permitted(['citizen-reports:assigned'],feature),true);assert.equal(permitted(['donations:read:own'],feature),false);assert.equal(permitted(['shelters:read:assigned'],feature),false)});

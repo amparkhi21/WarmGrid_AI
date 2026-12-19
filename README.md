@@ -3,6 +3,12 @@ An AWS powered intelligent winter relief network featuring transaction-safe inve
 
 ## Consolidated local workspace
 
+Phase 11.7 adds local Emergency SOS and urgent relief coordination across the
+frontend, backend and optional SAM/SNS outbox infrastructure. See the
+[implementation and verification report](frontend/PHASE11_7_REPORT.md).
+Global interactive snowfall is preserved. Existing startup commands and demo
+records remain; external notifications are disabled by default.
+
 The local integration branch is `divide`. The modules live together:
 
 ```text

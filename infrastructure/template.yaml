@@ -1,8 +1,28 @@
 AWSTemplateFormatVersion: '2010-09-09'
 Transform: AWS::Serverless-2016-10-31
-Description: WarmGrid AI Phase 03 - Cognito, authorization and retained database foundation (not deployed)
+Description: WarmGrid AI - authenticated API, retained database and optional emergency outbox (not deployed)
 
 Parameters:
+  EnableWarmAlert:
+    Type: String
+    Default: 'false'
+    AllowedValues: ['true', 'false']
+  WarmAlertTrackingSecret:
+    Type: String
+    NoEcho: true
+    Default: ''
+    AllowedPattern: '^$|^[A-Za-z0-9+/=_-]{43,256}$'
+    Description: Persistent private random secret; required before enabling WarmAlert. Never use a frontend environment variable.
+  WarmAlertRetentionDays:
+    Type: Number
+    Default: 30
+    MinValue: 1
+    MaxValue: 90
+  EnableEmergencyNotifications:
+    Type: String
+    Default: 'false'
+    AllowedValues: ['true', 'false']
+    Description: Optional future SNS FIFO outbox worker. No email/SMS subscriptions are created.
   Environment:
     Type: String
     Default: dev
@@ -27,7 +47,98 @@ Parameters:
     Default: https://localhost:5173/
     AllowedPattern: 'https://[^\s]+'
 
+Conditions:
+  EmergencyNotificationsEnabled: !Equals [!Ref EnableEmergencyNotifications, 'true']
+
 Resources:
+  EmergencyNotificationTopic:
+    Type: AWS::SNS::Topic
+    Condition: EmergencyNotificationsEnabled
+    Properties:
+      TopicName: !Sub ${AWS::StackName}-emergency.fifo
+      FifoTopic: true
+      ContentBasedDeduplication: false
+
+  EmergencyWorkerLogGroup:
+    Type: AWS::Logs::LogGroup
+    Condition: EmergencyNotificationsEnabled
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${AWS::StackName}-emergency-worker
+      RetentionInDays: 14
+
+  EmergencyWorkerRole:
+    Type: AWS::IAM::Role
+    Condition: EmergencyNotificationsEnabled
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: lambda.amazonaws.com}
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: EmergencyOutboxOnly
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: dynamodb:Query
+                Resource: !Sub ${WarmGridTable.Arn}/index/GSI2
+                Condition:
+                  ForAllValues:StringEquals:
+                    dynamodb:LeadingKeys: ['EMERGENCY_OUTBOX#PENDING']
+              - Effect: Allow
+                Action: dynamodb:PutItem
+                Resource: !GetAtt WarmGridTable.Arn
+                Condition:
+                  ForAllValues:StringLike:
+                    dynamodb:LeadingKeys: ['ORG#*#TYPE#EmergencyOutbox']
+              - Effect: Allow
+                Action: sns:Publish
+                Resource: !Ref EmergencyNotificationTopic
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !Sub ${EmergencyWorkerLogGroup.Arn}:*
+
+  EmergencyNotificationWorker:
+    Type: AWS::Serverless::Function
+    Condition: EmergencyNotificationsEnabled
+    Properties:
+      FunctionName: !Sub ${AWS::StackName}-emergency-worker
+      CodeUri: ../backend/
+      Handler: emergency-worker.handler
+      Runtime: nodejs24.x
+      Architectures: [x86_64]
+      MemorySize: 256
+      Timeout: 60
+      ReservedConcurrentExecutions: 1
+      Role: !GetAtt EmergencyWorkerRole.Arn
+      LoggingConfig:
+        LogFormat: JSON
+        LogGroup: !Ref EmergencyWorkerLogGroup
+      Environment:
+        Variables:
+          NODE_ENV: production
+          AUTH_MODE: cognito
+          COGNITO_USER_POOL_ID: !Ref WarmGridUserPool
+          COGNITO_CLIENT_ID: !Ref WarmGridUserPoolClient
+          LOG_LEVEL: info
+          DYNAMODB_TABLE_NAME: !Ref WarmGridTable
+          EMERGENCY_NOTIFICATIONS_ENABLED: 'true'
+          EMERGENCY_SNS_TOPIC_ARN: !Ref EmergencyNotificationTopic
+      Events:
+        DrainOutbox:
+          Type: Schedule
+          Properties:
+            Schedule: rate(1 minute)
+            Enabled: true
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        EntryPoints: [src/emergency-worker.ts]
+        Format: cjs
+        Target: es2024
+        Minify: false
   WarmGridUserPool:
     Type: AWS::Cognito::UserPool
     DeletionPolicy: Retain
@@ -104,6 +215,9 @@ Resources:
     DeletionPolicy: Retain
     UpdateReplacePolicy: Retain
     Properties:
+      TimeToLiveSpecification:
+        AttributeName: expiresAtEpoch
+        Enabled: true
       TableName: !Sub warmgrid-${Environment}-${AWS::StackName}
       BillingMode: PAY_PER_REQUEST
       PointInTimeRecoverySpecification:
@@ -185,6 +299,12 @@ Resources:
                   ForAllValues:StringLike:
                     dynamodb:LeadingKeys: ['ORG#*']
               - Effect: Allow
+                Action: dynamodb:DeleteItem
+                Resource: !GetAtt WarmGridTable.Arn
+                Condition:
+                  ForAllValues:StringLike:
+                    dynamodb:LeadingKeys: ['ORG#*#TYPE#EmergencyGuard']
+              - Effect: Allow
                 Action: dynamodb:Query
                 Resource:
                   - !GetAtt WarmGridTable.Arn
@@ -199,6 +319,22 @@ Resources:
                   - logs:CreateLogStream
                   - logs:PutLogEvents
                 Resource: !GetAtt BackendLogGroup.Arn
+        - PolicyName: WarmAlertScopedRecords
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [dynamodb:PutItem, dynamodb:UpdateItem, dynamodb:ConditionCheckItem]
+                Resource: !GetAtt WarmGridTable.Arn
+                Condition:
+                  ForAllValues:StringEquals:
+                    dynamodb:LeadingKeys: ['WARMALERT#REPORTS', 'WARMALERT#SERVICE_AREAS', 'WARMALERT#IDEMPOTENCY', 'WARMALERT#DUPLICATES']
+              - Effect: Allow
+                Action: dynamodb:DeleteItem
+                Resource: !GetAtt WarmGridTable.Arn
+                Condition:
+                  ForAllValues:StringLike:
+                    dynamodb:LeadingKeys: ['WARMALERT#REPORTS', 'ORG#*#TYPE#CitizenAssignment']
 
   BackendApi:
     Type: AWS::Serverless::HttpApi
@@ -248,6 +384,11 @@ Resources:
           COGNITO_USER_POOL_ID: !Ref WarmGridUserPool
           COGNITO_CLIENT_ID: !Ref WarmGridUserPoolClient
           AUTH_REQUIRED_SCOPES: warmgrid-api/access
+          WARMALERT_ENABLED: !Ref EnableWarmAlert
+          WARMALERT_TRACKING_SECRET: !Ref WarmAlertTrackingSecret
+          WARMALERT_RETENTION_DAYS: !Ref WarmAlertRetentionDays
+          EMERGENCY_NOTIFICATIONS_ENABLED: !Ref EnableEmergencyNotifications
+          EMERGENCY_SNS_TOPIC_ARN: !If [EmergencyNotificationsEnabled, !Ref EmergencyNotificationTopic, '']
       Events:
         HealthHead:
           Type: HttpApi
@@ -255,6 +396,24 @@ Resources:
             ApiId: !Ref BackendApi
             Path: /api/v1/health
             Method: HEAD
+            PayloadFormatVersion: '2.0'
+            Auth:
+              Authorizer: NONE
+        PublicCitizenSubmission:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref BackendApi
+            Path: /api/v1/public/warmalert/reports
+            Method: POST
+            PayloadFormatVersion: '2.0'
+            Auth:
+              Authorizer: NONE
+        PublicCitizenTracking:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref BackendApi
+            Path: /api/v1/public/warmalert/track
+            Method: POST
             PayloadFormatVersion: '2.0'
             Auth:
               Authorizer: NONE
@@ -301,6 +460,10 @@ Resources:
         Sourcemap: false
 
 Outputs:
+  EmergencyNotificationTopicArn:
+    Condition: EmergencyNotificationsEnabled
+    Description: Optional FIFO topic; SNS acceptance is not recipient delivery confirmation.
+    Value: !Ref EmergencyNotificationTopic
   CognitoUserPoolId:
     Value: !Ref WarmGridUserPool
   CognitoClientId:

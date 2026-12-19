@@ -23,8 +23,14 @@ import { createAIRouter } from './routes/ai';
 import { DashboardService } from './services/dashboard-service';
 import { createDashboardRouter } from './routes/dashboard';
 import { AIEngineClient } from './integrations/ai/client';
+import {EmergencyService} from './services/emergency-service';
+import {createEmergencyRouter} from './routes/emergencies';
+import {WarmAlertService} from './services/warmalert-service';
+import {createPublicWarmAlertRouter,createWarmAlertRouter} from './routes/warmalert';
+import {PickupService} from './services/pickup-service';
+import {createPickupRouter} from './routes/pickups';
 
-export function createApp(config: Environment = loadEnvironment(), logger: Logger = createLogger(config.LOG_LEVEL), authService?: AuthService, managementService?: ManagementService, donationService?: DonationService, allocationService?: AllocationService, deliveryService?: DeliveryService, aiService?: AIService, dashboardService?: DashboardService) {
+export function createApp(config: Environment = loadEnvironment(), logger: Logger = createLogger(config.LOG_LEVEL), authService?: AuthService, managementService?: ManagementService, donationService?: DonationService, allocationService?: AllocationService, deliveryService?: DeliveryService, aiService?: AIService, dashboardService?: DashboardService, emergencyService?:EmergencyService) {
   const app = express();
   app.disable('x-powered-by');
   app.use(requestId);
@@ -46,15 +52,20 @@ export function createApp(config: Environment = loadEnvironment(), logger: Logge
   }));
   app.use(express.json({ limit: config.JSON_BODY_LIMIT_BYTES }));
   const authentication = authService ?? new AuthService(config);
+  const warmAlert = new WarmAlertService(config);
+  app.use('/api/v1/public/warmalert',createPublicWarmAlertRouter(config,warmAlert));
   app.use('/api/v1/auth', createAuthRouter(config, logger, authentication));
   // Unconfigured/disabled mode retains the health-only foundation. Business
   // routes become available only alongside an explicitly configured auth mode.
   if (config.AUTH_MODE !== 'disabled') {
+    app.use('/api/v1/pickups',createPickupRouter(config,authentication,logger,new PickupService(config)));
+    app.use('/api/v1/warmalert',createWarmAlertRouter(config,authentication,logger,warmAlert));
     const management = managementService ?? new ManagementService(config);
     const donations = donationService ?? new DonationService(config);
     const deliveries = deliveryService ?? new DeliveryService(config);
     const aiClient = new AIEngineClient(config);
     const intelligence = aiService ?? new AIService(config, { client: aiClient, allocations: allocationService ?? new AllocationService(config) });
+    app.use('/api/v1/emergencies',createEmergencyRouter(config,authentication,logger,emergencyService??new EmergencyService(config,intelligence)));
     app.use('/api/v1', createDashboardRouter(config, authentication, logger, dashboardService ?? new DashboardService(config, aiService ? { ai: aiService } : { client: aiClient })));
     app.use('/api/v1/ai', createAIRouter(config, authentication, logger, intelligence));
     app.use('/api/v1/deliveries', createDeliveryRouter(config, authentication, logger, deliveries));

@@ -1,3 +1,4 @@
+import {receivedInventory} from './donation-receipt';
 import { createHash, randomUUID } from 'node:crypto';
 import { setTimeout } from 'node:timers/promises';
 import { z } from 'zod';
@@ -115,15 +116,8 @@ export class DonationService {
       await this.activeCentre(store, current.collectionCentreId);
       const stockId = inventoryId(current.collectionCentreId, current.resourceType);
       const before = await store.repo('Inventory').get(stockId);
-      if (before && before.status !== 'ACTIVE') throw new AppError(409, 'INVENTORY_FROZEN', 'Inventory is frozen');
       const now = new Date().toISOString();
-      const base = before ?? { id: stockId, organizationId: actor.organizationId, collectionCentreId: current.collectionCentreId,
-        resourceType: current.resourceType, status: 'ACTIVE', availableQuantity: 0, reservedQuantity: 0, inTransitQuantity: 0,
-        distributedQuantity: 0, receivedQuantity: 0, createdAt: now, updatedAt: now, version: 0, isDemo: current.isDemo };
-      if (!Number.isSafeInteger(base.receivedQuantity + current.quantity) || !Number.isSafeInteger(base.version + 1)
-        || !Number.isSafeInteger(current.version + 1)) throw new AppError(409, 'QUANTITY_OVERFLOW', 'Inventory accounting exceeds supported limits');
-      const inventory = inventorySchema.parse({ ...base, availableQuantity: base.availableQuantity + current.quantity,
-        receivedQuantity: base.receivedQuantity + current.quantity, version: base.version + 1, updatedAt: now });
+      const inventory = receivedInventory(actor.organizationId, current, before, now);
       const donation = donationSchema.parse({ ...current, status: 'RECEIVED', receivedAt: now, receivedBy: actor.userId, updatedAt: now, version: current.version + 1 });
       return { result: { status: 200, record: await this.dto(store, donation) }, change: {
         actor, donation, expectedVersion: current.version, centreRequired: true, inventory,

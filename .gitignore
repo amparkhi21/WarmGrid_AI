@@ -159,3 +159,40 @@ vite.config.ts.timestamp-*
 # Local SAM build artifacts; never traverse or commit their generated contents.
 /infrastructure/.sam-local/
 /infrastructure/.aws-sam/
+
+# Local Python environments, caches and build outputs
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+build/
+*.egg-info/
+
+# Local AWS credentials and SAM output at any project depth
+.aws/
+.aws-sam/
+.sam-local/
+credentials
+credentials.*
+*.pem
+*.key
+
+# Local databases and verification/runtime artifacts
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+.verification/
+.tmp/
+tmp/
+temp/
+*.tmp
+*.temp

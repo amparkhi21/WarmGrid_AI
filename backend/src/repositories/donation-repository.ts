@@ -47,7 +47,7 @@ export class DonationRepository implements DonationStore {
     const items = (result.Items ?? []).map(({ PK: _pk, SK: _sk, ...item }) => inventoryMovementSchema.parse(item));
     return { items, ...(result.LastEvaluatedKey ? { cursor: Buffer.from(JSON.stringify(result.LastEvaluatedKey)).toString('base64url') } : {}) };
   }
-  async commit(change: DonationChange) {
+  operations(change: DonationChange): NonNullable<TransactWriteCommandInput['TransactItems']> {
     const { actor, donation: donation, inventory, movement } = change;
     if (actor.organizationId !== this.org || donation.organizationId !== this.org
       || (inventory && inventory.organizationId !== this.org) || (movement && movement.organizationId !== this.org)) throw new Error('Organization mismatch');
@@ -93,6 +93,10 @@ export class DonationRepository implements DonationStore {
     if (change.idempotency) actions.push({ Put: { TableName: this.table,
       Item: { ...change.idempotency, ...this.idempotencyKey(change.idempotency.id) }, ConditionExpression: 'attribute_not_exists(PK)',
     } });
+    return actions;
+  }
+  async commit(change: DonationChange) {
+    const actions = this.operations(change);
     try { await this.client.send(new TransactWriteCommand({ TransactItems: actions })); }
     catch (error) {
       if (error instanceof Error && ['TransactionCanceledException', 'TransactionConflictException', 'ConditionalCheckFailedException'].includes(error.name)) throw new DonationTransactionConflict();

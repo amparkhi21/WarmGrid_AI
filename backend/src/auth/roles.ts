@@ -10,8 +10,8 @@ export function normalizeRole(role: z.infer<typeof storedRoleSchema>): Role {
 const self = ['profile:read:self', 'permissions:read:self'] as const;
 export const rolePermissions = {
   NGO_ADMIN: [...self, 'organization:manage', 'users:manage', 'shelters:manage', 'collection-centres:manage', 'inventory:manage',
-    'allocations:manage', 'deliveries:manage', 'volunteers:read', 'donations:read', 'donations:create', 'donations:receive', 'donations:cancel', 'inventory:read', 'audit:read'],
-  SHELTER_MANAGER: [...self, 'shelters:read:assigned', 'shelters:update:assigned', 'requests:create:assigned', 'deliveries:read:assigned', 'allocations:read:assigned'],
-  VOLUNTEER: [...self, 'deliveries:read:own', 'deliveries:read:available', 'deliveries:claim', 'deliveries:update:own', 'volunteers:read:self', 'volunteers:availability:self'],
-  DONOR: [...self, 'donations:create', 'donations:read:own', 'donations:cancel:own', 'collection-centres:read:eligible'],
+    'allocations:manage', 'deliveries:manage', 'volunteers:read', 'donations:read', 'donations:create', 'donations:receive', 'donations:cancel', 'inventory:read', 'audit:read', 'emergencies:manage', 'citizen-reports:manage', 'pickups:manage'],
+  SHELTER_MANAGER: [...self, 'shelters:read:assigned', 'shelters:update:assigned', 'requests:create:assigned', 'deliveries:read:assigned', 'allocations:read:assigned', 'emergencies:create:assigned', 'emergencies:read:assigned'],
+  VOLUNTEER: [...self, 'deliveries:read:own', 'deliveries:read:available', 'deliveries:claim', 'deliveries:update:own', 'volunteers:read:self', 'volunteers:availability:self', 'citizen-reports:assigned', 'pickups:volunteer'],
+  DONOR: [...self, 'donations:create', 'donations:read:own', 'donations:cancel:own', 'collection-centres:read:eligible', 'pickups:own'],
 } as const satisfies Record<Role, readonly string[]>;

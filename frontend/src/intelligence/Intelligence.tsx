@@ -11,13 +11,15 @@ import type * as C from '../types/contracts';
 const RiskMap=lazy(()=>import('../winter/RiskMap'));
 const Planning=lazy(()=>import('./Planning'));
 export default function Intelligence(){const {user}=useAuth(),[tab,setTab]=useState('assessment');return <><Heading title="AI Intelligence" description="Weather, assessed risk, resource demand and transparent planning — grounded in your authorized records."/><div className="wi-filters"><button className={tab==='assessment'?'primary':'secondary'} onClick={()=>setTab('assessment')}>Weather & risk</button>{user?.role==='NGO_ADMIN'&&<><button className={tab==='allocation'?'primary':'secondary'} onClick={()=>setTab('allocation')}>Smart allocation</button><button className={tab==='reallocation'?'primary':'secondary'} onClick={()=>setTab('reallocation')}>Advisory reallocation</button></>}</div>{tab==='assessment'?<Assessment/>:<Suspense fallback={<LoadingState/>}><Planning key={tab} reallocation={tab==='reallocation'}/></Suspense>}</>}
-function Assessment(){const {store,user}=useAuth(),shelters=useShelters(),[selection,setSelection]=useState(''),[hours,setHours]=useState<24|48>(24),[language,setLanguage]=useState<'en'|'hi'|'hinglish'>('en');const id=selection||shelters.data?.[0]?.id;const explanation=useAICall<C.ExplanationResponse>();
- const overview=useRead('ai-map:'+hours,signal=>store.services.dashboard.intelligence({forecastHours:hours}, {signal}).then(r=>r.data));
- const weather=useRead('weather:'+id+hours,signal=>store.services.ai.weather(id!,{hours},{signal}).then(r=>r.data),!!id);
- const risk=useRead('risk:'+id+hours,signal=>store.services.ai.risk(id!,{hours},{signal}).then(r=>r.data),!!id);
- const demand=useRead('demand:'+id+hours,signal=>store.services.ai.demand(id!,{forecastHours:hours},{signal}).then(r=>r.data),!!id);
- const ranking=useRead('ranking:'+hours,signal=>store.services.ai.riskRanking({hours},{signal}).then(r=>r.data),user?.role==='NGO_ADMIN');
- const refreshed=()=>{weather.retry();risk.retry();demand.retry();overview.retry();ranking.retry();explanation.clear()};
+function Assessment(){const {store,user}=useAuth(),shelters=useShelters(),[selection,setSelection]=useState(''),[hours,setHours]=useState<24|48>(24),[language,setLanguage]=useState<'en'|'hi'|'hinglish'>('en'),[refreshVersion,setRefreshVersion]=useState(0);const id=selection||shelters.data?.[0]?.id;const explanation=useAICall<C.ExplanationResponse>();
+ const weather=useRead('weather:'+id+hours+':'+refreshVersion,signal=>store.services.ai.weather(id!,{hours},{signal}).then(r=>r.data),!!id);
+ const risk=useRead('risk:'+id+hours+':'+refreshVersion,signal=>store.services.ai.risk(id!,{hours},{signal}).then(r=>r.data),!!id);
+ const demand=useRead('demand:'+id+hours+':'+refreshVersion,signal=>store.services.ai.demand(id!,{forecastHours:hours},{signal}).then(r=>r.data),!!id);
+ // The supporting map starts two upstream calls. Let core reads settle before using that shared budget.
+ const coreReady=!!id&&[weather,risk,demand].every(read=>read.data!==undefined||!!read.error);
+ const overview=useRead('ai-map:'+hours+':'+refreshVersion,signal=>store.services.dashboard.intelligence({forecastHours:hours}, {signal}).then(r=>r.data),coreReady);
+ const ranking=useRead('ranking:'+hours+':'+refreshVersion,signal=>store.services.ai.riskRanking({hours},{signal}).then(r=>r.data),coreReady&&user?.role==='NGO_ADMIN');
+ const refreshed=()=>{setRefreshVersion(version=>version+1);explanation.clear()};
  if(shelters.error)return <ErrorState error={{message:shelters.error}} onRetry={shelters.retry}/>;if(!shelters.data)return <SkeletonLoader/>;if(!shelters.data.length)return <p>No authorized shelters are available.</p>;
  const w=weather.data?.result,r=risk.data?.result;
  return <><div className="wi-filters"><label>Shelter <select value={id} onChange={e=>{setSelection(e.target.value);explanation.clear()}}>{shelters.data.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></label><label>Forecast <select value={hours} onChange={e=>{setHours(Number(e.target.value) as 24|48);explanation.clear()}}><option value="24">24 hours</option><option value="48">48 hours</option></select></label><button className="secondary" onClick={refreshed}>Refresh intelligence</button></div><Safety/>

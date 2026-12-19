@@ -22,7 +22,8 @@ export function WarningMessage({ children }: { children: ReactNode }) {
   return <div className="api-warning" role="note"><TriangleAlert size={17} aria-hidden="true"/><p>{children}</p></div>;
 }
 export function ConnectionIndicator({ state, onRetry }: { state: ConnectionState; onRetry: () => void }) {
-  const labels = { mock: 'Local mock mode · Business data is demo data', connecting: 'Connecting to backend…', connected: 'Backend connected · Health verified', unavailable: 'Backend unavailable' };
+  if (state.status === 'connected') return null;
+  const labels = { mock: 'Local mock mode · Business data is demo data', connecting: 'Connecting to backend…', unavailable: 'Backend unavailable' };
   return <div className={'connection-bar connection-' + state.status}>
     <span role="status" aria-live="polite"><i aria-hidden="true"/>{labels[state.status]}{state.checkedAt && <small>Health checked {new Date(state.checkedAt).toLocaleTimeString()}</small>}</span>
     {state.status === 'unavailable' && <><span className="connection-detail">{state.error.message}</span><RetryButton onRetry={onRetry}/></>}

@@ -1,5 +1,11 @@
 # WarmGrid frontend
 
+Phase 11.7 adds Emergency SOS for assigned Shelter Managers and an authorized
+Emergency Centre for NGO Admins and managers, with live local polling, history,
+stock review and protected allocation links. See [PHASE11_7_REPORT.md](PHASE11_7_REPORT.md)
+for behavior, verification and optional AWS activation requirements. The existing
+global snowfall remains enabled across all pages unless the user disables it.
+
 Phase 11.5 adds authenticated weather/risk/demand intelligence, allocation and
 reallocation advice, all eight simulation types and a multilingual deterministic
 assistant. See [PHASE11_5_REPORT.md](PHASE11_5_REPORT.md) for verification and
@@ -28,15 +34,20 @@ technology status cards and the project footer. Inter is self-hosted under
 Application links lead guests to `#/login` and signed-in users to their dashboard;
 the AI link follows verified permissions. Public navigation retains the session,
 and logout returns to the landing page. The hero and login illustration use
-the reusable canvas `src/components/Snowfall.tsx`: 125 desktop / 48 mobile dots,
-0.5–2 CSS pixels, with no additional dependencies. Animation pauses offscreen,
-in inactive tabs and for reduced motion. Existing dashboard routes have no snow.
+one persistent root canvas in `src/components/Snowfall.tsx`: 190 desktop / 70 mobile
+dots, 0.5–2 CSS pixels, with no additional dependencies. Snow continues across every
+route and while scrolling, adjusts between white and blue-grey for contrast, and
+responds to mouse direction and speed with local, damped airflow. Animation pauses
+in inactive tabs and for reduced motion. Header snowflake buttons toggle the
+effect; only `warmgrid-snowfall-enabled` is saved to localStorage. Storage failures
+fall back to an in-memory preference, and other tabs synchronize the preference.
 Both original winter image assets are preserved.
 
 With the frontend running, `node scripts/snowfall-browser.mjs` verifies the live
-animation in isolated headless Edge, including resizing, real tab switching,
+animation in isolated headless Edge, including actual pointer input, all role
+routes, resizing, touch scrolling, toggle persistence, real tab switching,
 reduced motion and cleanup. Screenshots and results go to the ignored
-`.verification/snowfall/` directory. Set `EDGE_PATH` to override the browser path.
+`.verification/global-snowfall/` directory. Set `EDGE_PATH` to override the browser path.
 
 Phase 11.1 provides the API integration foundation. The original six business
 pages remain available in explicitly labelled local mock mode. In API mode,

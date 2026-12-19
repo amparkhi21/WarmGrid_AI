@@ -1,0 +1,4 @@
+.lp-header-tools,.snowfall-login-controls{display:flex;align-items:center;gap:10px}
+.lp-header-tools{margin-left:auto}
+
+/* Snowfall and accumulated snow are painted by the global canvas. */

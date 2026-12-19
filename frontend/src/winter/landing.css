@@ -32,6 +32,7 @@
 .lp-hero-copy h1 em {font-style: normal; color: var(--lp-light)}
 .winter-ui.wi-landing .lp-hero-copy>p {max-width: 450px; color: #c8d9ed; font-size: 17px; line-height: 1.8; margin-bottom: 30px}
 .lp-hero-actions {display: flex; align-items: center; gap: 12px; flex-wrap: wrap}
+.lp-hero-actions + .lp-hero-actions {margin-top: 20px}
 .lp-hero-note {display: flex; align-items: center; gap: 7px; color: #a7bed6; font-size: 11px; margin-top: 25px}
 .lp-section {padding-block: 94px}
 .lp-section-heading {text-align: center; max-width: 710px; margin: 0 auto 44px}
@@ -87,25 +88,6 @@
 .lp-ai-card.selected>svg:first-child {color: #a8d8ff}
 .lp-section-action {display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 36px}
 .lp-section-action>span {font-size: 11px; color: #94afc9}
-.lp-tech-legend {display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin: -12px 0 32px}
-.lp-tech-legend>span {display: flex; align-items: center; gap: 6px; font-size: 10px; color: #64748b}
-.lp-tech-legend>span:first-child>svg {color: #249780}
-.lp-tech-legend>span:last-child>svg {color: #b27834}
-.lp-tech-grid {display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 17px}
-.lp-tech-card {display: flex; flex-direction: column; align-items: flex-start; padding: 25px 19px; border: 1px solid #dfe8f2; border-radius: 14px; background: white; transition: transform .2s, box-shadow .2s}
-.lp-tech-card:hover {transform: translateY(-4px); box-shadow: 0 10px 23px #0f21370a}
-.lp-tech-card>svg {color: #5276a2; margin-bottom: 20px}
-.winter-ui.wi-landing .lp-tech-card h3 {font-size: 14px; margin-bottom: 9px}
-.winter-ui.wi-landing .lp-tech-card p {font-size: 12px; line-height: 1.75; color: #64748b; margin-bottom: 19px}
-.lp-tech-status {margin-top: auto; display: inline-block; padding: 5px 7px; border-radius: 5px; font-size: 8px; font-weight: 600; line-height: 1.6}
-.lp-tech-status.local {color: #267a68; background: #eaf7f2}
-.lp-tech-status.foundation {color: #537393; background: #eef3fa}
-.lp-tech-status.optional {color: #9a692f; background: #fff5e7}
-.lp-final-section {padding-bottom: 95px}
-.lp-final-card {position: relative; overflow: hidden; text-align: center; background: radial-gradient(ellipse at top, #e9f3ff, #e8f0fb 65%); border: 1px solid #d7e5f6; border-radius: 24px; padding: 55px 24px 60px}
-.lp-final-icon {display: grid; place-items: center; width: 60px; height: 60px; border-radius: 18px; background: #fff9f3; color: #f97316; margin: 0 auto 23px; box-shadow: 0 5px 15px #f973160b}
-.winter-ui.wi-landing .lp-final-card h2 {font-size: clamp(29px, 3vw, 42px)}
-.winter-ui.wi-landing .lp-final-card p {font-size: 14px; color: #61758d; margin: 20px 0 25px}
 .winter-ui.wi-landing .lp-footer {display: block; padding: 0; background: #0f2137; color: #a4b9cf; font-size: 12px}
 .lp-footer-top {display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; padding-block: 47px 35px}
 .lp-footer-brand .wi-logo {font-size: 22px}
@@ -122,7 +104,6 @@
   .lp-nav {gap: 20px}.lp-header .wi-logo {font-size: 21px}
   .lp-feature-grid {gap: 15px}.lp-feature-card {padding: 25px 19px}
   .lp-ai-layout {gap: 22px; grid-template-columns: 1fr 1.15fr}.lp-ai-card {padding: 22px 17px}
-  .lp-tech-grid {grid-template-columns: repeat(3, minmax(0, 1fr))}
   .lp-footer-top nav {gap: 18px; max-width: 450px}
 }
 @media (max-width: 900px) {
@@ -141,7 +122,7 @@
   .lp-ai-visual figcaption {padding: 15px 0; min-height: 0}.lp-ai-visual-footer {grid-column: 2; padding-bottom: 15px}
   .lp-ai-options {grid-template-columns: repeat(3, minmax(0, 1fr))}.lp-ai-card {min-height: 145px; gap: 16px}
   .lp-timeline {gap: 20px}.lp-timeline li {padding: 0}
-  .lp-footer-top {flex-direction: column; gap: 23px}.lp-footer-top nav {justify-content: flex-start; max-width: none}.lp-final-section {padding-bottom: 72px}
+  .lp-footer-top {flex-direction: column; gap: 23px}.lp-footer-top nav {justify-content: flex-start; max-width: none}
 }
 @media (max-width: 600px) {
   .wi-landing section[id] {scroll-margin-top: 95px}.lp-container {width: calc(100% - 40px)}
@@ -168,21 +149,16 @@
   .lp-ai-visual-footer {padding-bottom: 0; font-size: 9px}.lp-ai-options {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px}
   .lp-ai-card {padding: 20px 16px; min-height: 144px}.lp-ai-card>span {font-size: 12px}
   .lp-section-action {gap: 15px; text-align: center; margin-top: 28px}.lp-section-action>span {font-size: 10px}
-  .lp-tech-legend {gap: 10px 16px; margin: -5px 0 24px; justify-content: flex-start}.lp-tech-legend>span {font-size: 9px}
-  .lp-tech-grid {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px}.lp-tech-card {padding: 22px 16px}
-  .winter-ui.wi-landing .lp-tech-card h3 {font-size: 13px}.winter-ui.wi-landing .lp-tech-card p {font-size: 11px}
-  .lp-tech-status {font-size: 7px; padding: 4px 6px}.lp-final-section {padding-bottom: 60px}.lp-final-card {padding: 38px 21px 42px; border-radius: 18px}
-  .winter-ui.wi-landing .lp-final-card h2 {font-size: 28px}.winter-ui.wi-landing .lp-final-card p {font-size: 12px; line-height: 1.8}
   .lp-footer-top {padding-block: 35px 28px; gap: 20px}.lp-footer-top nav {gap: 19px 25px; font-size: 11px}
   .lp-footer-bottom {align-items: flex-start; flex-direction: column; gap: 16px; padding-block: 20px 26px; font-size: 9px}
 }
 @media (max-width: 359px) {
-  .lp-feature-grid, .lp-tech-grid {grid-template-columns: 1fr}
+  .lp-feature-grid {grid-template-columns: 1fr}
   .lp-hero-actions {align-items: stretch; flex-direction: column}.lp-hero-actions .lp-button {width: fit-content}
   .lp-ai-options {grid-template-columns: 1fr}.lp-ai-card {min-height: 105px}
 }
 @media (prefers-reduced-motion: reduce) {
   .wi-landing *, .wi-landing *:before, .wi-landing *:after {animation: none!important; transition: none!important; scroll-behavior: auto!important}
   .wi-landing [data-reveal-ready]:not(.is-visible) {opacity: 1; transform: none}
-  .wi-landing .lp-button:hover, .lp-feature-card:hover, .lp-ai-card:hover, .lp-tech-card:hover {transform: none}
+  .wi-landing .lp-button:hover, .lp-feature-card:hover, .lp-ai-card:hover {transform: none}
 }

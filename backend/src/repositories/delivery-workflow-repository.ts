@@ -41,7 +41,7 @@ export class DeliveryWorkflowRepository implements DeliveryWorkflowStore {
   private assignmentKey(userId: string) { return { PK: `ORG#${this.org}#TYPE#VolunteerAssignment`, SK: userId }; }
   async assignment(userId: string) {
     const { Item } = await this.client.send(new GetCommand({ TableName: this.table, Key: this.assignmentKey(userId), ConsistentRead: true }));
-    return Item?.activeDeliveryId as string | undefined;
+    return (Item?.activeDeliveryId ?? Item?.activePickupId) as string | undefined;
   }
   async work(shelterIds: string[]): Promise<DeliveryWork> {
     const revisions: Record<string, number> = {};
@@ -106,10 +106,11 @@ export class DeliveryWorkflowRepository implements DeliveryWorkflowStore {
     } });
     if (c.assignment) {
       const a = c.assignment, common = { TableName: this.table, Key: this.assignmentKey(a.userId) };
-      if (a.mode === 'empty') actions.push({ ConditionCheck: { ...common, ConditionExpression: 'attribute_not_exists(activeDeliveryId)' } });
+      if(a.mode==='claim')actions.push({ConditionCheck:{TableName:this.table,Key:{PK:`ORG#${this.org}#TYPE#CitizenAssignment`,SK:a.userId},ConditionExpression:'attribute_not_exists(PK) OR expiresAtEpoch <= :now',ExpressionAttributeValues:{':now':Math.floor(Date.now()/1000)}}});
+      if (a.mode === 'empty') actions.push({ ConditionCheck: { ...common, ConditionExpression: 'attribute_not_exists(activeDeliveryId) AND attribute_not_exists(activePickupId)' } });
       else actions.push({ Update: { ...common,
         UpdateExpression: a.mode === 'release' ? 'REMOVE activeDeliveryId, volunteerId ADD revision :one' : 'SET activeDeliveryId = :delivery, volunteerId = :volunteer ADD revision :one',
-        ConditionExpression: a.mode === 'claim' ? 'attribute_not_exists(activeDeliveryId)' : 'attribute_not_exists(activeDeliveryId) OR (activeDeliveryId = :delivery AND volunteerId = :volunteer)',
+        ConditionExpression: a.mode === 'claim' ? 'attribute_not_exists(activeDeliveryId) AND attribute_not_exists(activePickupId)' : 'attribute_not_exists(activeDeliveryId) OR (activeDeliveryId = :delivery AND volunteerId = :volunteer)',
         ExpressionAttributeValues: { ':one': 1, ...(a.mode === 'claim' || a.mode === 'hold' || a.mode === 'release' ? { ':delivery': a.deliveryId, ':volunteer': a.volunteerId } : {}) },
       } });
     }
