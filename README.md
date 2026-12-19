@@ -16,6 +16,18 @@ Start with the [local setup](#run-the-full-application-locally). Open the NGO da
 
 <!-- Add the recorded demo URL here once it is available. -->
 
+## Application gallery
+
+Captured from the running API-mode application at 1920 × 1080, with fictional demo records and the original interactive snowfall. Click an image to view it at full resolution. Simulations and allocation recommendations are advisory; these captures do not apply operational changes.
+
+| Public experience | NGO operations |
+| --- | --- |
+| [![Winter landing page with relief coordination actions](docs/screenshots/01-landing.jpg)](docs/screenshots/01-landing.jpg)<br>**Landing page** — Winter Intelligence design and public relief entry points. | [![NGO administrator dashboard with live API metrics and shelter priorities](docs/screenshots/02-ngo-dashboard.jpg)](docs/screenshots/02-ngo-dashboard.jpg)<br>**NGO admin dashboard** — Recorded demand, available supplies and shelter priorities. |
+| [![Expanded interactive map of five shelters and assessed winter risk](docs/screenshots/03-shelter-risk-map.jpg)](docs/screenshots/03-shelter-risk-map.jpg)<br>**Shelter risk map** — Authorized shelter locations with assessed risk markers. | [![AI Intelligence with weather observations and explainable shelter risk](docs/screenshots/04-ai-intelligence.jpg)](docs/screenshots/04-ai-intelligence.jpg)<br>**AI Intelligence** — Weather freshness, forecast temperatures and explainable risk. |
+| [![What-if simulation results comparing baseline and hypothetical outcomes](docs/screenshots/05-what-if-simulation.jpg)](docs/screenshots/05-what-if-simulation.jpg)<br>**What-if simulation** — Actual AI Engine results without changing operational stock. | [![Smart allocation recommendations based on source inventory and shelter requirements](docs/screenshots/06-smart-allocation.jpg)](docs/screenshots/06-smart-allocation.jpg)<br>**Smart allocation** — Review recommendations and their planning restrictions. |
+| [![Emergency Centre showing a fictional active shelter SOS request](docs/screenshots/07-emergency-sos.jpg)](docs/screenshots/07-emergency-sos.jpg)<br>**Emergency SOS** — Authorized urgent requests and NGO response coordination. | [![WarmAlert public form for reporting someone in need](docs/screenshots/08-warmalert.jpg)](docs/screenshots/08-warmalert.jpg)<br>**WarmAlert** — Privacy-conscious community reporting without an account. |
+| [![WarmPickup doorstep winter donation collection information](docs/screenshots/09-warmpickup.jpg)](docs/screenshots/09-warmpickup.jpg)<br>**WarmPickup** — Doorstep collection process with authenticated donor scheduling. | [![Relief analytics dashboard with recorded resource and delivery charts](docs/screenshots/10-analytics.jpg)](docs/screenshots/10-analytics.jpg)<br>**Analytics dashboard** — Recorded resource accounting and relief activity charts. |
+
 ## Follow a blanket from donation to delivery
 
 In one isolated browser test, a donor offered 100 blankets. The NGO recorded the receipt, approved 40 for a shelter and assigned the shipment through the volunteer workflow. The shelter manager confirmed delivery.
