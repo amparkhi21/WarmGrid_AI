@@ -29,3 +29,6 @@
 
 @media(min-width:701px){.wi-login-copy{margin-bottom:28px}.wi-login-landscape{margin-top:auto}}
 @media(max-width:700px){.wi-login-story{min-height:0}}
+
+/* Keep login snow above the original art and below foreground text. */
+.wi-login-story{isolation:isolate}

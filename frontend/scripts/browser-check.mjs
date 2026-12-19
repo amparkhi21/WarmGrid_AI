@@ -91,7 +91,7 @@ try {
 
 
   await cdp.send('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
-  await route(origins.api, '/', 'Welcome to WarmGrid AI');await textIncludes('Backend connected');results.realBackend='connected';await screenshot('winter-login');
+  await route(origins.api, '/login', 'Welcome to WarmGrid AI');await textIncludes('Backend connected');results.realBackend='connected';await screenshot('winter-login');
   const roles=[['NGO Admin','Relief overview','admin'],['Shelter Manager','My Shelter Overview','manager'],['Volunteer','My Relief Missions','volunteer'],['Donor','My Contributions','donor']];
   let roleActive='';const requests=[];
   cdp.on('Network.requestWillBeSent',p=>{if(p.request.url.startsWith('http://127.0.0.1:5000/api/v1/'))requests.push({role:roleActive,path:new URL(p.request.url).pathname,method:p.request.method})});
@@ -129,7 +129,7 @@ try {
     }
     if(key==='donor')await spa('/inventory','Access denied');
     results.checks.push('REAL '+key+': blue API dashboard, scoped data, eight viewport widths, token-free storage, logout');
-    await clickText('Log out');await textIncludes('Welcome to WarmGrid AI');
+    await clickText('Log out');await until(()=>evaluate('location.hash === "#/landing"'),'landing after logout');await evaluate('location.hash="/login"');await textIncludes('Welcome to WarmGrid AI');
   }
   assert.ok(!requests.some(r=>['volunteer','donor'].includes(r.role)&&r.path==='/api/v1/dashboard/ai'),'Unauthorized AI request');
   assert.ok(!requests.some(r=>r.method!=='GET'&&r.method!=='OPTIONS'&&r.path!=='/api/v1/auth/demo-login'),'Business mutation requested');

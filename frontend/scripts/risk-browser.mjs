@@ -34,7 +34,7 @@ try{
  const screenshot=async(name)=>{const size=await cdp.send('Page.getLayoutMetrics'),shot=await cdp.send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:{x:0,y:0,width:size.cssContentSize.width,height:Math.min(7000,size.cssContentSize.height),scale:1}});await writeFile(path.join(output,'phase115c-'+name+'.png'),Buffer.from(shot.data,'base64'))};
  const viewport=async(width,height=1000)=>cdp.send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<700});
  const overflow=async()=>assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true,'Horizontal overflow');
- await viewport(1440);await cdp.send('Page.navigate',{url:origin});
+ await viewport(1440);await cdp.send('Page.navigate',{url:origin+'/#/login'});
  await text('Welcome to WarmGrid AI');
  for(const width of [1440,820,390]){await viewport(width,width===390?844:1000);await pause(100);assert.equal(await evaluate('document.querySelector(".wi-login-copy").getBoundingClientRect().bottom<=document.querySelector(".wi-login-landscape").getBoundingClientRect().top+1'),true,'Login copy overlaps illustration at '+width);await overflow();if(width!==820)await screenshot('login-'+width)}
  results.checks.push('Login illustration stays below text at desktop, tablet and mobile sizes');
@@ -70,7 +70,7 @@ try{
  await spa('/shelters','Shelters');await until(()=>evaluate('document.querySelectorAll("tbody tr").length===5'),'shelter directory');
  await click('View details');await until(()=>evaluate('!!document.querySelector("dialog .wi-risk-summary")'),'shelter risk detail');await text('Update resource requirements');
  await until(()=>evaluate('document.querySelector("dialog .wi-risk-summary").innerText.includes("Input quality:")'),'loaded detail risk');await screenshot('shelter-detail');await click('Close');
- await click('Log out');await text('Welcome to WarmGrid AI');
+ await click('Log out');await until(()=>evaluate('location.hash === "#/landing"'),'landing after logout');await evaluate('location.hash="/login"');await text('Welcome to WarmGrid AI');
  fixture=await startRiskFixture();results.fixtureTable=fixture.table;const immutable=await fixture.immutable();phase='fixture';
  cdp.on('Fetch.requestPaused',async p=>{try{await cdp.send('Fetch.continueRequest',{requestId:p.requestId,url:p.request.url.replace('http://127.0.0.1:5000',fixture.origin)})}catch{}});
  await cdp.send('Fetch.enable',{patterns:[{urlPattern:'http://127.0.0.1:5000/api/v1/*'}]});await login();

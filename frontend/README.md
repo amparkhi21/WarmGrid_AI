@@ -18,6 +18,26 @@ map, scoped alerts/activity and admin analytics. See
 [PHASE11_3_REPORT.md](PHASE11_3_REPORT.md) for verification and limitations.
 
 React 19, TypeScript, Vite, React Router, Recharts, Leaflet, Lucide and Tailwind.
+
+Phase 11.6 adds the public landing page at `http://localhost:5174/#/landing`,
+the default entry for unauthenticated API-mode visitors. It includes sticky mobile
+navigation, feature cards, a four-step timeline, an interactive AI showcase,
+technology status cards and the project footer. Inter is self-hosted under
+`public/fonts/` with its OFL license and scoped to the landing page.
+
+Application links lead guests to `#/login` and signed-in users to their dashboard;
+the AI link follows verified permissions. Public navigation retains the session,
+and logout returns to the landing page. The hero and login illustration use
+the reusable canvas `src/components/Snowfall.tsx`: 125 desktop / 48 mobile dots,
+0.5–2 CSS pixels, with no additional dependencies. Animation pauses offscreen,
+in inactive tabs and for reduced motion. Existing dashboard routes have no snow.
+Both original winter image assets are preserved.
+
+With the frontend running, `node scripts/snowfall-browser.mjs` verifies the live
+animation in isolated headless Edge, including resizing, real tab switching,
+reduced motion and cleanup. Screenshots and results go to the ignored
+`.verification/snowfall/` directory. Set `EDGE_PATH` to override the browser path.
+
 Phase 11.1 provides the API integration foundation. The original six business
 pages remain available in explicitly labelled local mock mode. In API mode,
 the application shows verified local demo login, permission-based navigation and
