@@ -1,0 +1,328 @@
+{
+  "success": true,
+  "message": "Read-only reporting data",
+  "data": {
+    "metadata": {
+      "generatedAt": "2026-12-18T12:49:50.362Z",
+      "readStartedAt": "2026-12-18T12:49:50.344Z",
+      "readCompletedAt": "2026-12-18T12:49:50.362Z",
+      "freshness": "CURRENT_MULTI_READ",
+      "transactional": false,
+      "period": {
+        "start": "2026-11-18T18:30:00.000Z",
+        "endExclusive": "2026-12-18T18:30:00.000Z",
+        "timeZone": "Asia/Kolkata",
+        "groupBy": "day",
+        "currentPeriodPartial": true
+      },
+      "dataCompleteness": "PARTIAL",
+      "warnings": [
+        "Individually consistent reads are not an atomic database snapshot.",
+        "Physical units and donor-to-shelter attribution are not recorded.",
+        "Current state metrics are independent of historical reporting dates. Missing event timestamps are not inferred from record creation."
+      ],
+      "isDemo": true
+    },
+    "alerts": [],
+    "activity": [
+      {
+        "id": "554a539d5ee294a2faa964631f0c41a16be84f00fc87e7f27522ea5e9c97a01e",
+        "action": "SHELTER_UPDATED",
+        "description": "shelter updated",
+        "entity": {
+          "type": "Shelter",
+          "id": "SH-105"
+        },
+        "occurredAt": "2026-12-18T12:49:50.019Z",
+        "source": "AUDIT_LOG",
+        "resourceType": null,
+        "quantity": null
+      }
+    ],
+    "role": "SHELTER_MANAGER",
+    "summary": {
+      "shelters": {
+        "total": 1,
+        "active": 1
+      },
+      "deliveries": {
+        "pending": 0,
+        "claimed": 0,
+        "pickedup": 0,
+        "intransit": 0,
+        "delivered": 0,
+        "failed": 0,
+        "returned": 0,
+        "cancelled": 0
+      }
+    },
+    "records": {
+      "items": [
+        {
+          "id": "SH-105",
+          "name": "Demo West Warming Centre",
+          "area": "West Delhi",
+          "people": 40,
+          "needed": 0,
+          "received": 0,
+          "temp": 10,
+          "risk": "Low",
+          "lat": 28.591,
+          "lng": 77.046,
+          "status": "ACTIVE",
+          "version": 2,
+          "requirementVersion": 1,
+          "riskSource": "STORED_UNVERIFIED",
+          "temperatureSource": "STORED_UNVERIFIED",
+          "requirements": [
+            {
+              "resourceType": "BLANKET",
+              "requiredQuantity": 0,
+              "availableQuantity": 0,
+              "confirmedIncomingQuantity": 0,
+              "physicalShortage": 0,
+              "netUnmetDemand": 0,
+              "commitmentConsistent": true
+            }
+          ],
+          "missingResources": [
+            "JACKET",
+            "SWEATER",
+            "GLOVES",
+            "SOCKS",
+            "OTHER"
+          ],
+          "incomingDeliveryCount": 0,
+          "completedDeliveryCount": 0,
+          "reviewRequired": false
+        }
+      ],
+      "totalCount": 1,
+      "nextCursor": null
+    },
+    "deliveries": {
+      "items": [],
+      "totalCount": 0,
+      "hasMore": false,
+      "directoryEndpoint": "/api/v1/deliveries"
+    },
+    "charts": [
+      {
+        "id": "shelter-shortages",
+        "title": "Current physical and remaining shelter shortages",
+        "basis": "CURRENT_REQUIREMENTS; INCOMING_SUBTRACTED_ONCE",
+        "unit": "RECORDED_CATEGORY_COUNT",
+        "labels": [
+          "Demo West Warming Centre"
+        ],
+        "series": [
+          {
+            "name": "BLANKET physical",
+            "resourceType": "BLANKET",
+            "values": [
+              0
+            ],
+            "knownValues": null
+          },
+          {
+            "name": "BLANKET net",
+            "resourceType": "BLANKET",
+            "values": [
+              0
+            ],
+            "knownValues": null
+          },
+          {
+            "name": "JACKET physical",
+            "resourceType": "JACKET",
+            "values": [
+              null
+            ],
+            "knownValues": null
+          },
+          {
+            "name": "JACKET net",
+            "resourceType": "JACKET",
+            "values": [
+              null
+            ],
+            "knownValues": null
+          },
+          {
+            "name": "SWEATER physical",
+            "resourceType": "SWEATER",
+            "values": [
+              null
+            ],
+            "knownValues": null
+          },
+          {
+            "name": "SWEATER net",
+            "resourceType": "SWEATER",
+            "values": [
+              null
+            ],
+            "knownValues": null
+          },
+          {
+            "name": "GLOVES physical",
+            "resourceType": "GLOVES",
+            "values": [
+              null
+            ],
+            "knownValues": null
+          },
+          {
+            "name": "GLOVES net",
+            "resourceType": "GLOVES",
+            "values": [
+              null
+            ],
+            "knownValues": null
+          },
+          {
+            "name": "SOCKS physical",
+            "resourceType": "SOCKS",
+            "values": [
+              null
+            ],
+            "knownValues": null
+          },
+          {
+            "name": "SOCKS net",
+            "resourceType": "SOCKS",
+            "values": [
+              null
+            ],
+            "knownValues": null
+          },
+          {
+            "name": "OTHER physical",
+            "resourceType": "OTHER",
+            "values": [
+              null
+            ],
+            "knownValues": null
+          },
+          {
+            "name": "OTHER net",
+            "resourceType": "OTHER",
+            "values": [
+              null
+            ],
+            "knownValues": null
+          }
+        ],
+        "period": null,
+        "completeness": "PARTIAL",
+        "warnings": [
+          "Null means missing requirements or commitments requiring review."
+        ]
+      },
+      {
+        "id": "stored-risk-distribution",
+        "title": "Stored shelter risk labels",
+        "basis": "STORED_UNVERIFIED_NOT_LIVE_AI",
+        "unit": "SHELTERS",
+        "labels": [
+          "Critical",
+          "High",
+          "Moderate",
+          "Low"
+        ],
+        "series": [
+          {
+            "name": "Shelters",
+            "resourceType": null,
+            "values": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "knownValues": null
+          }
+        ],
+        "period": null,
+        "completeness": "COMPLETE_WITHIN_SCOPE",
+        "warnings": [
+          "Use /dashboard/ai for assessed winter risk."
+        ]
+      },
+      {
+        "id": "allocation-status",
+        "title": "Current allocation statuses",
+        "basis": "CURRENT_ENTITY_STATE",
+        "unit": "ALLOCATIONS",
+        "labels": [
+          "PROPOSED",
+          "APPROVED",
+          "RESERVED",
+          "IN_TRANSIT",
+          "DELIVERED",
+          "REJECTED",
+          "CANCELLED"
+        ],
+        "series": [
+          {
+            "name": "Allocations",
+            "resourceType": null,
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "knownValues": null
+          }
+        ],
+        "period": null,
+        "completeness": "COMPLETE_WITHIN_SCOPE",
+        "warnings": []
+      },
+      {
+        "id": "delivery-status",
+        "title": "Current delivery statuses",
+        "basis": "CURRENT_ENTITY_STATE",
+        "unit": "DELIVERIES",
+        "labels": [
+          "PENDING",
+          "CLAIMED",
+          "PICKED_UP",
+          "IN_TRANSIT",
+          "DELIVERED",
+          "FAILED",
+          "RETURNED",
+          "CANCELLED"
+        ],
+        "series": [
+          {
+            "name": "Deliveries",
+            "resourceType": null,
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "knownValues": null
+          }
+        ],
+        "period": null,
+        "completeness": "COMPLETE_WITHIN_SCOPE",
+        "warnings": []
+      }
+    ],
+    "ai": {
+      "status": "NOT_REQUESTED",
+      "endpoint": "/api/v1/dashboard/ai"
+    }
+  }
+}

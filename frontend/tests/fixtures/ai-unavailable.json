@@ -1,0 +1,89 @@
+{
+  "success": true,
+  "message": "Read-only reporting data",
+  "data": {
+    "metadata": {
+      "generatedAt": "2026-12-18T12:49:52.019Z",
+      "readStartedAt": "2026-12-18T12:49:51.973Z",
+      "readCompletedAt": "2026-12-18T12:49:52.014Z",
+      "freshness": "CURRENT_MULTI_READ",
+      "transactional": false,
+      "period": {
+        "start": "2026-11-18T18:30:00.000Z",
+        "endExclusive": "2026-12-18T18:30:00.000Z",
+        "timeZone": "Asia/Kolkata",
+        "groupBy": "day",
+        "currentPeriodPartial": true
+      },
+      "dataCompleteness": "PARTIAL",
+      "warnings": [
+        "Individually consistent reads are not an atomic database snapshot.",
+        "Physical units and donor-to-shelter attribution are not recorded.",
+        "Current state metrics are independent of historical reporting dates. Missing event timestamps are not inferred from record creation."
+      ],
+      "isDemo": true
+    },
+    "result": {
+      "availability": "UNAVAILABLE",
+      "checkedAt": "2026-12-18T12:49:52.014Z",
+      "risks": [],
+      "priorityRanking": [],
+      "riskDistribution": {
+        "Critical": 0,
+        "High": 0,
+        "Moderate": 0,
+        "Low": 0,
+        "Unknown": 5
+      },
+      "demands": [],
+      "warnings": [
+        "Some AI operations are unavailable; no missing risk is classified as low."
+      ],
+      "failures": [
+        {
+          "operation": "demand",
+          "code": "AI_UNAVAILABLE"
+        },
+        {
+          "operation": "ranking",
+          "code": "AI_UNAVAILABLE"
+        }
+      ],
+      "suggestedNextActions": [
+        {
+          "action": "Review current shelter shortages",
+          "href": "/api/v1/analytics/shelters"
+        },
+        {
+          "action": "Explicitly request advisory allocation recommendations if authorized",
+          "href": "/api/v1/ai/allocation/recommend"
+        }
+      ],
+      "advisoryOnly": true,
+      "grantsExecutionPermission": false
+    },
+    "alerts": [
+      {
+        "id": "3e434a3ecc034862f46ed1484f6f37782d04fd2f6f7adb5ebeda37b8c151d809",
+        "category": "AI_ENGINE_UNAVAILABLE",
+        "severity": "MEDIUM",
+        "title": "AI intelligence is not fully available",
+        "description": "AI status: UNAVAILABLE. Operational records remain available.",
+        "entity": {
+          "type": "AIService",
+          "id": "configured-service"
+        },
+        "resourceType": null,
+        "nextAction": {
+          "label": "Review the current record",
+          "href": "/api/v1/dashboard/ai"
+        },
+        "occurredAt": null,
+        "sourceUpdatedAt": null,
+        "evaluatedAt": "2026-12-18T12:49:52.019Z",
+        "dataSource": "CONFIGURATION",
+        "freshness": "UNKNOWN"
+      }
+    ]
+  }
+}
