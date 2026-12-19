@@ -66,6 +66,16 @@ def analyze_weather(
         settings.weather_current_cache_ttl if hours is None else settings.weather_forecast_cache_ttl
     )
     age = max(0.0, clock.monotonic() - entry.inserted_at)
+    current_fetched = (entry.current_fetched_at or entry.fetched_at).astimezone(UTC)
+    current_inserted = (
+        entry.current_inserted_at if entry.current_inserted_at is not None else entry.inserted_at
+    )
+    current_age = max(0.0, clock.monotonic() - current_inserted)
+    expires = min(
+        entry.fetched_at.astimezone(UTC) + timedelta(seconds=ttl),
+        current_fetched + timedelta(seconds=settings.weather_current_cache_ttl),
+        observed + timedelta(seconds=settings.weather_observation_max_age_seconds),
+    )
     result = WeatherData(
         latitude=latitude,
         longitude=longitude,
@@ -77,12 +87,18 @@ def analyze_weather(
         weather_code=current.weather_code,
         observed_at=observed,
         analyzed_at=now,
-        fetched_at=entry.fetched_at,
-        expires_at=entry.fetched_at + timedelta(seconds=ttl),
+        fetched_at=entry.fetched_at.astimezone(UTC),
+        expires_at=expires,
         cache_age_seconds=age,
         observation_age_seconds=max(0.0, observation_age),
         current_missing_values=missing_current,
-        is_stale=age >= ttl or observation_age > settings.weather_current_cache_ttl,
+        is_stale=(
+            age >= ttl
+            or current_age >= settings.weather_current_cache_ttl
+            or observation_age >= settings.weather_observation_max_age_seconds
+            or now >= expires
+            or entry.refresh_error is not None
+        ),
         source="SYNTHETIC_FIXTURE" if entry.is_synthetic else "OPEN_METEO",
         is_synthetic=entry.is_synthetic,
         source_metadata=WeatherSource(

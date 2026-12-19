@@ -64,6 +64,7 @@ class OpenMeteoClient:
         self.sleep = sleep
         self.jitter = jitter
         self.is_synthetic = synthetic_fixture
+        self.retry_not_before = 0.0
 
     async def fetch(
         self,
@@ -71,6 +72,8 @@ class OpenMeteoClient:
         longitude: float,
         hours: ForecastHours | None,
     ) -> ProviderWeather:
+        if self.clock.monotonic() < self.retry_not_before:
+            raise WeatherError("WEATHER_RATE_LIMITED")
         params: dict[str, str | int | float] = {
             "latitude": latitude,
             "longitude": longitude,
@@ -100,6 +103,8 @@ class OpenMeteoClient:
     ) -> ProviderWeather:
         deadline = self.clock.monotonic() + self.settings.weather_timeout_seconds
         for attempt in range(self.settings.weather_max_retries + 1):
+            if self.clock.monotonic() < self.retry_not_before:
+                raise WeatherError("WEATHER_RATE_LIMITED")
             retry_after: str | None = None
             try:
                 remaining = deadline - self.clock.monotonic()
@@ -121,6 +126,11 @@ class OpenMeteoClient:
                 if response.status_code not in {408, 425, 429, 500, 502, 503, 504}:
                     raise error
                 retry_after = response.headers.get("retry-after")
+                if response.status_code == 429:
+                    self.retry_not_before = max(
+                        self.retry_not_before,
+                        self.clock.monotonic() + self._retry_after(retry_after),
+                    )
             except httpx.TimeoutException:
                 error = WeatherError("WEATHER_TIMEOUT")
             except httpx.RequestError:

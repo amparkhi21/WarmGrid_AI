@@ -1,6 +1,7 @@
 """Cached weather orchestration with cancellation-safe shared refresh tasks."""
 
 import asyncio
+from dataclasses import replace
 
 from app.core.config import Settings
 from app.core.weather_errors import WeatherError
@@ -72,19 +73,22 @@ class WeatherService:
             hours or 0,
             MEASUREMENT_OPTIONS,
         )
-        ttl = (
-            self.settings.weather_current_cache_ttl
-            if hours is None
-            else (self.settings.weather_forecast_cache_ttl)
-        )
         cached = self.cache.get(key)
-        if cached and self.clock.monotonic() - cached.inserted_at < ttl:
+        if cached:
             try:
                 result = analyze_weather(
                     cached, latitude, longitude, hours, self.settings, self.clock
                 )
-                result.is_cached = True
-                return result
+                # Forecast validity alone cannot establish current observation freshness.
+                attempted = cached.refresh_attempted_at
+                cooling_down = attempted is not None and (
+                    self.clock.monotonic() - attempted
+                    < self.settings.weather_refresh_min_interval_seconds
+                )
+                if not result.is_stale or cooling_down:
+                    result.is_cached = True
+                    result.fallback_reason = cached.refresh_error
+                    return result
             except WeatherError:
                 # A previously valid forecast can cease to cover a later window.
                 pass
@@ -98,7 +102,7 @@ class WeatherService:
             task.add_done_callback(lambda completed: self._completed(key, completed))
         entry, fallback, error = await asyncio.shield(task)
         result = analyze_weather(entry, latitude, longitude, hours, self.settings, self.clock)
-        result.is_cached = joined or fallback
+        result.is_cached = joined or fallback or entry.current_fetched_at is not None
         if fallback:
             result.is_stale = True
             result.fallback_reason = error.code if error is not None else None
@@ -127,15 +131,56 @@ class WeatherService:
                 async with asyncio.timeout(self.settings.weather_timeout_seconds), self.semaphore:
                     if self.provider is None:
                         raise WeatherError("WEATHER_PROVIDER_UNAVAILABLE")
-                    snapshot = await self.provider.fetch(latitude, longitude, hours)
+                    # Keep still-valid hourly data and refresh only the current observation.
+                    reuse_forecast = False
+                    if (
+                        cached
+                        and hours is not None
+                        and (
+                            self.clock.monotonic() - cached.inserted_at
+                            < self.settings.weather_forecast_cache_ttl
+                        )
+                    ):
+                        try:
+                            analyze_weather(
+                                cached, latitude, longitude, hours, self.settings, self.clock
+                            )
+                            reuse_forecast = True
+                        except WeatherError:
+                            pass
+                    snapshot = await self.provider.fetch(
+                        latitude, longitude, None if reuse_forecast else hours
+                    )
                     entry = CacheEntry(
                         snapshot,
                         self.clock.now(),
                         self.clock.monotonic(),
                         self.provider.is_synthetic,
                     )
-                    analyze_weather(entry, latitude, longitude, hours, self.settings, self.clock)
-                    entry = self.cache.put(key, snapshot, self.provider.is_synthetic)
+                    if reuse_forecast:
+                        assert cached is not None
+                        entry = replace(
+                            cached,
+                            snapshot=cached.snapshot.model_copy(
+                                update={"current": snapshot.current}
+                            ),
+                            current_fetched_at=self.clock.now(),
+                            current_inserted_at=self.clock.monotonic(),
+                            refresh_attempted_at=self.clock.monotonic(),
+                            refresh_error=None,
+                        )
+                    analysis = analyze_weather(
+                        entry, latitude, longitude, hours, self.settings, self.clock
+                    )
+                    # Only an already-stale result needs retry throttling. A fresh observation
+                    # near its expiry must still be refreshed immediately when it expires.
+                    entry = replace(
+                        entry,
+                        refresh_attempted_at=(
+                            self.clock.monotonic() if analysis.is_stale else None
+                        ),
+                    )
+                    entry = self.cache.store(key, entry)
                     self.last_success_at = self.clock.monotonic()
                     self.last_attempt_failed = False
                     return entry, False, None
@@ -151,6 +196,14 @@ class WeatherService:
                 except WeatherError:
                     pass
                 else:
+                    cached = self.cache.store(
+                        key,
+                        replace(
+                            cached,
+                            refresh_attempted_at=self.clock.monotonic(),
+                            refresh_error=error.code,
+                        ),
+                    )
                     return cached, True, error
             raise
 

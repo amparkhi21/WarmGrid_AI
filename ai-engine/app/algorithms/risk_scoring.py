@@ -294,7 +294,7 @@ def assess_shelter(
         scores["occupancy"] = clamp_score(percentage)
     else:
         issues.append(QualityIssue(code="MISSING_CAPACITY", message="Shelter capacity is unknown"))
-    stale = weather is not None and weather.is_stale
+    stale = weather is not None and (weather.is_stale or weather.expires_at <= calculated_at)
     synthetic = weather is not None and (
         weather.is_synthetic or weather.source == "SYNTHETIC_FIXTURE"
     )

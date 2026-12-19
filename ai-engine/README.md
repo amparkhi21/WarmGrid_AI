@@ -1,4 +1,8 @@
-# WarmGrid AI Engine — AI Phase 08
+# WarmGrid AI Engine â€” AI Phase 08
+
+Phase 11.5A fixes weather cache freshness without changing API shapes. See
+[AI_PHASE11_5A_REPORT.md](AI_PHASE11_5A_REPORT.md) for diagnosis, verification,
+required backend risk fields and restart instructions.
 
 Stateless FastAPI service with Open-Meteo weather intelligence, health/readiness,
 validated configuration, safe logging/errors and reusable backend-compatible
@@ -307,7 +311,7 @@ Invoke-RestMethod 'http://127.0.0.1:8002/api/v1/weather/batch' `
   -Method Post -ContentType 'application/json' -Body $weatherBatch
 ```
 
-Coordinates must be finite WGS84 values within ±90/±180. `hours` defaults to 24
+Coordinates must be finite WGS84 values within Â±90/Â±180. `hours` defaults to 24
 and accepts only 24 or 48. Batch accepts 1..25 locations with unique, unchanged
 backend shelter IDs. Numeric strings and booleans are rejected in JSON coordinates.
 Unknown request fields, duplicate IDs and invalid requests return safe 422 errors.
@@ -336,7 +340,7 @@ measurements refer to the preceding hour. Past temperatures and partial past
 precipitation intervals are excluded. Ties for coldestTimestamp choose the first.
 Extra provider points cover this alignment, the final interval and stale reuse.
 
-Units: °C, wind km/h, precipitation mm, humidity/probability %, snowfall **cm**.
+Units: Â°C, wind km/h, precipitation mm, humidity/probability %, snowfall **cm**.
 Snow depth is not water-equivalent precipitation and is never silently relabelled.
 No temperature rounding or invented missing measurements are applied.
 
@@ -465,12 +469,12 @@ There are no additional provider clients, database reads or persistence paths.
 
 | Component | Formula/default | Weight |
 | --- | --- | --- |
-| Cold severity | clamp(100 × (20 − temperature) / (20 − (−5)), 0, 100) | 0.35 |
-| Resource shortage | 100 × weighted mean of per-resource net-unmet/required ratios | 0.35 |
-| Vulnerability | 100 × vulnerablePopulation/currentOccupancy; verified 0/0 → 0 | 0.20 |
-| Occupancy pressure | clamp(100 × currentOccupancy/maxCapacity, 0, 100) | 0.10 |
+| Cold severity | clamp(100 Ã— (20 âˆ’ temperature) / (20 âˆ’ (âˆ’5)), 0, 100) | 0.35 |
+| Resource shortage | 100 Ã— weighted mean of per-resource net-unmet/required ratios | 0.35 |
+| Vulnerability | 100 Ã— vulnerablePopulation/currentOccupancy; verified 0/0 â†’ 0 | 0.20 |
+| Occupancy pressure | clamp(100 Ã— currentOccupancy/maxCapacity, 0, 100) | 0.10 |
 
-The final score is the clamped sum of score × weight. Decimal arithmetic retains
+The final score is the clamped sum of score Ã— weight. Decimal arithmetic retains
 precision until display. Scores/contributions display with decimal HALF_UP to two
 places; classification and ranking use displayed values. Final weighting uses
 unrounded components, so rounded contributions may differ from the rounded total
@@ -479,10 +483,10 @@ Warm boundary must exceed cold boundary. Thresholds must strictly increase.
 
 | Displayed score | Classification / backend riskLevel | Recommended action |
 | --- | --- | --- |
-| 0 ≤ score < 30 | LOW / Low | Normal monitoring |
-| 30 ≤ score < 60 | MODERATE / Moderate | Prepare resources |
-| 60 ≤ score < 80 | HIGH / High | Prioritized NGO review |
-| 80 ≤ score ≤ 100 | CRITICAL / Critical | Immediate NGO review |
+| 0 â‰¤ score < 30 | LOW / Low | Normal monitoring |
+| 30 â‰¤ score < 60 | MODERATE / Moderate | Prepare resources |
+| 60 â‰¤ score < 80 | HIGH / High | Prioritized NGO review |
+| 80 â‰¤ score â‰¤ 100 | CRITICAL / Critical | Immediate NGO review |
 
 For example, 79.995 displays as 80.00 and classifies CRITICAL. The required
 90/80/75/90 component example yields 31.50 + 28.00 + 15.00 + 9.00 = **83.50**.
@@ -671,11 +675,11 @@ real, and it never falls back to synthetic weather. Exit codes are 0 passed,
 1 insufficient/invalid data and 2 weather connectivity/rate-limit/timeout blockage.
 
 Pure scoring takes O(R) time/space per shelter, R=6 resource types. Batch incoming
-aggregation plus scoring is O(M + N×R) time, O(N×R) auxiliary space beyond the
+aggregation plus scoring is O(M + NÃ—R) time, O(NÃ—R) auxiliary space beyond the
 validated incoming input, for N shelters and M incoming allocations. Ranking adds
-O(N log N) time and O(N) space. Weather analysis adds O(N×H) work for bounded hourly
+O(N log N) time and O(N) space. Weather analysis adds O(NÃ—H) work for bounded hourly
 windows; provider I/O, retries and the existing process-local cache are separate.
-N≤25 and M≤10,000. Prototype rules, process-local quotas, service authentication,
+Nâ‰¤25 and Mâ‰¤10,000. Prototype rules, process-local quotas, service authentication,
 production load testing and end-to-end Node persistence remain limitations.
 
 ## Resource demand estimation
@@ -707,7 +711,7 @@ physicalShortage = max(0, currentRequired - availableQuantity)
 currentNetDemand = max(0, physicalShortage - confirmedIncoming)
 surplusQuantity = max(0, availableQuantity - currentRequired)
 projectedOccupancy = currentOccupancy + expectedArrivals - expectedDepartures
-policySuggestedRequired = ceil(projectedOccupancy × explicitlyConfiguredPerPerson)
+policySuggestedRequired = ceil(projectedOccupancy Ã— explicitlyConfiguredPerPerson)
 projectedRequired = max(currentRequired, policySuggestedRequired)
 projectedAvailable = availableQuantity  # explicit constant-stock baseline
 projectedPhysicalShortage = max(0, projectedRequired - projectedAvailable)
@@ -770,7 +774,7 @@ zero, net demand is provably zero without fabricating an incoming quantity.
 ## Weather buffers, classifications and demand quality
 
 All weather buffers default to zero. An explicitly configured policy can add
-`ceil(projectedRequired × ratio)` once when any configured cold, wind or temperature-
+`ceil(projectedRequired Ã— ratio)` once when any configured cold, wind or temperature-
 drop trigger is met. Cold uses the risk engine's validated minimum apparent/air
 forecast choice. Wind/drop and full coverage/freshness are retained in riskContext.
 Unknown trigger inputs make the adjustment unavailable unless another known trigger
@@ -919,11 +923,11 @@ and never substitutes synthetic weather. It reports provider blockage separately
 The ordinary suite and both local HTTP modes need no external network. See the
 Phase 04 report for all fifteen scenario results and actual live evidence.
 
-For N≤25 shelters, R=6 resources and M≤10,000 incoming records, incoming indexing
-and current/risk processing take O(M+N×R). Timing and planning add O(M+N×R²) with
-bounded linear policy/update lookups (R=6), and summary takes O(N×R²). Auxiliary
-space is O(M+N×R) because timing provenance is grouped as well as summarized.
-Shared weather work adds bounded O(N×H) analysis and provider I/O. No demand
+For Nâ‰¤25 shelters, R=6 resources and Mâ‰¤10,000 incoming records, incoming indexing
+and current/risk processing take O(M+NÃ—R). Timing and planning add O(M+NÃ—RÂ²) with
+bounded linear policy/update lookups (R=6), and summary takes O(NÃ—RÂ²). Auxiliary
+space is O(M+NÃ—R) because timing provenance is grouped as well as summarized.
+Shared weather work adds bounded O(NÃ—H) analysis and provider I/O. No demand
 history/trend model, stock consumption forecast,
 deployment is implemented. Phase 07 adds advisory reallocation and Phase 08 adds
 the Bedrock adapter and grounded explanations below.

@@ -79,6 +79,10 @@ class Settings(BaseSettings):
     weather_timeout_seconds: float = Field(default=8, ge=0.1, le=60, allow_inf_nan=False)
     weather_max_retries: int = Field(default=2, ge=0, le=4)
     weather_current_cache_ttl: int = Field(default=600, ge=1, le=7200)
+    weather_observation_max_age_seconds: int = Field(
+        default_factory=lambda data: int(data["weather_current_cache_ttl"]), ge=1, le=7200
+    )
+    weather_refresh_min_interval_seconds: int = Field(default=60, ge=1, le=600)
     weather_forecast_cache_ttl: int = Field(default=1800, ge=1, le=7200)
     weather_max_stale_seconds: int = Field(default=7200, ge=1, le=86400)
     weather_max_cache_entries: int = Field(default=500, ge=1, le=5000)
@@ -100,8 +104,13 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def weather_cache_limits(self) -> "Settings":
-        if max(self.weather_current_cache_ttl, self.weather_forecast_cache_ttl) > (
-            self.weather_max_stale_seconds
+        if (
+            max(
+                self.weather_current_cache_ttl,
+                self.weather_forecast_cache_ttl,
+                self.weather_observation_max_age_seconds,
+            )
+            > self.weather_max_stale_seconds
         ):
             raise ValueError("Weather TTLs cannot exceed the maximum cache age")
         return self

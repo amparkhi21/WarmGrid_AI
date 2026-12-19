@@ -4,6 +4,7 @@ from collections import OrderedDict
 from dataclasses import dataclass
 from datetime import datetime
 
+from app.core.weather_errors import WeatherErrorCode
 from app.schemas.weather import ProviderWeather
 from app.utils.clock import Clock
 
@@ -16,6 +17,10 @@ class CacheEntry:
     fetched_at: datetime
     inserted_at: float
     is_synthetic: bool = False
+    current_fetched_at: datetime | None = None
+    current_inserted_at: float | None = None
+    refresh_attempted_at: float | None = None
+    refresh_error: WeatherErrorCode | None = None
 
 
 class WeatherCache:
@@ -42,6 +47,10 @@ class WeatherCache:
         is_synthetic: bool = False,
     ) -> CacheEntry:
         entry = CacheEntry(snapshot, self.clock.now(), self.clock.monotonic(), is_synthetic)
+        return self.store(key, entry)
+
+    def store(self, key: CacheKey, entry: CacheEntry) -> CacheEntry:
+        """Retain component ages when replacing current data or recording failures."""
         # Expiration also frees entries that have not been read recently.
         for old_key in list(self.entries):
             old = self.entries[old_key]
