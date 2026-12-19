@@ -1,0 +1,231 @@
+{
+  "success": true,
+  "message": "AI advisory result",
+  "data": {
+    "result": {
+      "deliveryId": "DL-1",
+      "allocationId": "AL-1",
+      "currentShelterId": "SH-101",
+      "recommendedShelterId": null,
+      "recommendationStatus": "MANUAL_REVIEW_REQUIRED",
+      "resourceType": "BLANKET",
+      "quantity": 80,
+      "deliveryVersion": 2,
+      "allocationVersion": 1,
+      "destinationRevision": null,
+      "originalRequirement": {
+        "originalRequiredQuantity": null,
+        "updatedRequiredQuantity": 180,
+        "availableShelterResources": 0,
+        "incomingIncludingReviewed": 80,
+        "incomingExcludingReviewed": 0,
+        "netDemandExcludingReviewed": 180,
+        "neededPortionOfBundle": 80,
+        "recordedRequirementVersion": null,
+        "currentRequirementVersion": 1,
+        "requirementChanged": null
+      },
+      "rankedAlternatives": [],
+      "excludedCandidates": [],
+      "manualReviewCandidates": [],
+      "distanceOrigin": null,
+      "priorityBreakdown": null,
+      "proposedReassignment": null,
+      "simulation": null,
+      "explanation": "Delivery DL-1, allocation AL-1, 80 BLANKET: MANUAL_REVIEW_REQUIRED. Current destination SH-101: prior required None, updated required 180, available 0, incoming excluding this bundle 0, net demand excluding this bundle 180; requirement revision None -> 1. Review reasons: DEMONSTRATION_MODE_REQUIRED, MISSING_DELIVERY_VERSION_METADATA. Algorithm delivery-reallocation-v1.0.0. Recommendation only; no stock, custody or delivery has changed. NGO_ADMIN authorization and fresh backend transactional validation are required.",
+      "reasons": [
+        "DEMONSTRATION_MODE_REQUIRED",
+        "MISSING_DELIVERY_VERSION_METADATA"
+      ],
+      "warnings": [
+        "Read-only recommendations never authorize or submit a reassignment.",
+        "Whole bundles only; no splitting, warehouse changes or physical receipt is simulated.",
+        "Prototype 0.50/0.30/0.20 weights are not empirically validated or globally optimal.",
+        "Unavailable distance contributes zero proximity for all candidates without reweighting.",
+        "Haversine is approximate great-circle distance, not driving distance or travel time.",
+        "Batch delivery order is delivery ID ascending; temporary commitments are not reservations.",
+        "Node must reload snapshots and revalidate NGO_ADMIN, versions, demand, custody and guards."
+      ],
+      "tradeOffs": [],
+      "manualReviewRequired": true,
+      "requiresAdminApproval": true,
+      "recommendationOnly": true,
+      "grantsExecutionPermission": false,
+      "planningOnly": true,
+      "algorithmVersion": "delivery-reallocation-v1.0.0",
+      "generatedAt": "2026-12-18T11:36:48.831601Z",
+      "snapshotMetadata": {
+        "organizationId": "NGO-DEMO-001",
+        "snapshotGeneratedAt": "2026-12-18T11:36:48.814000Z",
+        "snapshotAgeSeconds": 0.018,
+        "snapshotVersion": "998bf1926e7702dcb8cfb194530a4d2a8aa98f8f07d2007ab62e0d543936c3a6",
+        "weatherSnapshotVersion": "6ef3151db627477a1a2e8e7d19c6038ad732e0dfd55a21f5261d1fb82779c511",
+        "configurationVersion": "1ffd5b5d03e4c9bb3339e8de4e6d07dc9e9eb812f4a223bb05386989f7bea3d8",
+        "demonstrationOnly": false,
+        "planningOnly": true,
+        "commitmentSnapshotComplete": true
+      }
+    },
+    "snapshot": {
+      "generatedAt": "2026-12-18T11:36:48.814Z",
+      "readStartedAt": "2026-12-18T11:36:48.783Z",
+      "fingerprint": "cf33002f257269253f6088b9d6c8e9cf6a354ac30f4baf7f27849cf5e0d76e04",
+      "consistency": "REVALIDATED_MULTI_READ",
+      "transactional": false,
+      "completeness": "COMPLETE_WITHIN_SCOPE",
+      "sourceVersions": {
+        "shelters": [
+          [
+            "SH-101",
+            2
+          ],
+          [
+            "SH-102",
+            2
+          ],
+          [
+            "SH-103",
+            2
+          ],
+          [
+            "SH-104",
+            2
+          ],
+          [
+            "SH-105",
+            3
+          ]
+        ],
+        "centres": [
+          [
+            "CC-1",
+            2
+          ],
+          [
+            "CC-2",
+            2
+          ],
+          [
+            "CC-3",
+            2
+          ]
+        ],
+        "inventory": [
+          [
+            "CC-1_BLANKET",
+            2
+          ],
+          [
+            "CC-1_GLOVES",
+            2
+          ],
+          [
+            "CC-1_JACKET",
+            2
+          ],
+          [
+            "CC-1_OTHER",
+            2
+          ],
+          [
+            "CC-1_SOCKS",
+            2
+          ],
+          [
+            "CC-1_SWEATER",
+            2
+          ],
+          [
+            "CC-2_BLANKET",
+            2
+          ],
+          [
+            "CC-2_GLOVES",
+            2
+          ],
+          [
+            "CC-2_JACKET",
+            2
+          ],
+          [
+            "CC-2_OTHER",
+            2
+          ],
+          [
+            "CC-2_SOCKS",
+            2
+          ],
+          [
+            "CC-2_SWEATER",
+            2
+          ],
+          [
+            "CC-3_BLANKET",
+            2
+          ],
+          [
+            "CC-3_GLOVES",
+            2
+          ],
+          [
+            "CC-3_JACKET",
+            2
+          ],
+          [
+            "CC-3_OTHER",
+            2
+          ],
+          [
+            "CC-3_SOCKS",
+            2
+          ],
+          [
+            "CC-3_SWEATER",
+            2
+          ]
+        ],
+        "allocations": [
+          [
+            "AL-1",
+            1
+          ],
+          [
+            "AL-2",
+            1
+          ],
+          [
+            "AL-3",
+            1
+          ],
+          [
+            "AL-4",
+            1
+          ]
+        ],
+        "deliveries": [
+          [
+            "DL-1",
+            2
+          ],
+          [
+            "DL-2",
+            2
+          ],
+          [
+            "DL-3",
+            1
+          ],
+          [
+            "DL-4",
+            1
+          ]
+        ]
+      },
+      "warnings": [
+        "Reads are individually consistent, not an atomic database snapshot.",
+        "Quantities are individual resource units; donation pledges are not stock."
+      ],
+      "dataCompleteness": "COMPLETE"
+    }
+  }
+}

@@ -1,0 +1,983 @@
+{
+  "success": true,
+  "message": "Read-only reporting data",
+  "data": {
+    "metadata": {
+      "generatedAt": "2026-12-18T12:49:50.823Z",
+      "readStartedAt": "2026-12-18T12:49:50.696Z",
+      "readCompletedAt": "2026-12-18T12:49:50.823Z",
+      "freshness": "CURRENT_MULTI_READ",
+      "transactional": false,
+      "period": {
+        "start": "2026-11-18T18:30:00.000Z",
+        "endExclusive": "2026-12-18T18:30:00.000Z",
+        "timeZone": "Asia/Kolkata",
+        "groupBy": "day",
+        "currentPeriodPartial": true
+      },
+      "dataCompleteness": "PARTIAL",
+      "warnings": [
+        "Individually consistent reads are not an atomic database snapshot.",
+        "Physical units and donor-to-shelter attribution are not recorded.",
+        "Current state metrics are independent of historical reporting dates. Missing event timestamps are not inferred from record creation."
+      ],
+      "isDemo": true
+    },
+    "result": {
+      "resources": [
+        {
+          "resourceType": "BLANKET",
+          "unit": "RECORDED_CATEGORY_COUNT",
+          "required": 540,
+          "fulfilled": 70,
+          "confirmedIncoming": 140,
+          "physicalShortage": 470,
+          "outstandingDemand": 330,
+          "missingShelterCount": 0,
+          "fulfilment": {
+            "value": 12.96,
+            "numerator": 70,
+            "denominator": 540,
+            "unit": "PERCENT",
+            "basis": "CAPPED_PHYSICAL_AVAILABILITY_DIVIDED_BY_CURRENT_REQUIRED",
+            "reason": null,
+            "completeness": "COMPLETE_WITHIN_SCOPE",
+            "excludedCount": 0
+          },
+          "shelterCoverage": {
+            "value": 0,
+            "numerator": 0,
+            "denominator": 4,
+            "unit": "PERCENT",
+            "basis": "ACTIVE_SHELTERS_WITH_KNOWN_POSITIVE_RESOURCE_REQUIREMENT",
+            "reason": null,
+            "completeness": "COMPLETE_WITHIN_SCOPE",
+            "excludedCount": 0
+          }
+        },
+        {
+          "resourceType": "JACKET",
+          "unit": "RECORDED_CATEGORY_COUNT",
+          "required": 0,
+          "fulfilled": 0,
+          "confirmedIncoming": 0,
+          "physicalShortage": 0,
+          "outstandingDemand": 0,
+          "missingShelterCount": 5,
+          "fulfilment": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "unit": "PERCENT",
+            "basis": "CAPPED_PHYSICAL_AVAILABILITY_DIVIDED_BY_CURRENT_REQUIRED",
+            "reason": "MISSING_RESOURCE_REQUIREMENTS",
+            "completeness": "UNAVAILABLE",
+            "excludedCount": 0
+          },
+          "shelterCoverage": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "unit": "PERCENT",
+            "basis": "ACTIVE_SHELTERS_WITH_KNOWN_POSITIVE_RESOURCE_REQUIREMENT",
+            "reason": "MISSING_RESOURCE_REQUIREMENTS",
+            "completeness": "UNAVAILABLE",
+            "excludedCount": 0
+          }
+        },
+        {
+          "resourceType": "SWEATER",
+          "unit": "RECORDED_CATEGORY_COUNT",
+          "required": 0,
+          "fulfilled": 0,
+          "confirmedIncoming": 0,
+          "physicalShortage": 0,
+          "outstandingDemand": 0,
+          "missingShelterCount": 5,
+          "fulfilment": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "unit": "PERCENT",
+            "basis": "CAPPED_PHYSICAL_AVAILABILITY_DIVIDED_BY_CURRENT_REQUIRED",
+            "reason": "MISSING_RESOURCE_REQUIREMENTS",
+            "completeness": "UNAVAILABLE",
+            "excludedCount": 0
+          },
+          "shelterCoverage": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "unit": "PERCENT",
+            "basis": "ACTIVE_SHELTERS_WITH_KNOWN_POSITIVE_RESOURCE_REQUIREMENT",
+            "reason": "MISSING_RESOURCE_REQUIREMENTS",
+            "completeness": "UNAVAILABLE",
+            "excludedCount": 0
+          }
+        },
+        {
+          "resourceType": "GLOVES",
+          "unit": "RECORDED_CATEGORY_COUNT",
+          "required": 0,
+          "fulfilled": 0,
+          "confirmedIncoming": 0,
+          "physicalShortage": 0,
+          "outstandingDemand": 0,
+          "missingShelterCount": 5,
+          "fulfilment": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "unit": "PERCENT",
+            "basis": "CAPPED_PHYSICAL_AVAILABILITY_DIVIDED_BY_CURRENT_REQUIRED",
+            "reason": "MISSING_RESOURCE_REQUIREMENTS",
+            "completeness": "UNAVAILABLE",
+            "excludedCount": 0
+          },
+          "shelterCoverage": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "unit": "PERCENT",
+            "basis": "ACTIVE_SHELTERS_WITH_KNOWN_POSITIVE_RESOURCE_REQUIREMENT",
+            "reason": "MISSING_RESOURCE_REQUIREMENTS",
+            "completeness": "UNAVAILABLE",
+            "excludedCount": 0
+          }
+        },
+        {
+          "resourceType": "SOCKS",
+          "unit": "RECORDED_CATEGORY_COUNT",
+          "required": 0,
+          "fulfilled": 0,
+          "confirmedIncoming": 0,
+          "physicalShortage": 0,
+          "outstandingDemand": 0,
+          "missingShelterCount": 5,
+          "fulfilment": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "unit": "PERCENT",
+            "basis": "CAPPED_PHYSICAL_AVAILABILITY_DIVIDED_BY_CURRENT_REQUIRED",
+            "reason": "MISSING_RESOURCE_REQUIREMENTS",
+            "completeness": "UNAVAILABLE",
+            "excludedCount": 0
+          },
+          "shelterCoverage": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "unit": "PERCENT",
+            "basis": "ACTIVE_SHELTERS_WITH_KNOWN_POSITIVE_RESOURCE_REQUIREMENT",
+            "reason": "MISSING_RESOURCE_REQUIREMENTS",
+            "completeness": "UNAVAILABLE",
+            "excludedCount": 0
+          }
+        },
+        {
+          "resourceType": "OTHER",
+          "unit": "RECORDED_CATEGORY_COUNT",
+          "required": 0,
+          "fulfilled": 0,
+          "confirmedIncoming": 0,
+          "physicalShortage": 0,
+          "outstandingDemand": 0,
+          "missingShelterCount": 5,
+          "fulfilment": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "unit": "PERCENT",
+            "basis": "CAPPED_PHYSICAL_AVAILABILITY_DIVIDED_BY_CURRENT_REQUIRED",
+            "reason": "OTHER_UNIT_COMPATIBILITY_UNKNOWN",
+            "completeness": "UNAVAILABLE",
+            "excludedCount": 0
+          },
+          "shelterCoverage": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "unit": "PERCENT",
+            "basis": "ACTIVE_SHELTERS_WITH_KNOWN_POSITIVE_RESOURCE_REQUIREMENT",
+            "reason": "OTHER_UNIT_COMPATIBILITY_UNKNOWN",
+            "completeness": "UNAVAILABLE",
+            "excludedCount": 0
+          }
+        }
+      ],
+      "distributed": {
+        "available": true,
+        "reason": null,
+        "totals": {
+          "received": 1270,
+          "available": 1060,
+          "reserved": 80,
+          "inTransit": 60,
+          "distributed": 70
+        },
+        "freelyAvailable": 1060,
+        "byResource": [
+          {
+            "resourceType": "BLANKET",
+            "unit": "RECORDED_CATEGORY_COUNT",
+            "totals": {
+              "received": 820,
+              "available": 610,
+              "reserved": 80,
+              "inTransit": 60,
+              "distributed": 70
+            },
+            "bucketCount": 3,
+            "distributionRate": {
+              "value": 8.54,
+              "numerator": 70,
+              "denominator": 820,
+              "unit": "PERCENT",
+              "basis": "CURRENT_INVENTORY_DISTRIBUTED_DIVIDED_BY_RECEIVED",
+              "reason": null,
+              "completeness": "COMPLETE_WITHIN_SCOPE",
+              "excludedCount": 0
+            }
+          },
+          {
+            "resourceType": "JACKET",
+            "unit": "RECORDED_CATEGORY_COUNT",
+            "totals": {
+              "received": 110,
+              "available": 110,
+              "reserved": 0,
+              "inTransit": 0,
+              "distributed": 0
+            },
+            "bucketCount": 3,
+            "distributionRate": {
+              "value": 0,
+              "numerator": 0,
+              "denominator": 110,
+              "unit": "PERCENT",
+              "basis": "CURRENT_INVENTORY_DISTRIBUTED_DIVIDED_BY_RECEIVED",
+              "reason": null,
+              "completeness": "COMPLETE_WITHIN_SCOPE",
+              "excludedCount": 0
+            }
+          },
+          {
+            "resourceType": "SWEATER",
+            "unit": "RECORDED_CATEGORY_COUNT",
+            "totals": {
+              "received": 80,
+              "available": 80,
+              "reserved": 0,
+              "inTransit": 0,
+              "distributed": 0
+            },
+            "bucketCount": 3,
+            "distributionRate": {
+              "value": 0,
+              "numerator": 0,
+              "denominator": 80,
+              "unit": "PERCENT",
+              "basis": "CURRENT_INVENTORY_DISTRIBUTED_DIVIDED_BY_RECEIVED",
+              "reason": null,
+              "completeness": "COMPLETE_WITHIN_SCOPE",
+              "excludedCount": 0
+            }
+          },
+          {
+            "resourceType": "GLOVES",
+            "unit": "RECORDED_CATEGORY_COUNT",
+            "totals": {
+              "received": 100,
+              "available": 100,
+              "reserved": 0,
+              "inTransit": 0,
+              "distributed": 0
+            },
+            "bucketCount": 3,
+            "distributionRate": {
+              "value": 0,
+              "numerator": 0,
+              "denominator": 100,
+              "unit": "PERCENT",
+              "basis": "CURRENT_INVENTORY_DISTRIBUTED_DIVIDED_BY_RECEIVED",
+              "reason": null,
+              "completeness": "COMPLETE_WITHIN_SCOPE",
+              "excludedCount": 0
+            }
+          },
+          {
+            "resourceType": "SOCKS",
+            "unit": "RECORDED_CATEGORY_COUNT",
+            "totals": {
+              "received": 120,
+              "available": 120,
+              "reserved": 0,
+              "inTransit": 0,
+              "distributed": 0
+            },
+            "bucketCount": 3,
+            "distributionRate": {
+              "value": 0,
+              "numerator": 0,
+              "denominator": 120,
+              "unit": "PERCENT",
+              "basis": "CURRENT_INVENTORY_DISTRIBUTED_DIVIDED_BY_RECEIVED",
+              "reason": null,
+              "completeness": "COMPLETE_WITHIN_SCOPE",
+              "excludedCount": 0
+            }
+          },
+          {
+            "resourceType": "OTHER",
+            "unit": "RECORDED_CATEGORY_COUNT",
+            "totals": {
+              "received": 40,
+              "available": 40,
+              "reserved": 0,
+              "inTransit": 0,
+              "distributed": 0
+            },
+            "bucketCount": 3,
+            "distributionRate": {
+              "value": null,
+              "numerator": 0,
+              "denominator": 40,
+              "unit": "PERCENT",
+              "basis": "CURRENT_INVENTORY_DISTRIBUTED_DIVIDED_BY_RECEIVED",
+              "reason": "OTHER_UNIT_COMPATIBILITY_UNKNOWN",
+              "completeness": "UNAVAILABLE",
+              "excludedCount": 0
+            }
+          }
+        ],
+        "buckets": [
+          {
+            "inventoryId": "CC-1_BLANKET",
+            "centreId": "CC-1",
+            "resourceType": "BLANKET",
+            "status": "ACTIVE",
+            "version": 1,
+            "totals": {
+              "received": 500,
+              "available": 390,
+              "reserved": 80,
+              "inTransit": 0,
+              "distributed": 30
+            },
+            "lowStockThreshold": 10,
+            "lowStock": false
+          },
+          {
+            "inventoryId": "CC-1_GLOVES",
+            "centreId": "CC-1",
+            "resourceType": "GLOVES",
+            "status": "ACTIVE",
+            "version": 1,
+            "totals": {
+              "received": 0,
+              "available": 0,
+              "reserved": 0,
+              "inTransit": 0,
+              "distributed": 0
+            },
+            "lowStockThreshold": 10,
+            "lowStock": true
+          },
+          {
+            "inventoryId": "CC-1_JACKET",
+            "centreId": "CC-1",
+            "resourceType": "JACKET",
+            "status": "ACTIVE",
+            "version": 1,
+            "totals": {
+              "received": 60,
+              "available": 60,
+              "reserved": 0,
+              "inTransit": 0,
+              "distributed": 0
+            },
+            "lowStockThreshold": 10,
+            "lowStock": false
+          },
+          {
+            "inventoryId": "CC-1_OTHER",
+            "centreId": "CC-1",
+            "resourceType": "OTHER",
+            "status": "ACTIVE",
+            "version": 1,
+            "totals": {
+              "received": 0,
+              "available": 0,
+              "reserved": 0,
+              "inTransit": 0,
+              "distributed": 0
+            },
+            "lowStockThreshold": 10,
+            "lowStock": true
+          },
+          {
+            "inventoryId": "CC-1_SOCKS",
+            "centreId": "CC-1",
+            "resourceType": "SOCKS",
+            "status": "ACTIVE",
+            "version": 1,
+            "totals": {
+              "received": 120,
+              "available": 120,
+              "reserved": 0,
+              "inTransit": 0,
+              "distributed": 0
+            },
+            "lowStockThreshold": 10,
+            "lowStock": false
+          },
+          {
+            "inventoryId": "CC-1_SWEATER",
+            "centreId": "CC-1",
+            "resourceType": "SWEATER",
+            "status": "ACTIVE",
+            "version": 1,
+            "totals": {
+              "received": 0,
+              "available": 0,
+              "reserved": 0,
+              "inTransit": 0,
+              "distributed": 0
+            },
+            "lowStockThreshold": 10,
+            "lowStock": true
+          },
+          {
+            "inventoryId": "CC-2_BLANKET",
+            "centreId": "CC-2",
+            "resourceType": "BLANKET",
+            "status": "ACTIVE",
+            "version": 1,
+            "totals": {
+              "received": 200,
+              "available": 140,
+              "reserved": 0,
+              "inTransit": 60,
+              "distributed": 0
+            },
+            "lowStockThreshold": 10,
+            "lowStock": false
+          },
+          {
+            "inventoryId": "CC-2_GLOVES",
+            "centreId": "CC-2",
+            "resourceType": "GLOVES",
+            "status": "ACTIVE",
+            "version": 1,
+            "totals": {
+              "received": 0,
+              "available": 0,
+              "reserved": 0,
+              "inTransit": 0,
+              "distributed": 0
+            },
+            "lowStockThreshold": 10,
+            "lowStock": true
+          },
+          {
+            "inventoryId": "CC-2_JACKET",
+            "centreId": "CC-2",
+            "resourceType": "JACKET",
+            "status": "ACTIVE",
+            "version": 1,
+            "totals": {
+              "received": 0,
+              "available": 0,
+              "reserved": 0,
+              "inTransit": 0,
+              "distributed": 0
+            },
+            "lowStockThreshold": 10,
+            "lowStock": true
+          },
+          {
+            "inventoryId": "CC-2_OTHER",
+            "centreId": "CC-2",
+            "resourceType": "OTHER",
+            "status": "ACTIVE",
+            "version": 1,
+            "totals": {
+              "received": 40,
+              "available": 40,
+              "reserved": 0,
+              "inTransit": 0,
+              "distributed": 0
+            },
+            "lowStockThreshold": 10,
+            "lowStock": false
+          },
+          {
+            "inventoryId": "CC-2_SOCKS",
+            "centreId": "CC-2",
+            "resourceType": "SOCKS",
+            "status": "ACTIVE",
+            "version": 1,
+            "totals": {
+              "received": 0,
+              "available": 0,
+              "reserved": 0,
+              "inTransit": 0,
+              "distributed": 0
+            },
+            "lowStockThreshold": 10,
+            "lowStock": true
+          },
+          {
+            "inventoryId": "CC-2_SWEATER",
+            "centreId": "CC-2",
+            "resourceType": "SWEATER",
+            "status": "ACTIVE",
+            "version": 1,
+            "totals": {
+              "received": 80,
+              "available": 80,
+              "reserved": 0,
+              "inTransit": 0,
+              "distributed": 0
+            },
+            "lowStockThreshold": 10,
+            "lowStock": false
+          },
+          {
+            "inventoryId": "CC-3_BLANKET",
+            "centreId": "CC-3",
+            "resourceType": "BLANKET",
+            "status": "ACTIVE",
+            "version": 1,
+            "totals": {
+              "received": 120,
+              "available": 80,
+              "reserved": 0,
+              "inTransit": 0,
+              "distributed": 40
+            },
+            "lowStockThreshold": 10,
+            "lowStock": false
+          },
+          {
+            "inventoryId": "CC-3_GLOVES",
+            "centreId": "CC-3",
+            "resourceType": "GLOVES",
+            "status": "ACTIVE",
+            "version": 1,
+            "totals": {
+              "received": 100,
+              "available": 100,
+              "reserved": 0,
+              "inTransit": 0,
+              "distributed": 0
+            },
+            "lowStockThreshold": 10,
+            "lowStock": false
+          },
+          {
+            "inventoryId": "CC-3_JACKET",
+            "centreId": "CC-3",
+            "resourceType": "JACKET",
+            "status": "ACTIVE",
+            "version": 1,
+            "totals": {
+              "received": 50,
+              "available": 50,
+              "reserved": 0,
+              "inTransit": 0,
+              "distributed": 0
+            },
+            "lowStockThreshold": 10,
+            "lowStock": false
+          },
+          {
+            "inventoryId": "CC-3_OTHER",
+            "centreId": "CC-3",
+            "resourceType": "OTHER",
+            "status": "ACTIVE",
+            "version": 1,
+            "totals": {
+              "received": 0,
+              "available": 0,
+              "reserved": 0,
+              "inTransit": 0,
+              "distributed": 0
+            },
+            "lowStockThreshold": 10,
+            "lowStock": true
+          },
+          {
+            "inventoryId": "CC-3_SOCKS",
+            "centreId": "CC-3",
+            "resourceType": "SOCKS",
+            "status": "ACTIVE",
+            "version": 1,
+            "totals": {
+              "received": 0,
+              "available": 0,
+              "reserved": 0,
+              "inTransit": 0,
+              "distributed": 0
+            },
+            "lowStockThreshold": 10,
+            "lowStock": true
+          },
+          {
+            "inventoryId": "CC-3_SWEATER",
+            "centreId": "CC-3",
+            "resourceType": "SWEATER",
+            "status": "ACTIVE",
+            "version": 1,
+            "totals": {
+              "received": 0,
+              "available": 0,
+              "reserved": 0,
+              "inTransit": 0,
+              "distributed": 0
+            },
+            "lowStockThreshold": 10,
+            "lowStock": true
+          }
+        ]
+      },
+      "deliverySuccessRate": {
+        "value": 100,
+        "numerator": 2,
+        "denominator": 2,
+        "unit": "PERCENT",
+        "basis": "CURRENT_DELIVERED_DIVIDED_BY_DELIVERED_PLUS_RETURNED; FAILED_RETAINS_CUSTODY; CANCELLED_EXCLUDED",
+        "reason": null,
+        "completeness": "COMPLETE_WITHIN_SCOPE",
+        "excludedCount": 0
+      },
+      "averageDeliveryDuration": {
+        "value": null,
+        "numerator": null,
+        "denominator": null,
+        "unit": "MILLISECONDS",
+        "basis": "RECORDED_PICKUP_TO_DELIVERY_FOR_COMPLETIONS_IN_PERIOD",
+        "reason": "MISSING_OR_INVALID_DELIVERY_TIMESTAMPS",
+        "completeness": "UNAVAILABLE",
+        "excludedCount": 2
+      },
+      "donationReceiptRate": {
+        "value": 90.91,
+        "numerator": 10,
+        "denominator": 11,
+        "unit": "PERCENT",
+        "basis": "CURRENT_RECEIVED_DIVIDED_BY_NON_CANCELLED_DONATIONS",
+        "reason": null,
+        "completeness": "COMPLETE_WITHIN_SCOPE",
+        "excludedCount": 0
+      }
+    },
+    "charts": [
+      {
+        "id": "inventory-distribution",
+        "title": "Current inventory accounting",
+        "basis": "CURRENT_INVENTORY",
+        "unit": "RECORDED_CATEGORY_COUNT",
+        "labels": [
+          "Available",
+          "Reserved",
+          "In transit",
+          "Distributed"
+        ],
+        "series": [
+          {
+            "name": "BLANKET",
+            "resourceType": "BLANKET",
+            "values": [
+              610,
+              80,
+              60,
+              70
+            ],
+            "knownValues": null
+          },
+          {
+            "name": "JACKET",
+            "resourceType": "JACKET",
+            "values": [
+              110,
+              0,
+              0,
+              0
+            ],
+            "knownValues": null
+          },
+          {
+            "name": "SWEATER",
+            "resourceType": "SWEATER",
+            "values": [
+              80,
+              0,
+              0,
+              0
+            ],
+            "knownValues": null
+          },
+          {
+            "name": "GLOVES",
+            "resourceType": "GLOVES",
+            "values": [
+              100,
+              0,
+              0,
+              0
+            ],
+            "knownValues": null
+          },
+          {
+            "name": "SOCKS",
+            "resourceType": "SOCKS",
+            "values": [
+              120,
+              0,
+              0,
+              0
+            ],
+            "knownValues": null
+          },
+          {
+            "name": "OTHER",
+            "resourceType": "OTHER",
+            "values": [
+              40,
+              0,
+              0,
+              0
+            ],
+            "knownValues": null
+          }
+        ],
+        "period": null,
+        "completeness": "COMPLETE_WITHIN_SCOPE",
+        "warnings": [
+          "Compare quantities only within a compatible resource category."
+        ]
+      },
+      {
+        "id": "demand-versus-supply",
+        "title": "Current demand and freely available supply",
+        "basis": "CURRENT_RECORDED_REQUIREMENTS_AND_ACTIVE_STOCK",
+        "unit": "RECORDED_CATEGORY_COUNT",
+        "labels": [
+          "BLANKET",
+          "JACKET",
+          "SWEATER",
+          "GLOVES",
+          "SOCKS",
+          "OTHER"
+        ],
+        "series": [
+          {
+            "name": "Net unmet demand",
+            "resourceType": null,
+            "values": [
+              330,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "knownValues": [
+              330,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Available supply",
+            "resourceType": null,
+            "values": [
+              610,
+              110,
+              80,
+              100,
+              120,
+              40
+            ],
+            "knownValues": null
+          }
+        ],
+        "period": null,
+        "completeness": "PARTIAL",
+        "warnings": [
+          "Missing resource requirements remain unknown.",
+          "Centre-filtered demand cannot be attributed to one source centre."
+        ]
+      },
+      {
+        "id": "shelter-shortages",
+        "title": "Current physical and remaining shelter shortages",
+        "basis": "CURRENT_REQUIREMENTS; INCOMING_SUBTRACTED_ONCE",
+        "unit": "RECORDED_CATEGORY_COUNT",
+        "labels": [
+          "Demo North River Shelter",
+          "Demo Old Gate Shelter",
+          "Demo Garden Shelter",
+          "Demo South Haven",
+          "Demo West Warming Centre"
+        ],
+        "series": [
+          {
+            "name": "BLANKET physical",
+            "resourceType": "BLANKET",
+            "values": [
+              180,
+              145,
+              80,
+              65,
+              0
+            ],
+            "knownValues": null
+          },
+          {
+            "name": "BLANKET net",
+            "resourceType": "BLANKET",
+            "values": [
+              100,
+              85,
+              80,
+              65,
+              0
+            ],
+            "knownValues": null
+          },
+          {
+            "name": "JACKET physical",
+            "resourceType": "JACKET",
+            "values": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "knownValues": null
+          },
+          {
+            "name": "JACKET net",
+            "resourceType": "JACKET",
+            "values": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "knownValues": null
+          },
+          {
+            "name": "SWEATER physical",
+            "resourceType": "SWEATER",
+            "values": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "knownValues": null
+          },
+          {
+            "name": "SWEATER net",
+            "resourceType": "SWEATER",
+            "values": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "knownValues": null
+          },
+          {
+            "name": "GLOVES physical",
+            "resourceType": "GLOVES",
+            "values": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "knownValues": null
+          },
+          {
+            "name": "GLOVES net",
+            "resourceType": "GLOVES",
+            "values": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "knownValues": null
+          },
+          {
+            "name": "SOCKS physical",
+            "resourceType": "SOCKS",
+            "values": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "knownValues": null
+          },
+          {
+            "name": "SOCKS net",
+            "resourceType": "SOCKS",
+            "values": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "knownValues": null
+          },
+          {
+            "name": "OTHER physical",
+            "resourceType": "OTHER",
+            "values": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "knownValues": null
+          },
+          {
+            "name": "OTHER net",
+            "resourceType": "OTHER",
+            "values": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "knownValues": null
+          }
+        ],
+        "period": null,
+        "completeness": "PARTIAL",
+        "warnings": [
+          "Null means missing requirements or commitments requiring review."
+        ]
+      }
+    ]
+  }
+}

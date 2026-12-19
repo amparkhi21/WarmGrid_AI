@@ -1,0 +1,1523 @@
+{
+  "success": true,
+  "message": "AI advisory result",
+  "data": {
+    "result": {
+      "ranked": [
+        {
+          "position": 1,
+          "assessment": {
+            "shelterId": "SH-104",
+            "organizationId": "NGO-DEMO-001",
+            "shelterName": "Demo South Haven",
+            "shelterStatus": "ACTIVE",
+            "shelterVersion": 2,
+            "requirementVersion": 1,
+            "riskScore": 50.67,
+            "classification": "MODERATE",
+            "riskLevel": "Moderate",
+            "components": {
+              "temperature": {
+                "score": 50.4,
+                "weight": 0.35,
+                "weightedContribution": 17.64,
+                "explanation": "MINIMUM_FORECAST_APPARENT: 7.4 Celsius"
+              },
+              "shortage": {
+                "score": 68.42,
+                "weight": 0.35,
+                "weightedContribution": 23.95,
+                "explanation": "BLANKET net unmet 65/95"
+              },
+              "vulnerability": {
+                "score": 21.05,
+                "weight": 0.2,
+                "weightedContribution": 4.21,
+                "explanation": "Aggregate vulnerable count 20; occupancy 95"
+              },
+              "occupancy": {
+                "score": 48.72,
+                "weight": 0.1,
+                "weightedContribution": 4.87,
+                "explanation": "Occupancy 95; capacity 195; percentage 48.72"
+              }
+            },
+            "resourceShortages": [
+              {
+                "resourceType": "BLANKET",
+                "requirementSource": "EXPLICIT",
+                "requiredQuantity": 95,
+                "availableQuantity": 30,
+                "confirmedIncomingQuantity": 0,
+                "incomingSource": "ALLOCATION_PROVENANCE",
+                "physicalShortage": 65,
+                "netUnmetDemand": 65,
+                "shortageRatio": 0.6842105263157895,
+                "shortageScore": 68.42,
+                "configuredWeight": 1,
+                "normalizedWeight": 1,
+                "includedInWeightedMean": true,
+                "issues": []
+              },
+              {
+                "resourceType": "JACKET",
+                "requirementSource": "EXPLICIT",
+                "requiredQuantity": 0,
+                "availableQuantity": 0,
+                "confirmedIncomingQuantity": 0,
+                "incomingSource": "ALLOCATION_PROVENANCE",
+                "physicalShortage": 0,
+                "netUnmetDemand": 0,
+                "shortageRatio": 0,
+                "shortageScore": 0,
+                "configuredWeight": 1,
+                "normalizedWeight": 0,
+                "includedInWeightedMean": false,
+                "issues": []
+              },
+              {
+                "resourceType": "SWEATER",
+                "requirementSource": "EXPLICIT",
+                "requiredQuantity": 0,
+                "availableQuantity": 0,
+                "confirmedIncomingQuantity": 0,
+                "incomingSource": "ALLOCATION_PROVENANCE",
+                "physicalShortage": 0,
+                "netUnmetDemand": 0,
+                "shortageRatio": 0,
+                "shortageScore": 0,
+                "configuredWeight": 1,
+                "normalizedWeight": 0,
+                "includedInWeightedMean": false,
+                "issues": []
+              },
+              {
+                "resourceType": "GLOVES",
+                "requirementSource": "EXPLICIT",
+                "requiredQuantity": 0,
+                "availableQuantity": 0,
+                "confirmedIncomingQuantity": 0,
+                "incomingSource": "ALLOCATION_PROVENANCE",
+                "physicalShortage": 0,
+                "netUnmetDemand": 0,
+                "shortageRatio": 0,
+                "shortageScore": 0,
+                "configuredWeight": 1,
+                "normalizedWeight": 0,
+                "includedInWeightedMean": false,
+                "issues": []
+              },
+              {
+                "resourceType": "SOCKS",
+                "requirementSource": "EXPLICIT",
+                "requiredQuantity": 0,
+                "availableQuantity": 0,
+                "confirmedIncomingQuantity": 0,
+                "incomingSource": "ALLOCATION_PROVENANCE",
+                "physicalShortage": 0,
+                "netUnmetDemand": 0,
+                "shortageRatio": 0,
+                "shortageScore": 0,
+                "configuredWeight": 1,
+                "normalizedWeight": 0,
+                "includedInWeightedMean": false,
+                "issues": []
+              },
+              {
+                "resourceType": "OTHER",
+                "requirementSource": "EXPLICIT",
+                "requiredQuantity": 0,
+                "availableQuantity": 0,
+                "confirmedIncomingQuantity": 0,
+                "incomingSource": "ALLOCATION_PROVENANCE",
+                "physicalShortage": 0,
+                "netUnmetDemand": 0,
+                "shortageRatio": 0,
+                "shortageScore": 0,
+                "configuredWeight": 1,
+                "normalizedWeight": 0,
+                "includedInWeightedMean": false,
+                "issues": []
+              }
+            ],
+            "occupancy": {
+              "currentOccupancy": 95,
+              "capacity": 195,
+              "occupancyPercentage": 48.72,
+              "isOverCapacity": false,
+              "excessPopulation": 0
+            },
+            "weather": {
+              "latitude": 28.529,
+              "longitude": 77.287,
+              "currentTemperature": 16.2,
+              "apparentTemperature": 14.9,
+              "humidity": 62,
+              "currentWindSpeed": 6.1,
+              "currentPrecipitation": 0,
+              "weatherCode": 0,
+              "observedAt": "2026-12-18T11:30:00Z",
+              "analyzedAt": "2026-12-18T11:36:46.526375Z",
+              "fetchedAt": "2026-12-18T11:36:46.526297Z",
+              "expiresAt": "2026-12-18T12:06:46.526297Z",
+              "cacheAgeSeconds": 0.000085500068962574,
+              "observationAgeSeconds": 406.526375,
+              "currentMissingValues": [],
+              "source": "OPEN_METEO",
+              "sourceMetadata": {
+                "name": "Open-Meteo",
+                "attributionUrl": "https://open-meteo.com/",
+                "documentationUrl": "https://open-meteo.com/en/docs",
+                "providerLatitude": 28.50615,
+                "providerLongitude": 77.30375,
+                "timezone": "UTC",
+                "currentIntervalSeconds": 900
+              },
+              "units": {
+                "temperature": "°C",
+                "windSpeed": "km/h",
+                "precipitation": "mm",
+                "snowfall": "cm",
+                "humidity": "%",
+                "precipitationProbability": "%",
+                "timestamps": "UTC"
+              },
+              "isSynthetic": false,
+              "isCached": false,
+              "isStale": false,
+              "fallbackReason": null,
+              "forecastHours": 24,
+              "windowStart": "2026-12-18T12:00:00Z",
+              "windowEnd": "2026-12-19T12:00:00Z",
+              "minimumTemperature": 9.3,
+              "maximumTemperature": 20.1,
+              "averageTemperature": 13.695833333333333,
+              "minimumApparentTemperature": 7.4,
+              "maximumWindSpeed": 7.7,
+              "averageHumidity": 71.33333333333333,
+              "totalPrecipitation": 0,
+              "maximumPrecipitationProbability": 0,
+              "totalSnowfall": 0,
+              "coldestTimestamp": "2026-12-19T02:00:00Z",
+              "temperatureDrop": 6.899999999999999,
+              "coverage": {
+                "expectedHours": 24,
+                "presentHours": 24,
+                "missingTimestamps": [],
+                "metrics": {
+                  "temperature": {
+                    "expectedCount": 24,
+                    "availableCount": 24,
+                    "missingCount": 0,
+                    "complete": true
+                  },
+                  "apparentTemperature": {
+                    "expectedCount": 24,
+                    "availableCount": 24,
+                    "missingCount": 0,
+                    "complete": true
+                  },
+                  "windSpeed": {
+                    "expectedCount": 24,
+                    "availableCount": 24,
+                    "missingCount": 0,
+                    "complete": true
+                  },
+                  "humidity": {
+                    "expectedCount": 24,
+                    "availableCount": 24,
+                    "missingCount": 0,
+                    "complete": true
+                  },
+                  "precipitation": {
+                    "expectedCount": 24,
+                    "availableCount": 24,
+                    "missingCount": 0,
+                    "complete": true
+                  },
+                  "precipitationProbability": {
+                    "expectedCount": 24,
+                    "availableCount": 24,
+                    "missingCount": 0,
+                    "complete": true
+                  },
+                  "snowfall": {
+                    "expectedCount": 24,
+                    "availableCount": 24,
+                    "missingCount": 0,
+                    "complete": true
+                  }
+                },
+                "complete": true
+              }
+            },
+            "temperatureUsed": 7.4,
+            "temperatureMeasurementType": "MINIMUM_FORECAST_APPARENT",
+            "forecastHours": 24,
+            "dataQuality": {
+              "state": "COMPLETE",
+              "issues": []
+            },
+            "primaryRiskFactors": [
+              {
+                "component": "shortage",
+                "weightedContribution": 23.95,
+                "explanation": "BLANKET net unmet 65/95"
+              },
+              {
+                "component": "temperature",
+                "weightedContribution": 17.64,
+                "explanation": "MINIMUM_FORECAST_APPARENT: 7.4 Celsius"
+              },
+              {
+                "component": "occupancy",
+                "weightedContribution": 4.87,
+                "explanation": "Occupancy 95; capacity 195; percentage 48.72"
+              },
+              {
+                "component": "vulnerability",
+                "weightedContribution": 4.21,
+                "explanation": "Aggregate vulnerable count 20; occupancy 95"
+              }
+            ],
+            "recommendedAction": "Prepare resources",
+            "explanation": "Demo South Haven: MODERATE priority (50.67/100); shortage contributes 23.95 points; temperature contributes 17.64 points; occupancy contributes 4.87 points; vulnerability contributes 4.21 points. Prepare resources.",
+            "manualReviewRequired": false,
+            "provisional": false,
+            "isEmpty": false,
+            "eligibleForRanking": true,
+            "advisoryOnly": true,
+            "algorithmVersion": "winter-risk-v1.0.0",
+            "calculatedAt": "2026-12-18T11:36:46.526607Z"
+          },
+          "rankingExplanation": "Position 1: score 50.67, shortage 68.42, vulnerability 21.05; final ties use shelter ID ascending."
+        },
+        {
+          "position": 2,
+          "assessment": {
+            "shelterId": "SH-103",
+            "organizationId": "NGO-DEMO-001",
+            "shelterName": "Demo Garden Shelter",
+            "shelterStatus": "ACTIVE",
+            "shelterVersion": 2,
+            "requirementVersion": 1,
+            "riskScore": 49.9,
+            "classification": "MODERATE",
+            "riskLevel": "Moderate",
+            "components": {
+              "temperature": {
+                "score": 50.8,
+                "weight": 0.35,
+                "weightedContribution": 17.78,
+                "explanation": "MINIMUM_FORECAST_APPARENT: 7.3 Celsius"
+              },
+              "shortage": {
+                "score": 66.67,
+                "weight": 0.35,
+                "weightedContribution": 23.33,
+                "explanation": "BLANKET net unmet 80/120"
+              },
+              "vulnerability": {
+                "score": 16.67,
+                "weight": 0.2,
+                "weightedContribution": 3.33,
+                "explanation": "Aggregate vulnerable count 20; occupancy 120"
+              },
+              "occupancy": {
+                "score": 54.55,
+                "weight": 0.1,
+                "weightedContribution": 5.45,
+                "explanation": "Occupancy 120; capacity 220; percentage 54.55"
+              }
+            },
+            "resourceShortages": [
+              {
+                "resourceType": "BLANKET",
+                "requirementSource": "EXPLICIT",
+                "requiredQuantity": 120,
+                "availableQuantity": 40,
+                "confirmedIncomingQuantity": 0,
+                "incomingSource": "ALLOCATION_PROVENANCE",
+                "physicalShortage": 80,
+                "netUnmetDemand": 80,
+                "shortageRatio": 0.6666666666666666,
+                "shortageScore": 66.67,
+                "configuredWeight": 1,
+                "normalizedWeight": 1,
+                "includedInWeightedMean": true,
+                "issues": []
+              },
+              {
+                "resourceType": "JACKET",
+                "requirementSource": "EXPLICIT",
+                "requiredQuantity": 0,
+                "availableQuantity": 0,
+                "confirmedIncomingQuantity": 0,
+                "incomingSource": "ALLOCATION_PROVENANCE",
+                "physicalShortage": 0,
+                "netUnmetDemand": 0,
+                "shortageRatio": 0,
+                "shortageScore": 0,
+                "configuredWeight": 1,
+                "normalizedWeight": 0,
+                "includedInWeightedMean": false,
+                "issues": []
+              },
+              {
+                "resourceType": "SWEATER",
+                "requirementSource": "EXPLICIT",
+                "requiredQuantity": 0,
+                "availableQuantity": 0,
+                "confirmedIncomingQuantity": 0,
+                "incomingSource": "ALLOCATION_PROVENANCE",
+                "physicalShortage": 0,
+                "netUnmetDemand": 0,
+                "shortageRatio": 0,
+                "shortageScore": 0,
+                "configuredWeight": 1,
+                "normalizedWeight": 0,
+                "includedInWeightedMean": false,
+                "issues": []
+              },
+              {
+                "resourceType": "GLOVES",
+                "requirementSource": "EXPLICIT",
+                "requiredQuantity": 0,
+                "availableQuantity": 0,
+                "confirmedIncomingQuantity": 0,
+                "incomingSource": "ALLOCATION_PROVENANCE",
+                "physicalShortage": 0,
+                "netUnmetDemand": 0,
+                "shortageRatio": 0,
+                "shortageScore": 0,
+                "configuredWeight": 1,
+                "normalizedWeight": 0,
+                "includedInWeightedMean": false,
+                "issues": []
+              },
+              {
+                "resourceType": "SOCKS",
+                "requirementSource": "EXPLICIT",
+                "requiredQuantity": 0,
+                "availableQuantity": 0,
+                "confirmedIncomingQuantity": 0,
+                "incomingSource": "ALLOCATION_PROVENANCE",
+                "physicalShortage": 0,
+                "netUnmetDemand": 0,
+                "shortageRatio": 0,
+                "shortageScore": 0,
+                "configuredWeight": 1,
+                "normalizedWeight": 0,
+                "includedInWeightedMean": false,
+                "issues": []
+              },
+              {
+                "resourceType": "OTHER",
+                "requirementSource": "EXPLICIT",
+                "requiredQuantity": 0,
+                "availableQuantity": 0,
+                "confirmedIncomingQuantity": 0,
+                "incomingSource": "ALLOCATION_PROVENANCE",
+                "physicalShortage": 0,
+                "netUnmetDemand": 0,
+                "shortageRatio": 0,
+                "shortageScore": 0,
+                "configuredWeight": 1,
+                "normalizedWeight": 0,
+                "includedInWeightedMean": false,
+                "issues": []
+              }
+            ],
+            "occupancy": {
+              "currentOccupancy": 120,
+              "capacity": 220,
+              "occupancyPercentage": 54.55,
+              "isOverCapacity": false,
+              "excessPopulation": 0
+            },
+            "weather": {
+              "latitude": 28.656,
+              "longitude": 77.231,
+              "currentTemperature": 16.5,
+              "apparentTemperature": 15.2,
+              "humidity": 58,
+              "currentWindSpeed": 5.8,
+              "currentPrecipitation": 0,
+              "weatherCode": 0,
+              "observedAt": "2026-12-18T11:30:00Z",
+              "analyzedAt": "2026-12-18T11:36:45.713772Z",
+              "fetchedAt": "2026-12-18T11:36:45.713391Z",
+              "expiresAt": "2026-12-18T12:06:45.713391Z",
+              "cacheAgeSeconds": 0.0003904999466612935,
+              "observationAgeSeconds": 405.713772,
+              "currentMissingValues": [],
+              "source": "OPEN_METEO",
+              "sourceMetadata": {
+                "name": "Open-Meteo",
+                "attributionUrl": "https://open-meteo.com/",
+                "documentationUrl": "https://open-meteo.com/en/docs",
+                "providerLatitude": 28.646748,
+                "providerLongitude": 77.2748,
+                "timezone": "UTC",
+                "currentIntervalSeconds": 900
+              },
+              "units": {
+                "temperature": "°C",
+                "windSpeed": "km/h",
+                "precipitation": "mm",
+                "snowfall": "cm",
+                "humidity": "%",
+                "precipitationProbability": "%",
+                "timestamps": "UTC"
+              },
+              "isSynthetic": false,
+              "isCached": false,
+              "isStale": false,
+              "fallbackReason": null,
+              "forecastHours": 24,
+              "windowStart": "2026-12-18T12:00:00Z",
+              "windowEnd": "2026-12-19T12:00:00Z",
+              "minimumTemperature": 8.9,
+              "maximumTemperature": 19.8,
+              "averageTemperature": 13.333333333333334,
+              "minimumApparentTemperature": 7.3,
+              "maximumWindSpeed": 6.9,
+              "averageHumidity": 72.58333333333333,
+              "totalPrecipitation": 0,
+              "maximumPrecipitationProbability": 0,
+              "totalSnowfall": 0,
+              "coldestTimestamp": "2026-12-19T01:00:00Z",
+              "temperatureDrop": 7.6,
+              "coverage": {
+                "expectedHours": 24,
+                "presentHours": 24,
+                "missingTimestamps": [],
+                "metrics": {
+                  "temperature": {
+                    "expectedCount": 24,
+                    "availableCount": 24,
+                    "missingCount": 0,
+                    "complete": true
+                  },
+                  "apparentTemperature": {
+                    "expectedCount": 24,
+                    "availableCount": 24,
+                    "missingCount": 0,
+                    "complete": true
+                  },
+                  "windSpeed": {
+                    "expectedCount": 24,
+                    "availableCount": 24,
+                    "missingCount": 0,
+                    "complete": true
+                  },
+                  "humidity": {
+                    "expectedCount": 24,
+                    "availableCount": 24,
+                    "missingCount": 0,
+                    "complete": true
+                  },
+                  "precipitation": {
+                    "expectedCount": 24,
+                    "availableCount": 24,
+                    "missingCount": 0,
+                    "complete": true
+                  },
+                  "precipitationProbability": {
+                    "expectedCount": 24,
+                    "availableCount": 24,
+                    "missingCount": 0,
+                    "complete": true
+                  },
+                  "snowfall": {
+                    "expectedCount": 24,
+                    "availableCount": 24,
+                    "missingCount": 0,
+                    "complete": true
+                  }
+                },
+                "complete": true
+              }
+            },
+            "temperatureUsed": 7.3,
+            "temperatureMeasurementType": "MINIMUM_FORECAST_APPARENT",
+            "forecastHours": 24,
+            "dataQuality": {
+              "state": "COMPLETE",
+              "issues": []
+            },
+            "primaryRiskFactors": [
+              {
+                "component": "shortage",
+                "weightedContribution": 23.33,
+                "explanation": "BLANKET net unmet 80/120"
+              },
+              {
+                "component": "temperature",
+                "weightedContribution": 17.78,
+                "explanation": "MINIMUM_FORECAST_APPARENT: 7.3 Celsius"
+              },
+              {
+                "component": "occupancy",
+                "weightedContribution": 5.45,
+                "explanation": "Occupancy 120; capacity 220; percentage 54.55"
+              },
+              {
+                "component": "vulnerability",
+                "weightedContribution": 3.33,
+                "explanation": "Aggregate vulnerable count 20; occupancy 120"
+              }
+            ],
+            "recommendedAction": "Prepare resources",
+            "explanation": "Demo Garden Shelter: MODERATE priority (49.90/100); shortage contributes 23.33 points; temperature contributes 17.78 points; occupancy contributes 5.45 points; vulnerability contributes 3.33 points. Prepare resources.",
+            "manualReviewRequired": false,
+            "provisional": false,
+            "isEmpty": false,
+            "eligibleForRanking": true,
+            "advisoryOnly": true,
+            "algorithmVersion": "winter-risk-v1.0.0",
+            "calculatedAt": "2026-12-18T11:36:45.714065Z"
+          },
+          "rankingExplanation": "Position 2: score 49.90, shortage 66.67, vulnerability 16.67; final ties use shelter ID ascending."
+        },
+        {
+          "position": 3,
+          "assessment": {
+            "shelterId": "SH-102",
+            "organizationId": "NGO-DEMO-001",
+            "shelterName": "Demo Old Gate Shelter",
+            "shelterStatus": "ACTIVE",
+            "shelterVersion": 2,
+            "requirementVersion": 1,
+            "riskScore": 46.83,
+            "classification": "MODERATE",
+            "riskLevel": "Moderate",
+            "components": {
+              "temperature": {
+                "score": 50.4,
+                "weight": 0.35,
+                "weightedContribution": 17.64,
+                "explanation": "MINIMUM_FORECAST_APPARENT: 7.4 Celsius"
+              },
+              "shortage": {
+                "score": 58.62,
+                "weight": 0.35,
+                "weightedContribution": 20.52,
+                "explanation": "BLANKET net unmet 85/145"
+              },
+              "vulnerability": {
+                "score": 13.79,
+                "weight": 0.2,
+                "weightedContribution": 2.76,
+                "explanation": "Aggregate vulnerable count 20; occupancy 145"
+              },
+              "occupancy": {
+                "score": 59.18,
+                "weight": 0.1,
+                "weightedContribution": 5.92,
+                "explanation": "Occupancy 145; capacity 245; percentage 59.18"
+              }
+            },
+            "resourceShortages": [
+              {
+                "resourceType": "BLANKET",
+                "requirementSource": "EXPLICIT",
+                "requiredQuantity": 145,
+                "availableQuantity": 0,
+                "confirmedIncomingQuantity": 60,
+                "incomingSource": "ALLOCATION_PROVENANCE",
+                "physicalShortage": 145,
+                "netUnmetDemand": 85,
+                "shortageRatio": 0.5862068965517241,
+                "shortageScore": 58.62,
+                "configuredWeight": 1,
+                "normalizedWeight": 1,
+                "includedInWeightedMean": true,
+                "issues": []
+              },
+              {
+                "resourceType": "JACKET",
+                "requirementSource": "EXPLICIT",
+                "requiredQuantity": 0,
+                "availableQuantity": 0,
+                "confirmedIncomingQuantity": 0,
+                "incomingSource": "ALLOCATION_PROVENANCE",
+                "physicalShortage": 0,
+                "netUnmetDemand": 0,
+                "shortageRatio": 0,
+                "shortageScore": 0,
+                "configuredWeight": 1,
+                "normalizedWeight": 0,
+                "includedInWeightedMean": false,
+                "issues": []
+              },
+              {
+                "resourceType": "SWEATER",
+                "requirementSource": "EXPLICIT",
+                "requiredQuantity": 0,
+                "availableQuantity": 0,
+                "confirmedIncomingQuantity": 0,
+                "incomingSource": "ALLOCATION_PROVENANCE",
+                "physicalShortage": 0,
+                "netUnmetDemand": 0,
+                "shortageRatio": 0,
+                "shortageScore": 0,
+                "configuredWeight": 1,
+                "normalizedWeight": 0,
+                "includedInWeightedMean": false,
+                "issues": []
+              },
+              {
+                "resourceType": "GLOVES",
+                "requirementSource": "EXPLICIT",
+                "requiredQuantity": 0,
+                "availableQuantity": 0,
+                "confirmedIncomingQuantity": 0,
+                "incomingSource": "ALLOCATION_PROVENANCE",
+                "physicalShortage": 0,
+                "netUnmetDemand": 0,
+                "shortageRatio": 0,
+                "shortageScore": 0,
+                "configuredWeight": 1,
+                "normalizedWeight": 0,
+                "includedInWeightedMean": false,
+                "issues": []
+              },
+              {
+                "resourceType": "SOCKS",
+                "requirementSource": "EXPLICIT",
+                "requiredQuantity": 0,
+                "availableQuantity": 0,
+                "confirmedIncomingQuantity": 0,
+                "incomingSource": "ALLOCATION_PROVENANCE",
+                "physicalShortage": 0,
+                "netUnmetDemand": 0,
+                "shortageRatio": 0,
+                "shortageScore": 0,
+                "configuredWeight": 1,
+                "normalizedWeight": 0,
+                "includedInWeightedMean": false,
+                "issues": []
+              },
+              {
+                "resourceType": "OTHER",
+                "requirementSource": "EXPLICIT",
+                "requiredQuantity": 0,
+                "availableQuantity": 0,
+                "confirmedIncomingQuantity": 0,
+                "incomingSource": "ALLOCATION_PROVENANCE",
+                "physicalShortage": 0,
+                "netUnmetDemand": 0,
+                "shortageRatio": 0,
+                "shortageScore": 0,
+                "configuredWeight": 1,
+                "normalizedWeight": 0,
+                "includedInWeightedMean": false,
+                "issues": []
+              }
+            ],
+            "occupancy": {
+              "currentOccupancy": 145,
+              "capacity": 245,
+              "occupancyPercentage": 59.18,
+              "isOverCapacity": false,
+              "excessPopulation": 0
+            },
+            "weather": {
+              "latitude": 28.668,
+              "longitude": 77.229,
+              "currentTemperature": 16.6,
+              "apparentTemperature": 15.3,
+              "humidity": 58,
+              "currentWindSpeed": 5.8,
+              "currentPrecipitation": 0,
+              "weatherCode": 0,
+              "observedAt": "2026-12-18T11:30:00Z",
+              "analyzedAt": "2026-12-18T11:36:45.532641Z",
+              "fetchedAt": "2026-12-18T11:36:45.375415Z",
+              "expiresAt": "2026-12-18T12:06:45.375415Z",
+              "cacheAgeSeconds": 0.15723739995155483,
+              "observationAgeSeconds": 405.532641,
+              "currentMissingValues": [],
+              "source": "OPEN_METEO",
+              "sourceMetadata": {
+                "name": "Open-Meteo",
+                "attributionUrl": "https://open-meteo.com/",
+                "documentationUrl": "https://open-meteo.com/en/docs",
+                "providerLatitude": 28.646748,
+                "providerLongitude": 77.2748,
+                "timezone": "UTC",
+                "currentIntervalSeconds": 900
+              },
+              "units": {
+                "temperature": "°C",
+                "windSpeed": "km/h",
+                "precipitation": "mm",
+                "snowfall": "cm",
+                "humidity": "%",
+                "precipitationProbability": "%",
+                "timestamps": "UTC"
+              },
+              "isSynthetic": false,
+              "isCached": true,
+              "isStale": false,
+              "fallbackReason": null,
+              "forecastHours": 24,
+              "windowStart": "2026-12-18T12:00:00Z",
+              "windowEnd": "2026-12-19T12:00:00Z",
+              "minimumTemperature": 9,
+              "maximumTemperature": 19.9,
+              "averageTemperature": 13.433333333333332,
+              "minimumApparentTemperature": 7.4,
+              "maximumWindSpeed": 6.9,
+              "averageHumidity": 72.625,
+              "totalPrecipitation": 0,
+              "maximumPrecipitationProbability": 0,
+              "totalSnowfall": 0,
+              "coldestTimestamp": "2026-12-19T01:00:00Z",
+              "temperatureDrop": 7.600000000000001,
+              "coverage": {
+                "expectedHours": 24,
+                "presentHours": 24,
+                "missingTimestamps": [],
+                "metrics": {
+                  "temperature": {
+                    "expectedCount": 24,
+                    "availableCount": 24,
+                    "missingCount": 0,
+                    "complete": true
+                  },
+                  "apparentTemperature": {
+                    "expectedCount": 24,
+                    "availableCount": 24,
+                    "missingCount": 0,
+                    "complete": true
+                  },
+                  "windSpeed": {
+                    "expectedCount": 24,
+                    "availableCount": 24,
+                    "missingCount": 0,
+                    "complete": true
+                  },
+                  "humidity": {
+                    "expectedCount": 24,
+                    "availableCount": 24,
+                    "missingCount": 0,
+                    "complete": true
+                  },
+                  "precipitation": {
+                    "expectedCount": 24,
+                    "availableCount": 24,
+                    "missingCount": 0,
+                    "complete": true
+                  },
+                  "precipitationProbability": {
+                    "expectedCount": 24,
+                    "availableCount": 24,
+                    "missingCount": 0,
+                    "complete": true
+                  },
+                  "snowfall": {
+                    "expectedCount": 24,
+                    "availableCount": 24,
+                    "missingCount": 0,
+                    "complete": true
+                  }
+                },
+                "complete": true
+              }
+            },
+            "temperatureUsed": 7.4,
+            "temperatureMeasurementType": "MINIMUM_FORECAST_APPARENT",
+            "forecastHours": 24,
+            "dataQuality": {
+              "state": "COMPLETE",
+              "issues": []
+            },
+            "primaryRiskFactors": [
+              {
+                "component": "shortage",
+                "weightedContribution": 20.52,
+                "explanation": "BLANKET net unmet 85/145"
+              },
+              {
+                "component": "temperature",
+                "weightedContribution": 17.64,
+                "explanation": "MINIMUM_FORECAST_APPARENT: 7.4 Celsius"
+              },
+              {
+                "component": "occupancy",
+                "weightedContribution": 5.92,
+                "explanation": "Occupancy 145; capacity 245; percentage 59.18"
+              },
+              {
+                "component": "vulnerability",
+                "weightedContribution": 2.76,
+                "explanation": "Aggregate vulnerable count 20; occupancy 145"
+              }
+            ],
+            "recommendedAction": "Prepare resources",
+            "explanation": "Demo Old Gate Shelter: MODERATE priority (46.83/100); shortage contributes 20.52 points; temperature contributes 17.64 points; occupancy contributes 5.92 points; vulnerability contributes 2.76 points. Prepare resources.",
+            "manualReviewRequired": false,
+            "provisional": false,
+            "isEmpty": false,
+            "eligibleForRanking": true,
+            "advisoryOnly": true,
+            "algorithmVersion": "winter-risk-v1.0.0",
+            "calculatedAt": "2026-12-18T11:36:45.532977Z"
+          },
+          "rankingExplanation": "Position 3: score 46.83, shortage 58.62, vulnerability 13.79; final ties use shelter ID ascending."
+        },
+        {
+          "position": 4,
+          "assessment": {
+            "shelterId": "SH-101",
+            "organizationId": "NGO-DEMO-001",
+            "shelterName": "Demo North River Shelter",
+            "shelterStatus": "ACTIVE",
+            "shelterVersion": 2,
+            "requirementVersion": 1,
+            "riskScore": 45.74,
+            "classification": "MODERATE",
+            "riskLevel": "Moderate",
+            "components": {
+              "temperature": {
+                "score": 50.4,
+                "weight": 0.35,
+                "weightedContribution": 17.64,
+                "explanation": "MINIMUM_FORECAST_APPARENT: 7.4 Celsius"
+              },
+              "shortage": {
+                "score": 55.56,
+                "weight": 0.35,
+                "weightedContribution": 19.44,
+                "explanation": "BLANKET net unmet 100/180"
+              },
+              "vulnerability": {
+                "score": 11.11,
+                "weight": 0.2,
+                "weightedContribution": 2.22,
+                "explanation": "Aggregate vulnerable count 20; occupancy 180"
+              },
+              "occupancy": {
+                "score": 64.29,
+                "weight": 0.1,
+                "weightedContribution": 6.43,
+                "explanation": "Occupancy 180; capacity 280; percentage 64.29"
+              }
+            },
+            "resourceShortages": [
+              {
+                "resourceType": "BLANKET",
+                "requirementSource": "EXPLICIT",
+                "requiredQuantity": 180,
+                "availableQuantity": 0,
+                "confirmedIncomingQuantity": 80,
+                "incomingSource": "ALLOCATION_PROVENANCE",
+                "physicalShortage": 180,
+                "netUnmetDemand": 100,
+                "shortageRatio": 0.5555555555555556,
+                "shortageScore": 55.56,
+                "configuredWeight": 1,
+                "normalizedWeight": 1,
+                "includedInWeightedMean": true,
+                "issues": []
+              },
+              {
+                "resourceType": "JACKET",
+                "requirementSource": "EXPLICIT",
+                "requiredQuantity": 0,
+                "availableQuantity": 0,
+                "confirmedIncomingQuantity": 0,
+                "incomingSource": "ALLOCATION_PROVENANCE",
+                "physicalShortage": 0,
+                "netUnmetDemand": 0,
+                "shortageRatio": 0,
+                "shortageScore": 0,
+                "configuredWeight": 1,
+                "normalizedWeight": 0,
+                "includedInWeightedMean": false,
+                "issues": []
+              },
+              {
+                "resourceType": "SWEATER",
+                "requirementSource": "EXPLICIT",
+                "requiredQuantity": 0,
+                "availableQuantity": 0,
+                "confirmedIncomingQuantity": 0,
+                "incomingSource": "ALLOCATION_PROVENANCE",
+                "physicalShortage": 0,
+                "netUnmetDemand": 0,
+                "shortageRatio": 0,
+                "shortageScore": 0,
+                "configuredWeight": 1,
+                "normalizedWeight": 0,
+                "includedInWeightedMean": false,
+                "issues": []
+              },
+              {
+                "resourceType": "GLOVES",
+                "requirementSource": "EXPLICIT",
+                "requiredQuantity": 0,
+                "availableQuantity": 0,
+                "confirmedIncomingQuantity": 0,
+                "incomingSource": "ALLOCATION_PROVENANCE",
+                "physicalShortage": 0,
+                "netUnmetDemand": 0,
+                "shortageRatio": 0,
+                "shortageScore": 0,
+                "configuredWeight": 1,
+                "normalizedWeight": 0,
+                "includedInWeightedMean": false,
+                "issues": []
+              },
+              {
+                "resourceType": "SOCKS",
+                "requirementSource": "EXPLICIT",
+                "requiredQuantity": 0,
+                "availableQuantity": 0,
+                "confirmedIncomingQuantity": 0,
+                "incomingSource": "ALLOCATION_PROVENANCE",
+                "physicalShortage": 0,
+                "netUnmetDemand": 0,
+                "shortageRatio": 0,
+                "shortageScore": 0,
+                "configuredWeight": 1,
+                "normalizedWeight": 0,
+                "includedInWeightedMean": false,
+                "issues": []
+              },
+              {
+                "resourceType": "OTHER",
+                "requirementSource": "EXPLICIT",
+                "requiredQuantity": 0,
+                "availableQuantity": 0,
+                "confirmedIncomingQuantity": 0,
+                "incomingSource": "ALLOCATION_PROVENANCE",
+                "physicalShortage": 0,
+                "netUnmetDemand": 0,
+                "shortageRatio": 0,
+                "shortageScore": 0,
+                "configuredWeight": 1,
+                "normalizedWeight": 0,
+                "includedInWeightedMean": false,
+                "issues": []
+              }
+            ],
+            "occupancy": {
+              "currentOccupancy": 180,
+              "capacity": 280,
+              "occupancyPercentage": 64.29,
+              "isOverCapacity": false,
+              "excessPopulation": 0
+            },
+            "weather": {
+              "latitude": 28.674,
+              "longitude": 77.244,
+              "currentTemperature": 16.5,
+              "apparentTemperature": 15.3,
+              "humidity": 58,
+              "currentWindSpeed": 5.8,
+              "currentPrecipitation": 0,
+              "weatherCode": 0,
+              "observedAt": "2026-12-18T11:30:00Z",
+              "analyzedAt": "2026-12-18T11:36:45.531596Z",
+              "fetchedAt": "2026-12-18T11:36:45.134374Z",
+              "expiresAt": "2026-12-18T12:06:45.134374Z",
+              "cacheAgeSeconds": 0.39724560000468045,
+              "observationAgeSeconds": 405.531596,
+              "currentMissingValues": [],
+              "source": "OPEN_METEO",
+              "sourceMetadata": {
+                "name": "Open-Meteo",
+                "attributionUrl": "https://open-meteo.com/",
+                "documentationUrl": "https://open-meteo.com/en/docs",
+                "providerLatitude": 28.646748,
+                "providerLongitude": 77.2748,
+                "timezone": "UTC",
+                "currentIntervalSeconds": 900
+              },
+              "units": {
+                "temperature": "°C",
+                "windSpeed": "km/h",
+                "precipitation": "mm",
+                "snowfall": "cm",
+                "humidity": "%",
+                "precipitationProbability": "%",
+                "timestamps": "UTC"
+              },
+              "isSynthetic": false,
+              "isCached": true,
+              "isStale": false,
+              "fallbackReason": null,
+              "forecastHours": 24,
+              "windowStart": "2026-12-18T12:00:00Z",
+              "windowEnd": "2026-12-19T12:00:00Z",
+              "minimumTemperature": 8.9,
+              "maximumTemperature": 19.8,
+              "averageTemperature": 13.395833333333334,
+              "minimumApparentTemperature": 7.4,
+              "maximumWindSpeed": 6.9,
+              "averageHumidity": 72.625,
+              "totalPrecipitation": 0,
+              "maximumPrecipitationProbability": 0,
+              "totalSnowfall": 0,
+              "coldestTimestamp": "2026-12-19T01:00:00Z",
+              "temperatureDrop": 7.6,
+              "coverage": {
+                "expectedHours": 24,
+                "presentHours": 24,
+                "missingTimestamps": [],
+                "metrics": {
+                  "temperature": {
+                    "expectedCount": 24,
+                    "availableCount": 24,
+                    "missingCount": 0,
+                    "complete": true
+                  },
+                  "apparentTemperature": {
+                    "expectedCount": 24,
+                    "availableCount": 24,
+                    "missingCount": 0,
+                    "complete": true
+                  },
+                  "windSpeed": {
+                    "expectedCount": 24,
+                    "availableCount": 24,
+                    "missingCount": 0,
+                    "complete": true
+                  },
+                  "humidity": {
+                    "expectedCount": 24,
+                    "availableCount": 24,
+                    "missingCount": 0,
+                    "complete": true
+                  },
+                  "precipitation": {
+                    "expectedCount": 24,
+                    "availableCount": 24,
+                    "missingCount": 0,
+                    "complete": true
+                  },
+                  "precipitationProbability": {
+                    "expectedCount": 24,
+                    "availableCount": 24,
+                    "missingCount": 0,
+                    "complete": true
+                  },
+                  "snowfall": {
+                    "expectedCount": 24,
+                    "availableCount": 24,
+                    "missingCount": 0,
+                    "complete": true
+                  }
+                },
+                "complete": true
+              }
+            },
+            "temperatureUsed": 7.4,
+            "temperatureMeasurementType": "MINIMUM_FORECAST_APPARENT",
+            "forecastHours": 24,
+            "dataQuality": {
+              "state": "COMPLETE",
+              "issues": []
+            },
+            "primaryRiskFactors": [
+              {
+                "component": "shortage",
+                "weightedContribution": 19.44,
+                "explanation": "BLANKET net unmet 100/180"
+              },
+              {
+                "component": "temperature",
+                "weightedContribution": 17.64,
+                "explanation": "MINIMUM_FORECAST_APPARENT: 7.4 Celsius"
+              },
+              {
+                "component": "occupancy",
+                "weightedContribution": 6.43,
+                "explanation": "Occupancy 180; capacity 280; percentage 64.29"
+              },
+              {
+                "component": "vulnerability",
+                "weightedContribution": 2.22,
+                "explanation": "Aggregate vulnerable count 20; occupancy 180"
+              }
+            ],
+            "recommendedAction": "Prepare resources",
+            "explanation": "Demo North River Shelter: MODERATE priority (45.74/100); shortage contributes 19.44 points; temperature contributes 17.64 points; occupancy contributes 6.43 points; vulnerability contributes 2.22 points. Prepare resources.",
+            "manualReviewRequired": false,
+            "provisional": false,
+            "isEmpty": false,
+            "eligibleForRanking": true,
+            "advisoryOnly": true,
+            "algorithmVersion": "winter-risk-v1.0.0",
+            "calculatedAt": "2026-12-18T11:36:45.532003Z"
+          },
+          "rankingExplanation": "Position 4: score 45.74, shortage 55.56, vulnerability 11.11; final ties use shelter ID ascending."
+        },
+        {
+          "position": 5,
+          "assessment": {
+            "shelterId": "SH-105",
+            "organizationId": "NGO-DEMO-001",
+            "shelterName": "Demo West Warming Centre",
+            "shelterStatus": "ACTIVE",
+            "shelterVersion": 3,
+            "requirementVersion": 1,
+            "riskScore": 31.34,
+            "classification": "MODERATE",
+            "riskLevel": "Moderate",
+            "components": {
+              "temperature": {
+                "score": 52.8,
+                "weight": 0.35,
+                "weightedContribution": 18.48,
+                "explanation": "MINIMUM_FORECAST_APPARENT: 6.8 Celsius"
+              },
+              "shortage": {
+                "score": 0,
+                "weight": 0.35,
+                "weightedContribution": 0,
+                "explanation": "No positive verified resource requirements"
+              },
+              "vulnerability": {
+                "score": 50,
+                "weight": 0.2,
+                "weightedContribution": 10,
+                "explanation": "Aggregate vulnerable count 20; occupancy 40"
+              },
+              "occupancy": {
+                "score": 28.57,
+                "weight": 0.1,
+                "weightedContribution": 2.86,
+                "explanation": "Occupancy 40; capacity 140; percentage 28.57"
+              }
+            },
+            "resourceShortages": [
+              {
+                "resourceType": "BLANKET",
+                "requirementSource": "EXPLICIT",
+                "requiredQuantity": 0,
+                "availableQuantity": 0,
+                "confirmedIncomingQuantity": 0,
+                "incomingSource": "ALLOCATION_PROVENANCE",
+                "physicalShortage": 0,
+                "netUnmetDemand": 0,
+                "shortageRatio": 0,
+                "shortageScore": 0,
+                "configuredWeight": 1,
+                "normalizedWeight": 0,
+                "includedInWeightedMean": false,
+                "issues": []
+              },
+              {
+                "resourceType": "JACKET",
+                "requirementSource": "EXPLICIT",
+                "requiredQuantity": 0,
+                "availableQuantity": 0,
+                "confirmedIncomingQuantity": 0,
+                "incomingSource": "ALLOCATION_PROVENANCE",
+                "physicalShortage": 0,
+                "netUnmetDemand": 0,
+                "shortageRatio": 0,
+                "shortageScore": 0,
+                "configuredWeight": 1,
+                "normalizedWeight": 0,
+                "includedInWeightedMean": false,
+                "issues": []
+              },
+              {
+                "resourceType": "SWEATER",
+                "requirementSource": "EXPLICIT",
+                "requiredQuantity": 0,
+                "availableQuantity": 0,
+                "confirmedIncomingQuantity": 0,
+                "incomingSource": "ALLOCATION_PROVENANCE",
+                "physicalShortage": 0,
+                "netUnmetDemand": 0,
+                "shortageRatio": 0,
+                "shortageScore": 0,
+                "configuredWeight": 1,
+                "normalizedWeight": 0,
+                "includedInWeightedMean": false,
+                "issues": []
+              },
+              {
+                "resourceType": "GLOVES",
+                "requirementSource": "EXPLICIT",
+                "requiredQuantity": 0,
+                "availableQuantity": 0,
+                "confirmedIncomingQuantity": 0,
+                "incomingSource": "ALLOCATION_PROVENANCE",
+                "physicalShortage": 0,
+                "netUnmetDemand": 0,
+                "shortageRatio": 0,
+                "shortageScore": 0,
+                "configuredWeight": 1,
+                "normalizedWeight": 0,
+                "includedInWeightedMean": false,
+                "issues": []
+              },
+              {
+                "resourceType": "SOCKS",
+                "requirementSource": "EXPLICIT",
+                "requiredQuantity": 0,
+                "availableQuantity": 0,
+                "confirmedIncomingQuantity": 0,
+                "incomingSource": "ALLOCATION_PROVENANCE",
+                "physicalShortage": 0,
+                "netUnmetDemand": 0,
+                "shortageRatio": 0,
+                "shortageScore": 0,
+                "configuredWeight": 1,
+                "normalizedWeight": 0,
+                "includedInWeightedMean": false,
+                "issues": []
+              },
+              {
+                "resourceType": "OTHER",
+                "requirementSource": "EXPLICIT",
+                "requiredQuantity": 0,
+                "availableQuantity": 0,
+                "confirmedIncomingQuantity": 0,
+                "incomingSource": "ALLOCATION_PROVENANCE",
+                "physicalShortage": 0,
+                "netUnmetDemand": 0,
+                "shortageRatio": 0,
+                "shortageScore": 0,
+                "configuredWeight": 1,
+                "normalizedWeight": 0,
+                "includedInWeightedMean": false,
+                "issues": []
+              }
+            ],
+            "occupancy": {
+              "currentOccupancy": 40,
+              "capacity": 140,
+              "occupancyPercentage": 28.57,
+              "isOverCapacity": false,
+              "excessPopulation": 0
+            },
+            "weather": {
+              "latitude": 28.591,
+              "longitude": 77.046,
+              "currentTemperature": 16.1,
+              "apparentTemperature": 15,
+              "humidity": 62,
+              "currentWindSpeed": 5.6,
+              "currentPrecipitation": 0,
+              "weatherCode": 0,
+              "observedAt": "2026-12-18T11:30:00Z",
+              "analyzedAt": "2026-12-18T11:36:46.479549Z",
+              "fetchedAt": "2026-12-18T11:36:46.479443Z",
+              "expiresAt": "2026-12-18T12:06:46.479443Z",
+              "cacheAgeSeconds": 0.00011779996566474438,
+              "observationAgeSeconds": 406.479549,
+              "currentMissingValues": [],
+              "source": "OPEN_METEO",
+              "sourceMetadata": {
+                "name": "Open-Meteo",
+                "attributionUrl": "https://open-meteo.com/",
+                "documentationUrl": "https://open-meteo.com/en/docs",
+                "providerLatitude": 28.576448,
+                "providerLongitude": 77.08428,
+                "timezone": "UTC",
+                "currentIntervalSeconds": 900
+              },
+              "units": {
+                "temperature": "°C",
+                "windSpeed": "km/h",
+                "precipitation": "mm",
+                "snowfall": "cm",
+                "humidity": "%",
+                "precipitationProbability": "%",
+                "timestamps": "UTC"
+              },
+              "isSynthetic": false,
+              "isCached": false,
+              "isStale": false,
+              "fallbackReason": null,
+              "forecastHours": 24,
+              "windowStart": "2026-12-18T12:00:00Z",
+              "windowEnd": "2026-12-19T12:00:00Z",
+              "minimumTemperature": 8.4,
+              "maximumTemperature": 20.2,
+              "averageTemperature": 13.433333333333332,
+              "minimumApparentTemperature": 6.8,
+              "maximumWindSpeed": 6.7,
+              "averageHumidity": 71.875,
+              "totalPrecipitation": 0,
+              "maximumPrecipitationProbability": 0,
+              "totalSnowfall": 0,
+              "coldestTimestamp": "2026-12-19T01:00:00Z",
+              "temperatureDrop": 7.700000000000001,
+              "coverage": {
+                "expectedHours": 24,
+                "presentHours": 24,
+                "missingTimestamps": [],
+                "metrics": {
+                  "temperature": {
+                    "expectedCount": 24,
+                    "availableCount": 24,
+                    "missingCount": 0,
+                    "complete": true
+                  },
+                  "apparentTemperature": {
+                    "expectedCount": 24,
+                    "availableCount": 24,
+                    "missingCount": 0,
+                    "complete": true
+                  },
+                  "windSpeed": {
+                    "expectedCount": 24,
+                    "availableCount": 24,
+                    "missingCount": 0,
+                    "complete": true
+                  },
+                  "humidity": {
+                    "expectedCount": 24,
+                    "availableCount": 24,
+                    "missingCount": 0,
+                    "complete": true
+                  },
+                  "precipitation": {
+                    "expectedCount": 24,
+                    "availableCount": 24,
+                    "missingCount": 0,
+                    "complete": true
+                  },
+                  "precipitationProbability": {
+                    "expectedCount": 24,
+                    "availableCount": 24,
+                    "missingCount": 0,
+                    "complete": true
+                  },
+                  "snowfall": {
+                    "expectedCount": 24,
+                    "availableCount": 24,
+                    "missingCount": 0,
+                    "complete": true
+                  }
+                },
+                "complete": true
+              }
+            },
+            "temperatureUsed": 6.8,
+            "temperatureMeasurementType": "MINIMUM_FORECAST_APPARENT",
+            "forecastHours": 24,
+            "dataQuality": {
+              "state": "COMPLETE",
+              "issues": []
+            },
+            "primaryRiskFactors": [
+              {
+                "component": "temperature",
+                "weightedContribution": 18.48,
+                "explanation": "MINIMUM_FORECAST_APPARENT: 6.8 Celsius"
+              },
+              {
+                "component": "vulnerability",
+                "weightedContribution": 10,
+                "explanation": "Aggregate vulnerable count 20; occupancy 40"
+              },
+              {
+                "component": "occupancy",
+                "weightedContribution": 2.86,
+                "explanation": "Occupancy 40; capacity 140; percentage 28.57"
+              }
+            ],
+            "recommendedAction": "Prepare resources",
+            "explanation": "Demo West Warming Centre: MODERATE priority (31.34/100); temperature contributes 18.48 points; vulnerability contributes 10.00 points; occupancy contributes 2.86 points. Prepare resources.",
+            "manualReviewRequired": false,
+            "provisional": false,
+            "isEmpty": false,
+            "eligibleForRanking": true,
+            "advisoryOnly": true,
+            "algorithmVersion": "winter-risk-v1.0.0",
+            "calculatedAt": "2026-12-18T11:36:46.479965Z"
+          },
+          "rankingExplanation": "Position 5: score 31.34, shortage 0.00, vulnerability 50.00; final ties use shelter ID ascending."
+        }
+      ],
+      "manualReview": [],
+      "excluded": [],
+      "algorithmVersion": "winter-risk-v1.0.0"
+    },
+    "snapshot": {
+      "generatedAt": "2026-12-18T11:36:45.525Z",
+      "readStartedAt": "2026-12-18T11:36:45.498Z",
+      "fingerprint": "8edb09a9d1ba535401e44c58c6310d5d38d0a1f34754f7e71b2b63b0994a0faa",
+      "consistency": "REVALIDATED_MULTI_READ",
+      "transactional": false,
+      "completeness": "COMPLETE_WITHIN_SCOPE",
+      "sourceVersions": {
+        "shelters": [
+          [
+            "SH-101",
+            2
+          ],
+          [
+            "SH-102",
+            2
+          ],
+          [
+            "SH-103",
+            2
+          ],
+          [
+            "SH-104",
+            2
+          ],
+          [
+            "SH-105",
+            3
+          ]
+        ],
+        "centres": [],
+        "inventory": [],
+        "allocations": [
+          [
+            "AL-1",
+            1
+          ],
+          [
+            "AL-2",
+            1
+          ],
+          [
+            "AL-3",
+            1
+          ],
+          [
+            "AL-4",
+            1
+          ]
+        ],
+        "deliveries": [
+          [
+            "DL-1",
+            2
+          ],
+          [
+            "DL-2",
+            2
+          ],
+          [
+            "DL-3",
+            1
+          ],
+          [
+            "DL-4",
+            1
+          ]
+        ]
+      },
+      "warnings": [
+        "Reads are individually consistent, not an atomic database snapshot.",
+        "Quantities are individual resource units; donation pledges are not stock."
+      ],
+      "dataCompleteness": "COMPLETE"
+    }
+  }
+}

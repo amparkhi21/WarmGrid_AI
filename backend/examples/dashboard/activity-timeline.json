@@ -1,0 +1,44 @@
+{
+  "success": true,
+  "message": "Read-only reporting data",
+  "data": {
+    "metadata": {
+      "generatedAt": "2026-12-18T12:49:51.549Z",
+      "readStartedAt": "2026-12-18T12:49:51.523Z",
+      "readCompletedAt": "2026-12-18T12:49:51.548Z",
+      "freshness": "CURRENT_MULTI_READ",
+      "transactional": false,
+      "period": {
+        "start": "2026-11-18T18:30:00.000Z",
+        "endExclusive": "2026-12-18T18:30:00.000Z",
+        "timeZone": "Asia/Kolkata",
+        "groupBy": "day",
+        "currentPeriodPartial": true
+      },
+      "dataCompleteness": "PARTIAL",
+      "warnings": [
+        "Individually consistent reads are not an atomic database snapshot.",
+        "Physical units and donor-to-shelter attribution are not recorded.",
+        "Current state metrics are independent of historical reporting dates. Missing event timestamps are not inferred from record creation."
+      ],
+      "isDemo": true
+    },
+    "items": [
+      {
+        "id": "554a539d5ee294a2faa964631f0c41a16be84f00fc87e7f27522ea5e9c97a01e",
+        "action": "SHELTER_UPDATED",
+        "description": "shelter updated",
+        "entity": {
+          "type": "Shelter",
+          "id": "SH-105"
+        },
+        "occurredAt": "2026-12-18T12:49:50.019Z",
+        "source": "AUDIT_LOG",
+        "resourceType": null,
+        "quantity": null
+      }
+    ],
+    "totalCount": 1,
+    "nextCursor": null
+  }
+}

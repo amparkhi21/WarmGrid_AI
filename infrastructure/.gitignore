@@ -1,0 +1,6 @@
+.aws-sam/
+.sam-local/
+samconfig.toml
+samconfig.*.toml
+.env
+.env.*

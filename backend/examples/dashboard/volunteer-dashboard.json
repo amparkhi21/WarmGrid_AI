@@ -1,0 +1,94 @@
+{
+  "success": true,
+  "message": "Read-only reporting data",
+  "data": {
+    "metadata": {
+      "generatedAt": "2026-12-18T12:49:50.409Z",
+      "readStartedAt": "2026-12-18T12:49:50.376Z",
+      "readCompletedAt": "2026-12-18T12:49:50.409Z",
+      "freshness": "CURRENT_MULTI_READ",
+      "transactional": false,
+      "period": {
+        "start": "2026-11-18T18:30:00.000Z",
+        "endExclusive": "2026-12-18T18:30:00.000Z",
+        "timeZone": "Asia/Kolkata",
+        "groupBy": "day",
+        "currentPeriodPartial": true
+      },
+      "dataCompleteness": "COMPLETE_WITHIN_SCOPE",
+      "warnings": [
+        "Individually consistent reads are not an atomic database snapshot.",
+        "Physical units and donor-to-shelter attribution are not recorded.",
+        "Current state metrics are independent of historical reporting dates. Missing event timestamps are not inferred from record creation."
+      ],
+      "isDemo": true
+    },
+    "alerts": [],
+    "activity": [],
+    "role": "VOLUNTEER",
+    "profile": {
+      "id": "VOL-1",
+      "name": "Demo Volunteer 1",
+      "availability": "BUSY",
+      "version": 1,
+      "activeDeliveryId": "DL-2",
+      "custodyDeliveryId": "DL-2"
+    },
+    "summary": {
+      "pending": 0,
+      "claimed": 0,
+      "pickedup": 0,
+      "intransit": 1,
+      "delivered": 0,
+      "failed": 0,
+      "returned": 0,
+      "cancelled": 0,
+      "assigned": 1,
+      "active": 1
+    },
+    "records": {
+      "items": [
+        {
+          "deliveryId": "DL-2",
+          "shelterId": "SH-102",
+          "centreId": "CC-2",
+          "shelter": "Demo Old Gate Shelter",
+          "centre": "Demo Collection Centre 2",
+          "status": "IN_TRANSIT",
+          "resourceType": "BLANKET",
+          "quantity": 60,
+          "version": 1,
+          "destinationRevision": 1,
+          "reviewRequired": false,
+          "eligible": false,
+          "nextActions": [
+            "VIEW_DELIVERY",
+            "REPORT_FAILURE",
+            "REQUEST_COMPLETION_CONFIRMATION"
+          ],
+          "pickup": {
+            "id": "CC-2",
+            "name": "Demo Collection Centre 2",
+            "lat": 28.610000000000003,
+            "lng": 77.21000000000001,
+            "address": null
+          },
+          "destination": {
+            "id": "SH-102",
+            "name": "Demo Old Gate Shelter",
+            "lat": 28.668,
+            "lng": 77.229,
+            "address": null
+          },
+          "custodyStatus": "WITH_VOLUNTEER",
+          "updatedAt": "2026-12-01T00:00:00.000Z"
+        }
+      ],
+      "totalCount": 1,
+      "nextCursor": null
+    },
+    "opportunities": [],
+    "opportunitiesTotalCount": 0,
+    "historyEndpoint": "/api/v1/dashboard/activity"
+  }
+}

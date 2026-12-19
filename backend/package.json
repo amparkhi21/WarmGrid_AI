@@ -1,0 +1,56 @@
+{
+  "name": "warmgrid-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Phase 01 backend foundation for WarmGrid AI",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=.env src/server.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node --env-file-if-exists=.env dist/server.js",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "test:integration": "vitest run --config vitest.integration.config.mts",
+    "db:start": "tsx --env-file-if-exists=.env scripts/database.ts start",
+    "db:stop": "tsx --env-file-if-exists=.env scripts/database.ts stop",
+    "db:ready": "tsx --env-file-if-exists=.env scripts/database.ts ready",
+    "db:setup": "tsx --env-file-if-exists=.env scripts/database.ts setup",
+    "db:seed": "tsx --env-file-if-exists=.env scripts/database.ts seed",
+    "db:verify": "tsx --env-file-if-exists=.env scripts/database.ts verify",
+    "demo:enrich-risk": "tsx --env-file-if-exists=.env scripts/enrich-risk.ts",
+    "verify:risk-workflow": "tsx scripts/verify-risk-workflow.ts",
+    "auth:seed": "tsx --env-file-if-exists=.env scripts/database.ts auth-seed",
+    "management:seed": "tsx --env-file-if-exists=.env scripts/database.ts management-seed",
+    "smoke:management": "npm run build && node scripts/smoke-management.mjs",
+    "smoke:donations": "npm run build && node scripts/smoke-donations.mjs",
+    "smoke:allocations": "npm run build && node scripts/smoke-allocations.mjs",
+    "smoke:deliveries": "npm run build && node scripts/smoke-deliveries.mjs",
+    "smoke:ai": "npm run build && node scripts/smoke-ai.mjs",
+    "smoke:dashboard": "npm run build && node scripts/smoke-dashboard.mjs"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "3.1192.0",
+    "@aws-sdk/lib-dynamodb": "3.1192.0",
+    "aws-jwt-verify": "5.2.1",
+    "cors": "2.8.6",
+    "express": "5.3.0",
+    "helmet": "9.0.0",
+    "serverless-http": "4.0.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "8.10.165",
+    "@types/cors": "2.8.19",
+    "@types/express": "5.0.6",
+    "@types/node": "24.19.5",
+    "@types/supertest": "7.2.1",
+    "esbuild": "0.28.2",
+    "supertest": "7.3.2",
+    "tsx": "4.23.16",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}
