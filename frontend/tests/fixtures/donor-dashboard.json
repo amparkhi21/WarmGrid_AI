@@ -1,0 +1,145 @@
+{
+  "success": true,
+  "message": "Read-only reporting data",
+  "data": {
+    "metadata": {
+      "generatedAt": "2026-12-18T12:49:50.437Z",
+      "readStartedAt": "2026-12-18T12:49:50.428Z",
+      "readCompletedAt": "2026-12-18T12:49:50.437Z",
+      "freshness": "CURRENT_MULTI_READ",
+      "transactional": false,
+      "period": {
+        "start": "2026-11-18T18:30:00.000Z",
+        "endExclusive": "2026-12-18T18:30:00.000Z",
+        "timeZone": "Asia/Kolkata",
+        "groupBy": "day",
+        "currentPeriodPartial": true
+      },
+      "dataCompleteness": "COMPLETE_WITHIN_SCOPE",
+      "warnings": [
+        "Individually consistent reads are not an atomic database snapshot.",
+        "Physical units and donor-to-shelter attribution are not recorded.",
+        "Current state metrics are independent of historical reporting dates. Missing event timestamps are not inferred from record creation."
+      ],
+      "isDemo": true
+    },
+    "alerts": [
+      {
+        "id": "c4c538529dcbd6f8b2534be3b279687ca0a91098b99a965ca5530d90c9874c7d",
+        "category": "PENDING_DONATION_RECEIPT",
+        "severity": "INFO",
+        "title": "Donation awaiting receipt",
+        "description": "This donation is not available inventory until authorized receipt.",
+        "entity": {
+          "type": "Donation",
+          "id": "DN-DASH-SMOKE"
+        },
+        "resourceType": "BLANKET",
+        "nextAction": {
+          "label": "Review the current record",
+          "href": "/api/v1/donations/DN-DASH-SMOKE"
+        },
+        "occurredAt": "2026-12-01T00:00:00.000Z",
+        "sourceUpdatedAt": "2026-12-01T00:00:00.000Z",
+        "evaluatedAt": "2026-12-18T12:49:50.438Z",
+        "dataSource": "DATABASE",
+        "freshness": "CURRENT_MULTI_READ"
+      }
+    ],
+    "activity": [],
+    "role": "DONOR",
+    "profile": {
+      "id": "USR-DONOR",
+      "name": "Demo Donor"
+    },
+    "summary": {
+      "counts": {
+        "total": 1,
+        "pending": 1,
+        "pledged": 0,
+        "received": 0,
+        "cancelled": 0
+      },
+      "receivedByResource": [
+        {
+          "resourceType": "BLANKET",
+          "quantity": 0,
+          "unit": "RECORDED_CATEGORY_COUNT"
+        },
+        {
+          "resourceType": "JACKET",
+          "quantity": 0,
+          "unit": "RECORDED_CATEGORY_COUNT"
+        },
+        {
+          "resourceType": "SWEATER",
+          "quantity": 0,
+          "unit": "RECORDED_CATEGORY_COUNT"
+        },
+        {
+          "resourceType": "GLOVES",
+          "quantity": 0,
+          "unit": "RECORDED_CATEGORY_COUNT"
+        },
+        {
+          "resourceType": "SOCKS",
+          "quantity": 0,
+          "unit": "RECORDED_CATEGORY_COUNT"
+        },
+        {
+          "resourceType": "OTHER",
+          "quantity": 0,
+          "unit": "RECORDED_CATEGORY_COUNT"
+        }
+      ]
+    },
+    "records": {
+      "items": [
+        {
+          "id": "DN-DASH-SMOKE",
+          "collectionCentreId": "CC-1",
+          "resourceType": "BLANKET",
+          "quantity": 7,
+          "status": "PENDING",
+          "createdAt": "2026-12-01T00:00:00.000Z",
+          "receivedAt": null,
+          "cancelledAt": null,
+          "version": 1
+        }
+      ],
+      "totalCount": 1,
+      "nextCursor": null
+    },
+    "eligibleCentres": {
+      "items": [
+        {
+          "id": "CC-1",
+          "name": "Demo Collection Centre 1",
+          "lat": 28.6,
+          "lng": 77.2,
+          "address": null,
+          "area": "North Delhi"
+        },
+        {
+          "id": "CC-2",
+          "name": "Demo Collection Centre 2",
+          "lat": 28.610000000000003,
+          "lng": 77.21000000000001,
+          "address": null,
+          "area": "Central Delhi"
+        },
+        {
+          "id": "CC-3",
+          "name": "Demo Collection Centre 3",
+          "lat": 28.62,
+          "lng": 77.22,
+          "address": null,
+          "area": "South Delhi"
+        }
+      ],
+      "totalCount": 3,
+      "directoryEndpoint": "/api/v1/collection-centres/eligible"
+    },
+    "attribution": "DONOR_TO_SHELTER_NOT_RECORDED"
+  }
+}
