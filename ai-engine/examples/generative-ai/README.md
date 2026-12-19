@@ -52,4 +52,4 @@ explicit. Generated text cannot approve allocations or operational actions.
 These are calculated-output snapshots, not arbitrary database entities. A future
 Node adapter must supply only results authorized for the current user and
 organization. The AI engine does not authenticate browser tokens or verify
-database provenance. See [the Phase 08 report](../../AI_PHASE08_REPORT.md).
+database provenance. See [the Phase 08 report](../../../docs/reports/ai-engine/AI_PHASE08_REPORT.md).

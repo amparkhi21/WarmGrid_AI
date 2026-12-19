@@ -227,7 +227,7 @@ The raw local artifacts retain full units, source metadata and coverage counts.
 ## Exact PowerShell startup and verification
 
 ```powershell
-Set-Location C:\Users\pkpar\WarmGrid_AI\ai-engine
+Set-Location .\ai-engine
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 $env:WEATHER_ENABLED = 'true'
 & .\.venv\Scripts\python.exe -m app

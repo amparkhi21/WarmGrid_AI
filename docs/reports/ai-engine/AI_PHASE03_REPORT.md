@@ -47,7 +47,7 @@ files and Phase 01/02 reports were not rewritten. No new package was required.
 | GET /api/v1/risk/config | Public immutable prototype parameters and version |
 
 Requests and responses use camelCase and the existing standardized envelope.
-Request examples and a labelled response excerpt are in [README.md](README.md).
+Request examples and a labelled response excerpt are in [README.md](../../../ai-engine/README.md).
 The single wrapper uses shelter; batch/rank use shelters. All carry organizationId,
 optional confirmedIncoming and hours (24 default, 48 supported). No caller-supplied
 configuration or weather override is accepted. Invalid shapes/quantities/scope use
@@ -273,7 +273,7 @@ weather guarantees. Live tests remain separate from pytest; none were blocked.
 ## Exact local PowerShell commands
 
 ```powershell
-Set-Location C:\Users\pkpar\WarmGrid_AI\ai-engine
+Set-Location .\ai-engine
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 $env:WEATHER_ENABLED = 'true'
 & .\.venv\Scripts\python.exe -m app

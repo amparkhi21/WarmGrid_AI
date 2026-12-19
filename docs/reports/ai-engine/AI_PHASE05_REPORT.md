@@ -538,7 +538,7 @@ No Node adapter, backend API modification or integration deployment was added.
 
 ## 15. Exact local verification commands
 
-From `C:\Users\pkpar\WarmGrid_AI\ai-engine`, using the existing venv:
+From `.\ai-engine`, using the existing venv:
 
 ```powershell
 git branch --show-current

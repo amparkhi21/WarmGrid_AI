@@ -88,7 +88,7 @@ Fresh weather alone cannot make an incomplete shelter assessment complete.
 In the console owning the existing AI service, stop it with Ctrl+C, then:
 
 ```powershell
-Set-Location C:\Users\pkpar\WarmGrid_AI\ai-engine
+Set-Location .\ai-engine
 $env:WEATHER_ENABLED = 'true'
 $env:BEDROCK_ENABLED = 'false'
 & .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8002

@@ -478,7 +478,7 @@ against the existing demo table. If no engine is running, start the existing
 read-only worktree separately:
 
 ```powershell
-Set-Location C:\Users\pkpar\WarmGrid_AI\ai-engine
+Set-Location .\ai-engine
 $env:WEATHER_ENABLED = 'true'
 $env:BEDROCK_ENABLED = 'false'
 $env:PYTHONDONTWRITEBYTECODE = '1'
@@ -488,7 +488,7 @@ $env:PYTHONDONTWRITEBYTECODE = '1'
 From a backend shell (or retain your already configured approved private `.env`):
 
 ```powershell
-Set-Location C:\Users\pkpar\WarmGrid_Backend_Integration\backend
+Set-Location .\backend
 $env:NODE_ENV = 'development'
 $env:DYNAMODB_ENDPOINT = 'http://127.0.0.1:8001'
 $env:DYNAMODB_LOCAL_PORT = '8001'

@@ -59,4 +59,4 @@ alone. API fields are camelCase and responses use success/message/data. Local
 testing uses http://127.0.0.1:8002; production browser access must go through an
 authenticated Node adapter, which is outside this phase. Existing CORS policy
 does not authenticate callers. Full contracts, PowerShell examples and measured
-verification results are in the root README and AI_PHASE06_REPORT.md.
+verification results are in the root README and [the simulation report](../../../docs/reports/ai-engine/AI_PHASE06_REPORT.md).

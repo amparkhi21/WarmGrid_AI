@@ -19,7 +19,7 @@ Files:
 Times, IDs, versions and proposal keys are historical examples. HMAC references
 are replaced with `<use-fresh-server-reference>`; obtain a new authenticated result
 before conversion. Do not replay these payloads as trusted inputs. Display current
-weather freshness and manual-review/partial flags. See ../../PHASE09_REPORT.md for
+weather freshness and manual-review/partial flags. See ../../../docs/reports/backend/PHASE09_REPORT.md for
 request selectors and authorization rules.
 
 Snapshot `dataCompleteness` distinguishes missing fields

@@ -52,5 +52,5 @@ Do not forward volunteer names, phone numbers, addresses, tokens or arbitrary
 backend entity fields. Current coordinates are optional; an approximate reference
 needs a label. The AI does not provide GPS tracking or driving directions.
 
-See [the Phase 07 report](../../AI_PHASE07_REPORT.md) for the exact backend payload,
+See [the Phase 07 report](../../../docs/reports/ai-engine/AI_PHASE07_REPORT.md) for the exact backend payload,
 trade-offs and approval boundary.

@@ -8,12 +8,12 @@ inventory receipts, allocation proposals/approval, atomic reservations and deman
 review, volunteer management, delivery handoff/return and destination reassignment.
 Phase 10 adds four role-based dashboards, operational analytics, transparent impact
 metrics, read-only alerts and sanitized activity timelines. See
-[PHASE10_REPORT.md](PHASE10_REPORT.md) for its 12 GET endpoints, formulas, role
+[PHASE10_REPORT.md](../docs/reports/backend/PHASE10_REPORT.md) for its 12 GET endpoints, formulas, role
 matrix, verification results and commands. Frontend-ready envelopes are in
 [examples/dashboard](examples/dashboard/README.md).
 Phase 09 adds authenticated integration with the existing stateless Python AI
 engine, trusted database snapshots and explicit AI proposal conversion. See
-[PHASE09_REPORT.md](PHASE09_REPORT.md) for all 22 routes, contracts, commands,
+[PHASE09_REPORT.md](../docs/reports/backend/PHASE09_REPORT.md) for all 22 routes, contracts, commands,
 verification evidence and production prerequisites. Frontend changes and deployment
 remain out of scope. The Phase 07
 section below defines the delivery contract; earlier sections retain their
@@ -1552,14 +1552,14 @@ Invoke-RestMethod "$api/inventory/transactions?donationId=$($donation.data.id)" 
 
 Interactive examples perform an intentional receipt in the configured table.
 Use smoke:donations for verification that preserves the 67 development records.
-See [PHASE05_REPORT.md](PHASE05_REPORT.md) for executed results and the file list.
+See [PHASE05_REPORT.md](../docs/reports/backend/PHASE05_REPORT.md) for executed results and the file list.
 
 ## Phase 06: allocation, reservation and changing demand
 
 All allocation endpoints use the existing authentication/RBAC middleware,
 organization scoping, response envelopes and sanitized errors. Disabled auth
 retains the health-only mode. No frontend, AI, claiming, pickup or completion
-workflow is implemented. See [PHASE06_REPORT.md](PHASE06_REPORT.md) for the
+workflow is implemented. See [PHASE06_REPORT.md](../docs/reports/backend/PHASE06_REPORT.md) for the
 executed regression, concurrency and smoke results and files in this phase.
 
 ### API and permissions
@@ -1833,7 +1833,7 @@ All new APIs use existing Bearer authentication, active organization membership,
 trusted database roles, request correlation, response envelopes and no-store
 headers. Disabled authentication retains health-only behavior. No frontend,
 AI algorithm, cloud resource or deployment is added. Executed results and the
-complete file list are in [PHASE07_REPORT.md](PHASE07_REPORT.md).
+complete file list are in [PHASE07_REPORT.md](../docs/reports/backend/PHASE07_REPORT.md).
 
 ### Volunteer API
 
@@ -2116,5 +2116,5 @@ defaults. Local in-app alerts need no AWS credentials. The optional SNS FIFO
 worker has leases, retries and deduplication; SNS acceptance is distinct from
 recipient delivery. No real emails/SMS are sent by local verification.
 
-See [Phase 11.7 report](../frontend/PHASE11_7_REPORT.md) for the isolated browser and
+See [Phase 11.7 report](../docs/reports/frontend/PHASE11_7_REPORT.md) for the isolated browser and
 DynamoDB tests and remaining AWS activation requirements.

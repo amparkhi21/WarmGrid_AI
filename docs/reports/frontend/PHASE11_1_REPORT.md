@@ -299,6 +299,6 @@ owned by backend validators. Frontend-specific runtime DTO guards may be added a
 pages migrate. No full authentication, dashboard migration, alerts persistence,
 AI execution/approval automation, cloud deployment or live AWS testing is included.
 
-Exact PowerShell startup and verification commands are in [README.md](README.md).
+Exact PowerShell startup and verification commands are in [README.md](../../../frontend/README.md).
 They start only the frontend. Keep existing private backend/engine configuration
 unchanged; no database setup/seed/reset command is required for frontend health.

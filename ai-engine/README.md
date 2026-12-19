@@ -1,7 +1,7 @@
 # WarmGrid AI Engine â€” AI Phase 08
 
 Phase 11.5A fixes weather cache freshness without changing API shapes. See
-[AI_PHASE11_5A_REPORT.md](AI_PHASE11_5A_REPORT.md) for diagnosis, verification,
+[AI_PHASE11_5A_REPORT.md](../docs/reports/ai-engine/AI_PHASE11_5A_REPORT.md) for diagnosis, verification,
 required backend risk fields and restart instructions.
 
 Stateless FastAPI service with Open-Meteo weather intelligence, health/readiness,
@@ -70,10 +70,10 @@ Current Starlette's test client prefers HTTPX2, so httpx2 is an additional
 development dependency. The requested HTTPX runtime package remains installed.
 See [Starlette TestClient](https://starlette.dev/testclient/) and the
 [HTTPX2 package](https://pypi.org/project/httpx2/) for that compatibility boundary.
-Dependency versions remain unchanged from [AI_PHASE01_REPORT.md](AI_PHASE01_REPORT.md).
-Historical weather results are in [AI_PHASE02_REPORT.md](AI_PHASE02_REPORT.md).
-Historical risk results are in [AI_PHASE03_REPORT.md](AI_PHASE03_REPORT.md).
-Latest results are in [AI_PHASE08_REPORT.md](AI_PHASE08_REPORT.md).
+Dependency versions remain unchanged from [AI_PHASE01_REPORT.md](../docs/reports/ai-engine/AI_PHASE01_REPORT.md).
+Historical weather results are in [AI_PHASE02_REPORT.md](../docs/reports/ai-engine/AI_PHASE02_REPORT.md).
+Historical risk results are in [AI_PHASE03_REPORT.md](../docs/reports/ai-engine/AI_PHASE03_REPORT.md).
+Latest results are in [AI_PHASE08_REPORT.md](../docs/reports/ai-engine/AI_PHASE08_REPORT.md).
 
 ## Configuration and development
 
@@ -939,7 +939,7 @@ authorization, persistence, inventory transactions, approval and audit ownership
 Phase 05 adds a deterministic fair-share plus greedy allocator. It supports
 BLANKET, JACKET, SWEATER, GLOVES, SOCKS and OTHER on independent integer ledgers.
 It never writes to the backend, reserves inventory, creates allocations or
-changes deliveries. See [AI_PHASE05_REPORT.md](AI_PHASE05_REPORT.md) for the
+changes deliveries. See [AI_PHASE05_REPORT.md](../docs/reports/ai-engine/AI_PHASE05_REPORT.md) for the
 complete algorithm, worked example, measured benchmarks and verification results.
 
 | Method | Endpoint | Purpose |
@@ -1144,7 +1144,7 @@ Phase 06 compares up to five hypothetical scenarios against one frozen baseline.
 It reuses the existing weather, risk, demand and allocation mathematics. Every
 response is `simulationOnly=true` and `planningOnly=true`. Results cannot create
 proposals, reserve stock, approve allocations or change deliveries. The complete
-verification record is in [AI_PHASE06_REPORT.md](AI_PHASE06_REPORT.md).
+verification record is in [AI_PHASE06_REPORT.md](../docs/reports/ai-engine/AI_PHASE06_REPORT.md).
 
 ```mermaid
 flowchart LR
@@ -1336,7 +1336,7 @@ and an invalid reduction for validation. Every entity is demo-labelled and sourc
 weather is SYNTHETIC_FIXTURE. These do not need live weather, AWS or DynamoDB.
 
 ```powershell
-Set-Location C:\Users\pkpar\WarmGrid_AI\ai-engine
+Set-Location .\ai-engine
 # Optional explicit one-blanket-per-person policy for the population demonstration:
 $env:DEMAND_CONFIG='{"policies":[{"resourceType":"BLANKET","perPerson":1.0}]}'
 & .\.venv\Scripts\python.exe -m app
@@ -1450,7 +1450,7 @@ Ruff, strict mypy and dependency checks passed. Median full-service timings were
 34.99 ms for one delivery across 25 shelters and 151.57 ms for a 25-delivery batch,
 including JSON serialization and excluding request parsing/network.
 
-See [AI_PHASE07_REPORT.md](AI_PHASE07_REPORT.md) for all twenty scenario results,
+See [AI_PHASE07_REPORT.md](../docs/reports/ai-engine/AI_PHASE07_REPORT.md) for all twenty scenario results,
 the backend contract inspection, exact commands, performance bounds and limitations.
 Backend integration, frontend integration and deployment remain future work.
 
@@ -1543,7 +1543,7 @@ The AI never receives browser credentials, accesses DynamoDB, approves allocatio
 or claims/reassigns deliveries. Do not expose these routes as public inference APIs.
 
 See [examples/generative-ai/README.md](examples/generative-ai/README.md) for nine
-Swagger-ready synthetic requests and [AI_PHASE08_REPORT.md](AI_PHASE08_REPORT.md)
+Swagger-ready synthetic requests and [AI_PHASE08_REPORT.md](../docs/reports/ai-engine/AI_PHASE08_REPORT.md)
 for all mandatory scenario results, verification evidence and limitations.
 
 Phase 08 verification: **2,927 tests passed**, preserving all 2,802 previous

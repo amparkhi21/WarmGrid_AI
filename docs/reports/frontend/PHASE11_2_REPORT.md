@@ -49,7 +49,7 @@ POST /api/v1/auth/demo-login accepts only {identityId}. GET /api/v1/auth/me veri
 Demo buttons require all of: Vite development mode, VITE_LOCAL_DEMO_AUTH_ENABLED=true, API mode, a loopback browser hostname and loopback backend URL. Production builds cannot enable the buttons with that flag. Production Cognito integration is not implemented. Explicit mock mode preserves the original demonstration and never uses this session store for authorization. API failures never switch to mock mode.
 
 ```powershell
-Set-Location C:\Users\pkpar\WarmGrid_Frontend_Integration\frontend
+Set-Location .\frontend
 $env:VITE_DATA_MODE = 'api'
 $env:VITE_API_BASE_URL = 'http://127.0.0.1:5000/api/v1'
 $env:VITE_LOCAL_DEMO_AUTH_ENABLED = 'true'

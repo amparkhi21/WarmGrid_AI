@@ -37,5 +37,5 @@ Percentages are per compatible category, and unit RECORDED_CATEGORY_COUNT does n
 imply a physical-unit conversion. Stock reservations and incoming commitments
 must not be added to freelyAvailable or physical fulfilment.
 
-See [PHASE10_REPORT.md](../../PHASE10_REPORT.md) for all selectors, formulas,
+See [PHASE10_REPORT.md](../../../docs/reports/backend/PHASE10_REPORT.md) for all selectors, formulas,
 authorization rules, null reasons, chart mapping and exact testing commands.

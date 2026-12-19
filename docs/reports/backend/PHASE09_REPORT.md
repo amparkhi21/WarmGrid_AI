@@ -179,7 +179,7 @@ engine summary and `AI_ENGINE_DETERMINISTIC_FALLBACK`. Engine `generationMode`,
 `provider` and `providerExecution` remain explicit and unchanged.
 
 Full frontend response JSON from fictional isolated live fixtures is under
-[`examples/ai/`](examples/ai/README.md): risk and demand dashboards, allocation,
+[`examples/ai/`](../../../backend/examples/ai/README.md): risk and demand dashboards, allocation,
 simulation comparison, reallocation, three assistant languages and proposal.
 These are response examples, not permission to replay old references or versions.
 
@@ -373,7 +373,7 @@ Start the existing engine separately using its documented launcher, retaining
 WEATHER_ENABLED=true and BEDROCK_ENABLED=false. Do not stop a user's listener.
 
 ```powershell
-Set-Location C:\Users\pkpar\WarmGrid_AI\ai-engine
+Set-Location .\ai-engine
 $env:WEATHER_ENABLED = 'true'
 $env:BEDROCK_ENABLED = 'false'
 $env:PYTHONDONTWRITEBYTECODE = '1'
@@ -384,7 +384,7 @@ From the backend directory, use an existing approved local authentication config
 in private `.env`, or set it in the current shell:
 
 ```powershell
-Set-Location C:\Users\pkpar\WarmGrid_Backend_Integration\backend
+Set-Location .\backend
 $env:DYNAMODB_LOCAL_PORT = '8001'
 $env:DYNAMODB_ENDPOINT = 'http://127.0.0.1:8001'
 $env:DYNAMODB_TEST_ENDPOINT = 'http://127.0.0.1:8001'

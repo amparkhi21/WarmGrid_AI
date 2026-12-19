@@ -2,18 +2,18 @@
 
 Phase 11.7 adds Emergency SOS for assigned Shelter Managers and an authorized
 Emergency Centre for NGO Admins and managers, with live local polling, history,
-stock review and protected allocation links. See [PHASE11_7_REPORT.md](PHASE11_7_REPORT.md)
+stock review and protected allocation links. See [PHASE11_7_REPORT.md](../docs/reports/frontend/PHASE11_7_REPORT.md)
 for behavior, verification and optional AWS activation requirements. The existing
 global snowfall remains enabled across all pages unless the user disables it.
 
 Phase 11.5 adds authenticated weather/risk/demand intelligence, allocation and
 reallocation advice, all eight simulation types and a multilingual deterministic
-assistant. See [PHASE11_5_REPORT.md](PHASE11_5_REPORT.md) for verification and
+assistant. See [PHASE11_5_REPORT.md](../docs/reports/frontend/PHASE11_5_REPORT.md) for verification and
 remaining backend limitations.
 
 Phase 11.4 adds functional shelter, centre, inventory, donation, allocation,
 volunteer and delivery pages at **http://localhost:5174**. See
-[PHASE11_4_REPORT.md](PHASE11_4_REPORT.md) for supported operations and isolated
+[PHASE11_4_REPORT.md](../docs/reports/frontend/PHASE11_4_REPORT.md) for supported operations and isolated
 end-to-end verification. Run `node scripts/business-browser.mjs` only with the
 local DynamoDB service and read-only compiled backend reference available; it
 creates a new isolated test table and leaves existing demo records untouched.
@@ -21,7 +21,7 @@ creates a new isolated test table and leaves existing demo records untouched.
 Phase 11.3: the Winter Intelligence API-mode UI is running at
 **http://localhost:5174**. It includes real role dashboards, an interactive shelter
 map, scoped alerts/activity and admin analytics. See
-[PHASE11_3_REPORT.md](PHASE11_3_REPORT.md) for verification and limitations.
+[PHASE11_3_REPORT.md](../docs/reports/frontend/PHASE11_3_REPORT.md) for verification and limitations.
 
 React 19, TypeScript, Vite, React Router, Recharts, Leaflet, Lucide and Tailwind.
 
@@ -60,7 +60,7 @@ Node.js 24 is required for the dependency-free Node test loader. Dependencies
 are already installed in this worktree. On a new checkout, run `npm.cmd ci` once.
 
 ```powershell
-Set-Location C:\Users\pkpar\WarmGrid_Frontend_Integration\frontend
+Set-Location .\frontend
 $env:VITE_DATA_MODE = 'mock'
 $env:VITE_API_BASE_URL = 'http://127.0.0.1:5000/api/v1'
 $env:VITE_API_TIMEOUT_MS = '10000'
@@ -131,7 +131,7 @@ it does not prove DynamoDB or AI readiness. No business call runs automatically.
 ## Verify
 
 ```powershell
-Set-Location C:\Users\pkpar\WarmGrid_Frontend_Integration\frontend
+Set-Location .\frontend
 npm.cmd run typecheck
 npm.cmd test
 npm.cmd run build
@@ -154,10 +154,10 @@ backend checkout. Optional regeneration uses a read-only sibling backend at the
 reviewed baseline with its dependencies installed:
 
 ```powershell
-npm.cmd run contracts:generate -- C:\Users\pkpar\WarmGrid_Backend_Integration\backend
+npm.cmd run contracts:generate -- ..\backend
 ```
 
-See [PHASE11_1_REPORT.md](PHASE11_1_REPORT.md) for exact endpoint mappings,
+See [PHASE11_1_REPORT.md](../docs/reports/frontend/PHASE11_1_REPORT.md) for exact endpoint mappings,
 the complete mock migration inventory, verification evidence and Phase 11.2 gaps.
 
 ## Phase 11.2 authentication
@@ -167,7 +167,7 @@ API mode now opens the verified demo login and role-based shell. Explicitly enab
 stay in memory; refresh returns to login. Production builds do not expose demo
 login buttons. The authenticated dashboard preview uses real scoped records;
 other authorized pages show integration pending. Mock mode remains unchanged.
-See [PHASE11_2_REPORT.md](PHASE11_2_REPORT.md) for current live verification,
+See [PHASE11_2_REPORT.md](../docs/reports/frontend/PHASE11_2_REPORT.md) for current live verification,
 permission mapping, session behavior and exact startup commands. The browser
 check now performs real role logins on approved localhost:5174, rather than the
 historical synthetic recovery check described in the Phase 11.1 section above.

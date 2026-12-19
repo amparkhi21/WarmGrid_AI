@@ -191,7 +191,7 @@ were inspected as context and were not rerun in this AI-only phase.
 From any directory, without changing execution policy or recreating the venv:
 
 ```powershell
-Set-Location C:\Users\pkpar\WarmGrid_AI\ai-engine
+Set-Location .\ai-engine
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 & .\.venv\Scripts\python.exe -m app
 ```

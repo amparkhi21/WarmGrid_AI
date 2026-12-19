@@ -375,7 +375,7 @@ in-process checks. `.tmp/phase07-example-checks.json` records this evidence.
 From the repository root, using the existing environment:
 
 ```powershell
-Set-Location C:\Users\pkpar\WarmGrid_AI\ai-engine
+Set-Location .\ai-engine
 git branch --show-current
 & .\.venv\Scripts\python.exe -m pytest -v --tb=short
 & .\.venv\Scripts\python.exe -m pytest --cov=app --cov-report=term-missing --cov-report=json:.tmp/phase07-coverage.json

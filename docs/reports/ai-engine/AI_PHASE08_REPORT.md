@@ -362,7 +362,7 @@ notices, assumptions, fingerprint, omission count and generated time.
 ## 16. Exact local verification and backend integration
 
 ```powershell
-Set-Location C:\Users\pkpar\WarmGrid_AI\ai-engine
+Set-Location .\ai-engine
 git branch --show-current
 & .\.venv\Scripts\python.exe -m pytest -v --tb=short
 & .\.venv\Scripts\python.exe -m pytest --cov=app --cov-report=term-missing --cov-report=json:.tmp/phase08-coverage.json

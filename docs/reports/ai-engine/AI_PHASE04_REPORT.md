@@ -263,7 +263,7 @@ evidence is in ignored .tmp/live-demand-delhi-24.json and
 ## Exact PowerShell verification and startup
 
 ```powershell
-Set-Location C:\Users\pkpar\WarmGrid_AI\ai-engine
+Set-Location .\ai-engine
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 # Optional explicit planning policy; otherwise no per-person policies are assumed:
 $env:DEMAND_CONFIG = '{"policies":[{"resourceType":"BLANKET","perPerson":1}]}'

@@ -99,7 +99,7 @@ non-blanket available quantities are zero; OTHER requirement is explicitly zero.
 Exact PowerShell commands (npm.cmd avoids this machine's npm.ps1 policy):
 
 ```powershell
-Set-Location C:\Users\pkpar\WarmGrid_Backend_Integration\backend
+Set-Location .\backend
 $env:DYNAMODB_ENDPOINT = 'http://127.0.0.1:8001'
 $env:DYNAMODB_TABLE_NAME = 'warmgrid-local'
 npm.cmd run demo:enrich-risk -- --dry-run

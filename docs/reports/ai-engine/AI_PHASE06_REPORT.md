@@ -446,7 +446,7 @@ Swagger/local testing may use the complete JSON requests directly.
 
 ## 14. Exact local PowerShell commands
 
-From `C:\Users\pkpar\WarmGrid_AI\ai-engine`:
+From `.\ai-engine`:
 
 ```powershell
 git branch --show-current
